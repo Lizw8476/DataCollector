@@ -1,0 +1,355 @@
+Invoking Maven for the goals: [org.apache.maven.plugins:maven-javadoc-plugin:3.2.0:javadoc] with no properties
+
+M2_HOME=C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2023.2.4\plugins\maven\lib\maven3
+MAVEN_OPTS=null
+JAVA_HOME=C:\Program Files\jdk-17.0.2
+JAVA_OPTS=null
+
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.streamsets:streamsets-testing >------------------
+[INFO] Building StreamSets Testing Library 5.10.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> javadoc:3.2.0:javadoc (default-cli) > generate-sources @ streamsets-testing >>>
+[INFO] 
+[INFO] --- jacoco:0.8.4:prepare-agent (pre-unit-test) @ streamsets-testing ---
+[INFO] argLine set to -javaagent:C:\\Users\\Administrator\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.4\\org.jacoco.agent-0.8.4-runtime.jar=destfile=E:\\streamsets\\datacollector-5.10.0-src\\testing\\target\\coverage-reports\\jacoco-ut.exec,append=true -Xmx4g
+[INFO] 
+[INFO] <<< javadoc:3.2.0:javadoc (default-cli) < generate-sources @ streamsets-testing <<<
+[INFO] 
+[INFO] 
+[INFO] --- javadoc:3.2.0:javadoc (default-cli) @ streamsets-testing ---
+[INFO] No previous run data found, generating javadoc.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.630 s
+[INFO] Finished at: 2024-07-09T09:48:59+08:00
+[INFO] ------------------------------------------------------------------------
+[WARNING] 
+[WARNING] Plugin validation issues were detected in 2 plugin(s)
+[WARNING] 
+[WARNING]  * org.jacoco:jacoco-maven-plugin:0.8.4
+[WARNING]  * org.apache.maven.plugins:maven-javadoc-plugin:3.2.0
+[WARNING] 
+[WARNING] For more or less details, use 'maven.plugin.validation' property with one of the values (case insensitive): [BRIEF, DEFAULT, VERBOSE]
+[WARNING] 
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-javadoc-plugin:3.2.0:javadoc (default-cli) on project streamsets-testing: An error has occurred in Javadoc report generation: 
+[ERROR] Exit code: 1 - ���ڼ��س����com.streamsets.testing��Դ�ļ�...
+[ERROR] ���ڼ��س����com.streamsets.testing.fieldbuilder��Դ�ļ�...
+[ERROR] ���ڼ��س����com.streamsets.testing.pipeline.stage��Դ�ļ�...
+[ERROR] ���ڹ��� Javadoc ��Ϣ...
+[ERROR] ����: �����ĵ����Ĵ���ʹ����ģ�飬���� https://docs.oracle.com/javase/8/docs/api/ �ж���ĳ������δ����ģ���С�
+[ERROR] ���ڹ������г�������������...
+[ERROR] ��׼ Doclet �汾 17.0.2+8-86
+[ERROR] ���ڹ������г�����������...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\ApiUtils.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ApiUtils.java:22: ����: û��ע��
+[ERROR] public abstract class ApiUtils {
+[ERROR]                 ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ApiUtils.java:23: ����: û��ע��
+[ERROR]   public static Map<String, Field> firstItemAsMap(Field listField) {
+[ERROR]                                    ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:28: ����: û��ע��
+[ERROR] public abstract class BaseFieldBuilder<BT extends BaseFieldBuilder> {
+[ERROR]                 ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:43: ����: û��ע��
+[ERROR]   public static Map<String, String> buildAttributeMap(String... attributes) {
+[ERROR]                                     ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:57: ����: û��ע��
+[ERROR]   public abstract BaseFieldBuilder<? extends BaseFieldBuilder> end();
+[ERROR]                                                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:59: ����: û��ע��
+[ERROR]   public abstract BaseFieldBuilder<? extends BaseFieldBuilder> end(String... attributes);
+[ERROR]                                                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:29: ����: û��ע��
+[ERROR]   protected abstract BT getInstance();
+[ERROR]                         ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:55: ����: û��ע��
+[ERROR]   protected abstract void handleEndChildField(String fieldName, Field fieldValue);
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:39: ����: û��ע��
+[ERROR]   public ListFieldBuilder startList(String name) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:35: ����: û��ע��
+[ERROR]   public MapFieldBuilder startListMap(String name) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\BaseFieldBuilder.java:31: ����: û��ע��
+[ERROR]   public MapFieldBuilder startMap(String name) {
+[ERROR]                          ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\ListFieldBuilder.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:27: ����: û��ע��
+[ERROR] public class ListFieldBuilder extends BaseFieldBuilder<ListFieldBuilder> {
+[ERROR]        ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:87: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(byte[]... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:52: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Byte... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:47: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Character... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:72: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Double... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:67: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Float... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:42: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Integer... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:62: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Long... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:57: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Short... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:37: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(String... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:82: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(BigDecimal... value) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\ListFieldBuilder.java:77: ����: û��ע��
+[ERROR]   public ListFieldBuilder add(Date... value) {
+[ERROR]                           ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\MapFieldBuilder.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:25: ����: û��ע��
+[ERROR] public class MapFieldBuilder extends BaseFieldBuilder<MapFieldBuilder> {
+[ERROR]        ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:113: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, byte[] value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:73: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Byte value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:68: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Character value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:98: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Double value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:93: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Float value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:83: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Integer value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:88: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Long value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:78: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Short value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:63: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, String value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:108: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, BigDecimal value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:103: ����: û��ע��
+[ERROR]   public MapFieldBuilder add(String field, Date value) {
+[ERROR]                          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:128: ����: û��ע��
+[ERROR]   public Field build() {
+[ERROR]                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:31: ����: û��ע��
+[ERROR]   public static MapFieldBuilder builder() {
+[ERROR]                                 ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\fieldbuilder\MapFieldBuilder.java:118: ����: û��ע��
+[ERROR]   public MapFieldBuilder listMap(boolean listMap) {
+[ERROR]                          ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\Matchers.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:38: ����: û��ע��
+[ERROR] public class Matchers {
+[ERROR]        ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:370: ����: û��ע��
+[ERROR]   public static Matcher<String> containsIgnoringCase(final String subString) {
+[ERROR]                                 ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:97: ����: û��ע��
+[ERROR]   public static Matcher<Field> dateFieldWithValue(final Date date) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:106: ����: û��ע��
+[ERROR]   public static Matcher<Field> dateTimeFieldWithValue(final Date dateTime) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:199: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final byte[] value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:154: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final double value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:145: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final float value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:88: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final int value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:163: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final long value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:213: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final Object value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:79: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final String value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:190: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final BigDecimal value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:181: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final ZonedDateTime value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:172: ����: û��ע��
+[ERROR]   public static Matcher<Field> fieldWithValue(final Date value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:374: ����: û��ע��
+[ERROR]   public static Matcher<Integer> hasSameSignAs(final int value) {
+[ERROR]                                  ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:127: ����: û��ע��
+[ERROR]   public static Matcher<Field> intFieldWithNullValue() {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:53: ����: û��ע��
+[ERROR]   public static Matcher<Field> listFieldWithSize(final int size) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:40: ����: û��ע��
+[ERROR]   public static Matcher<Field> listFieldWithValues(Object... values) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:44: ����: û��ע��
+[ERROR]   public static Matcher<Field> listFieldWithValues(List<?> values) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:234: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, final double value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:222: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, final int value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:226: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, final long value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:250: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, Object... values) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:230: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, final String value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:238: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, final BigDecimal value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:254: ����: û��ע��
+[ERROR]   public static Matcher<Field> mapFieldWithEntry(final String nestedFieldName, final List<?> value) {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:136: ����: û��ע��
+[ERROR]   public static Matcher<Field> stringFieldWithNullValue() {
+[ERROR]                                ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\Matchers.java:115: ����: û��ע��
+[ERROR]   public static Matcher<Field> zonedDateTimeUTCFieldWithValue(final long epochSeconds, final long micros) {
+[ERROR]                                ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\NetworkUtils.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\NetworkUtils.java:73: ����: @throws û��˵��
+[ERROR]    * @throws IOException
+[ERROR]      ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\NetworkUtils.java:92: ����: @throws û��˵��
+[ERROR]    * @throws InterruptedException
+[ERROR]      ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\NetworkUtils.java:93: ����: @throws û��˵��
+[ERROR]    * @throws TimeoutException
+[ERROR]      ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\ParametrizedUtils.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ParametrizedUtils.java:57: ����: arrayû�� @param
+[ERROR]   public static Collection<Object []> toArrayOfArrays(Object ...array) {
+[ERROR]                                       ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ParametrizedUtils.java:57: ����: û�� @return
+[ERROR]   public static Collection<Object []> toArrayOfArrays(Object ...array) {
+[ERROR]                                       ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ParametrizedUtils.java:68: ����: oû�� @param
+[ERROR]   public static Object [] toArray(Object o) {
+[ERROR]                           ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ParametrizedUtils.java:68: ����: û�� @return
+[ERROR]   public static Object [] toArray(Object o) {
+[ERROR]                           ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\RandomTestUtils.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:54: ����: �Ҳ�������
+[ERROR]    * Copied from {@link org.apache.commons.lang3.RandomUtils} but using our seeded Random instance
+[ERROR]                         ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:55: ����: @param û��˵��
+[ERROR]    * @param startInclusive
+[ERROR]      ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:56: ����: @param û��˵��
+[ERROR]    * @param endExclusive
+[ERROR]      ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:57: ����: @return û��˵��
+[ERROR]    * @return
+[ERROR]      ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:24: ����: û��ע��
+[ERROR] public abstract class RandomTestUtils {
+[ERROR]                 ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:34: ����: û��ע��
+[ERROR]   public static final String RANDOM_SEED_PROPERTY_NAME = "sdc.testing.random-seed";
+[ERROR]                              ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\RandomTestUtils.java:67: ����: û��ע��
+[ERROR]   public static Random getRandom() {
+[ERROR]                        ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\SingleForkNoReuseTest.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\pipeline\stage\TestUpgraderContext.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\pipeline\stage\TestUpgraderContext.java:26: ����: û��ע��
+[ERROR] public class TestUpgraderContext implements StageUpgrader.Context {
+[ERROR]        ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\pipeline\stage\TestUpgraderContext.java:35: ����: û��ע��
+[ERROR]   public TestUpgraderContext(
+[ERROR]          ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\pipeline\stage\TestUpgraderContext.java:80: ����: û��ע��
+[ERROR]   public Map<Class, List<Config>> getRegisteredServices() {
+[ERROR]                                   ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\ValueAccessor.html...
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ValueAccessor.java:21: ����: û��ע��
+[ERROR] public interface ValueAccessor<T> {
+[ERROR]        ^
+[ERROR] E:\streamsets\datacollector-5.10.0-src\testing\src\main\java\com\streamsets\testing\ValueAccessor.java:22: ����: û��ע��
+[ERROR]   T getValue(Field field);
+[ERROR]     ^
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\package-summary.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\package-tree.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\package-summary.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\package-tree.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\pipeline\stage\package-summary.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\pipeline\stage\package-tree.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\constant-values.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\ApiUtils.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\Matchers.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\NetworkUtils.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\ParametrizedUtils.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\RandomTestUtils.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\SingleForkNoReuseTest.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\class-use\ValueAccessor.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\class-use\BaseFieldBuilder.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\class-use\ListFieldBuilder.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\class-use\MapFieldBuilder.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\pipeline\stage\class-use\TestUpgraderContext.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\package-use.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\fieldbuilder\package-use.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\com\streamsets\testing\pipeline\stage\package-use.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\overview-tree.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\index.html...
+[ERROR] ���ڹ��������������...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\allclasses-index.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\allpackages-index.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\index-all.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\overview-summary.html...
+[ERROR] ��������E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs\help-doc.html...
+[ERROR] 1 ������
+[ERROR] 85 ������
+[ERROR] 
+[ERROR] Command line was: cmd.exe /X /C ""C:\Program Files\jdk-17.0.2\bin\javadoc.exe" @options @packages"
+[ERROR] 
+[ERROR] Refer to the generated Javadoc files in 'E:\streamsets\datacollector-5.10.0-src\testing\target\site\apidocs' dir.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

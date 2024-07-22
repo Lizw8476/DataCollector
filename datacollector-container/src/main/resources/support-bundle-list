@@ -1,0 +1,4 @@
+com.streamsets.datacollector.bundles.content.PipelineContentGenerator
+com.streamsets.datacollector.bundles.content.LogContentGenerator
+com.streamsets.datacollector.bundles.content.BlobStoreContentGenerator
+com.streamsets.datacollector.bundles.content.SdcInfoContentGenerator
