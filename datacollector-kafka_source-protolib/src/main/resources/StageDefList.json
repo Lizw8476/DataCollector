@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_kafka_KafkaDSource",
+	"type": "SOURCE",
+	"label": "Kafka Consumer",
+	"description": "Reads data from Kafka",
+	"version": 16,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": ["Kafka", "Consumer"],
+	"onlineHelpRefUrl": "index.html?contextID=task_npx_xgf_vq",
+	"icon": "kafka.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_kafka_connection_KafkaConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Kafka Connection Verifier",
+	"description": "Verifies connections for Kafka",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

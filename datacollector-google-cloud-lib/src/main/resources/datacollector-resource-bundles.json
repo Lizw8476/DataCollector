@@ -1,0 +1,23 @@
+[
+  "com.streamsets.pipeline.stage.bigquery.lib.Errors",
+  "com.streamsets.pipeline.stage.pubsub.lib.Errors",
+  "com.streamsets.pipeline.stage.cloudstorage.destination.GoogleCloudStorageDTarget",
+  "com.streamsets.pipeline.stage.cloudstorage.destination.Groups",
+  "com.streamsets.pipeline.stage.cloudstorage.executor.property.Errors",
+  "com.streamsets.pipeline.stage.cloudstorage.origin.Groups",
+  "com.streamsets.pipeline.stage.cloudstorage.executor.domain.TaskType",
+  "com.streamsets.pipeline.stage.cloudstorage.executor.domain.GroupTab",
+  "com.streamsets.pipeline.stage.cloudstorage.origin.GoogleCloudStorageDSource",
+  "com.streamsets.pipeline.stage.cloudstorage.origin.GCSArchivingOption",
+  "com.streamsets.pipeline.stage.cloudstorage.executor.property.EventAttribute",
+  "com.streamsets.pipeline.stage.bigquery.enterprise.destination.Errors",
+  "com.streamsets.pipeline.stage.bigquery.enterprise.executor.BigQueryDExecutor",
+  "com.streamsets.pipeline.stage.bigquery.enterprise.destination.BigQueryDTarget",
+  "com.streamsets.pipeline.stage.cloudstorage.executor.GoogleCloudStorageDExecutor",
+  "com.streamsets.pipeline.stage.bigquery.lib.Groups",
+  "com.streamsets.pipeline.stage.cloudstorage.destination.ToErrorGoogleCloudStorageDTarget",
+  "com.streamsets.pipeline.stage.pubsub.destination.ToErrorPubSubDTarget",
+  "com.streamsets.pipeline.stage.pubsub.lib.Groups",
+  "com.streamsets.pipeline.stage.pubsub.destination.PubSubDTarget",
+  "com.streamsets.pipeline.stage.bigquery.enterprise.executor.QueryMode"
+]

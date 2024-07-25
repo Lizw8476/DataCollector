@@ -1,0 +1,12 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: ^conf.credentials.(.*$)
+          newNamePattern: conf.credentials.connection.(0)

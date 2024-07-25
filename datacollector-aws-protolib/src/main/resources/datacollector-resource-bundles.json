@@ -1,0 +1,18 @@
+[
+  "com.streamsets.pipeline.stage.common.s3.Errors",
+  "com.streamsets.pipeline.stage.executor.s3.Errors",
+  "com.streamsets.pipeline.stage.executor.s3.AmazonS3DExecutor",
+  "com.streamsets.pipeline.stage.origin.s3.AmazonS3DSource",
+  "com.streamsets.pipeline.stage.destination.s3.ToErrorAmazonS3DTarget",
+  "com.streamsets.pipeline.stage.destination.s3.Groups",
+  "com.streamsets.pipeline.stage.origin.sqs.Groups",
+  "com.streamsets.pipeline.stage.executor.s3.Groups",
+  "com.streamsets.pipeline.stage.origin.sqs.SqsDSource",
+  "com.streamsets.pipeline.stage.origin.sqs.SqsAttributesOption",
+  "com.streamsets.pipeline.stage.origin.s3.Errors",
+  "com.streamsets.pipeline.stage.origin.s3.Groups",
+  "com.streamsets.pipeline.stage.destination.s3.AmazonS3DTarget",
+  "com.streamsets.pipeline.stage.origin.sqs.Errors",
+  "com.streamsets.pipeline.stage.destination.s3.Errors",
+  "com.streamsets.pipeline.stage.origin.s3.S3ArchivingOption"
+]

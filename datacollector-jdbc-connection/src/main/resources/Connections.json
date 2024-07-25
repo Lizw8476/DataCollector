@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.lib.jdbc.connection.OracleConnection",
+  "com.streamsets.pipeline.lib.jdbc.connection.MySQLConnection",
+  "com.streamsets.pipeline.lib.jdbc.connection.PostgresConnection",
+  "com.streamsets.pipeline.lib.jdbc.connection.JdbcConnection",
+  "com.streamsets.pipeline.lib.jdbc.connection.SQLServerConnection"
+]

@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_redis_RedisConnection",
+	"type": "STREAMSETS_REDIS",
+	"label": "Redis",
+	"description": "Connects to Redis",
+	"version": 1
+ }
+]

@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.conf.connection.EndpointType",
+  "com.streamsets.pipeline.stage.common.synapse.AzureSynapseConnectionGroups",
+  "com.streamsets.pipeline.stage.conf.connection.AzureConnectionGroups"
+]

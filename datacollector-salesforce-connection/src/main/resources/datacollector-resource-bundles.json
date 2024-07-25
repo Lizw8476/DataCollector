@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.lib.salesforce.connection.SalesforceConnectionGroups",
+  "com.streamsets.pipeline.lib.salesforce.connection.AuthType"
+]

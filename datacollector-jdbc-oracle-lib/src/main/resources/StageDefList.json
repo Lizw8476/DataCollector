@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_bulkload_OracleDSource",
+	"type": "SOURCE",
+	"label": "Oracle Bulkload",
+	"description": "Reads data from multiple Oracle tables",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Oracle", "BULK", "BULKLOAD"],
+	"onlineHelpRefUrl": "index.html?contextID=concept_lnz_kzp_zgb",
+	"icon": "oracle.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_jdbc_cdc_description_OracleCDCDOrigin",
+	"type": "SOURCE",
+	"label": "Oracle CDC",
+	"description": "Origin that processes change data capture data from Oracle LogMiner",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Oracle", "CDC"],
+	"onlineHelpRefUrl": "index.html?contextID=task_fnq_34k_bvb",
+	"icon": "oracle_cdc.png",
+	"connectionVerifierStage": false
+ }
+]

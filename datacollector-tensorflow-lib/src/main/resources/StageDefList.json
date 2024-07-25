@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_tensorflow_TensorFlowDProcessor",
+	"type": "PROCESSOR",
+	"label": "TensorFlow Evaluator",
+	"description": "Uses TensorFlow models to generate predictions or classifications of data",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_fr5_gsh_z2b",
+	"icon": "tensorflow.png",
+	"connectionVerifierStage": false
+ }
+]

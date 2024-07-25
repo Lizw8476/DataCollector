@@ -1,0 +1,12 @@
+#
+# Copyright (c) 2023 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: errorInformationLevel
+          value: FULL_ERROR_INFORMATION

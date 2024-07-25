@@ -1,0 +1,66 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: stepConcurrency
+          value: 1
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: defineBootstrapActions
+          value: false
+      - setConfig:
+          name: bootstrapActionSource
+          value: IN_S3
+      - setConfig:
+          name: bootstrapActions
+          value: []
+      - setConfig:
+          name: bootstrapActionScripts
+          value: []
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: retryPolicyConfig.maxErrorRetry
+          value: 3
+      - setConfig:
+          name: retryPolicyConfig.baseDelay
+          value: 100
+      - setConfig:
+          name: retryPolicyConfig.throttledBaseDelay
+          value: 500
+      - setConfig:
+          name: retryPolicyConfig.maxBackoff
+          value: 20000
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: clusterByNameAndTags
+          value: false
+      - setConfig:
+          name: clusterName
+          value: ""
+      - setConfig:
+          name: clusterTags
+          value: []
+  - toVersion: 6
+    actions:
+      - setConfig:
+          lookForName: provisionNewCluster
+          ifValueMatches: true
+          name: emrClusterOption
+          value: PROVISION_CLUSTER
+      - setConfig:
+          lookForName: provisionNewCluster
+          ifValueMatches: false
+          name: emrClusterOption
+          value: EXISTING_CLUSTER
+      - removeConfigs:
+          namePattern: provisionNewCluster
+

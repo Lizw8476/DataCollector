@@ -1,0 +1,41 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.hiveJDBCUrl
+          newNamePattern: hiveConfigBean.connection.hiveJDBCUrl
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.hiveJDBCDriver
+          newNamePattern: hiveConfigBean.connection.hiveJDBCDriver
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.useCredentials
+          newNamePattern: hiveConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.username
+          newNamePattern: hiveConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.password
+          newNamePattern: hiveConfigBean.connection.password
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.confDir
+          newNamePattern: hiveConfigBean.connection.confDir
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.additionalConfigProperties
+          newNamePattern: hiveConfigBean.connection.additionalConfigProperties
+      - renameConfig:
+          oldNamePattern: hiveConfigBean.driverProperties
+          newNamePattern: hiveConfigBean.connection.driverProperties
+  - toVersion: 5
+    actions:
+      - iterateListConfig:
+          name: hiveConfigBean.connection.additionalConfigProperties
+          actions:
+            - renameConfig:
+                oldNamePattern: key
+                newNamePattern: property

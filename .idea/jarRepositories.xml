@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteRepositoriesConfiguration">
+    <remote-repository>
+      <option name="id" value="HDPRehosted" />
+      <option name="name" value="HDP Releases" />
+      <option name="url" value="http://repo.hortonworks.com/content/repositories/re-hosted/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPReleases" />
+      <option name="name" value="HDP Releases" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cdp.repo" />
+      <option name="name" value="Cloudera Repositories" />
+      <option name="url" value="https://repository.cloudera.com/artifactory/cloudera-repos/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="local-repo" />
+      <option name="name" value="local-repo" />
+      <option name="url" value="file://C:\Users\poni\.m2\repository" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPJetty" />
+      <option name="name" value="HDP Jetty" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="confluent" />
+      <option name="name" value="confluent" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="snapshots-repo" />
+      <option name="name" value="snapshots-repo" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="kinetica-releases" />
+      <option name="name" value="kinetica-releases" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cdh.repo" />
+      <option name="name" value="Cloudera Repositories" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="elasticsearch-releases" />
+      <option name="name" value="elasticsearch-releases" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="elasticsearch-releases" />
+      <option name="name" value="elasticsearch-releases" />
+      <option name="url" value="https://artifacts.elastic.co/maven" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="bintray-databricks-maven" />
+      <option name="name" value="bintray" />
+      <option name="url" value="https://dl.bintray.com/databricks/maven" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="clojars" />
+      <option name="name" value="clojars" />
+      <option name="url" value="https://repo.clojars.org/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="snapshots-repo" />
+      <option name="name" value="snapshots-repo" />
+      <option name="url" value="https://oss.sonatype.org/content/repositories/snapshots" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="mapr-releases" />
+      <option name="name" value="mapr-releases" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cdp.repo" />
+      <option name="name" value="Cloudera Repositories" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPRehosted" />
+      <option name="name" value="HDP Releases" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="mapr-releases" />
+      <option name="name" value="mapr-releases" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cdp.repo" />
+      <option name="name" value="Cloudera Repositories" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss.community" />
+      <option name="name" value="JBoss Community repository" />
+      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="confluent" />
+      <option name="name" value="confluent" />
+      <option name="url" value="http://packages.confluent.io/maven/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPRehosted" />
+      <option name="name" value="HDP Releases" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="13abbad4-1270-4d1e-973e-ac1713d8663d" />
+      <option name="name" value="13abbad4-1270-4d1e-973e-ac1713d8663d" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cdh.repo" />
+      <option name="name" value="Cloudera Repositories" />
+      <option name="url" value="https://repository.cloudera.com/artifactory/cloudera-repos/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://repo.maven.apache.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="bintray-databricks-maven" />
+      <option name="name" value="bintray" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="confluent" />
+      <option name="name" value="confluent" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Maven Central repository" />
+      <option name="url" value="https://repo1.maven.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPReleases" />
+      <option name="name" value="HDP Releases" />
+      <option name="url" value="http://repo.hortonworks.com/content/repositories/releases/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="elasticsearch-releases" />
+      <option name="name" value="elasticsearch-releases" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="kinetica-releases" />
+      <option name="name" value="kinetica-releases" />
+      <option name="url" value="http://files.kinetica.com/nexus/content/repositories/releases/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPJetty" />
+      <option name="name" value="HDP Jetty" />
+      <option name="url" value="http://repo.hortonworks.com/content/repositories/jetty-hadoop/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cdh.repo" />
+      <option name="name" value="Cloudera Repositories" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="mapr-releases" />
+      <option name="name" value="mapr-releases" />
+      <option name="url" value="https://repository.mapr.com/maven/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="bintray-databricks-maven" />
+      <option name="name" value="bintray" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPJetty" />
+      <option name="name" value="HDP Jetty" />
+      <option name="url" value="https://repo.maven.apache.org/maven2/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="HDPReleases" />
+      <option name="name" value="HDP Releases" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="snapshots-repo" />
+      <option name="name" value="snapshots-repo" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="kinetica-releases" />
+      <option name="name" value="kinetica-releases" />
+      <option name="url" value="https://maven.aliyun.com/repository/public" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="local-repo" />
+      <option name="name" value="local-repo" />
+      <option name="url" value="file://C:\Users\Administrator\.m2\repository" />
+    </remote-repository>
+  </component>
+</project>

@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.kv.Errors",
+  "com.streamsets.pipeline.stage.processor.kv.LookupMode"
+]

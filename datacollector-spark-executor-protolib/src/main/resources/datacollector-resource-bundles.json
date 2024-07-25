@@ -1,0 +1,4 @@
+[
+  "com.streamsets.datacollector.pipeline.executor.spark.SparkDExecutor",
+  "com.streamsets.datacollector.pipeline.executor.spark.Errors"
+]

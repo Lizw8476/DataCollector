@@ -1,0 +1,72 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_hive_queryexecutor_HiveQueryDExecutor",
+	"type": "EXECUTOR",
+	"label": "Hive Query",
+	"description": "Executes Hive or Impala queries.",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Hive", "Query"],
+	"onlineHelpRefUrl": "index.html?contextID=task_mgm_4lk_fx",
+	"icon": "hive-executor.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_lib_hive_HiveConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Hive Connection Verifier",
+	"description": "Verifies connection to Hive",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_hive_HiveMetastoreDTarget",
+	"type": "TARGET",
+	"label": "Hive Metastore",
+	"description": "Updates the Hive Metastore.",
+	"version": 4,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_a4n_1ft_zv",
+	"icon": "hive.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_processor_hive_HiveMetadataDProcessor",
+	"type": "PROCESSOR",
+	"label": "Hive Metadata",
+	"description": "Generates Hive metadata and write information for HDFS",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_hpg_pft_zv",
+	"icon": "metadata.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_hive_HiveDTarget",
+	"type": "TARGET",
+	"label": "Hive Streaming",
+	"description": "Writes data to Hive tables using the streaming API. Requires ORC storage format.",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_cx3_lhh_ht",
+	"icon": "hive.png",
+	"connectionVerifierStage": false
+ }
+]

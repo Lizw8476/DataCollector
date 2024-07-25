@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.origin.omniture.Groups",
+  "com.streamsets.pipeline.stage.origin.omniture.OmnitureDSource",
+  "com.streamsets.pipeline.stage.origin.omniture.Errors",
+  "com.streamsets.pipeline.stage.origin.omniture.HttpClientMode"
+]

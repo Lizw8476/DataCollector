@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.lib.aws.SseOption",
+  "com.streamsets.pipeline.lib.aws.Errors"
+]

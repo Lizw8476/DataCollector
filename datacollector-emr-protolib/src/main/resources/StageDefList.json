@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_datacollector_lib_emr_EMRServerlessConnectionVerifier",
+	"type": "SOURCE",
+	"label": "AWS EMR Serverless Connection Verifier",
+	"description": "Verifies connections for Amazon EMR Serverless",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_datacollector_lib_emr_EMRClusterConnectionVerifier",
+	"type": "SOURCE",
+	"label": "AWS EMR Connection Verifier",
+	"description": "Verifies connections for Amazon EMR Cluster",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

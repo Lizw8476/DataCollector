@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.destination.mapreduce.MapReduceDExecutor",
+  "com.streamsets.pipeline.stage.destination.mapreduce.Groups"
+]

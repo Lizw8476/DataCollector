@@ -1,0 +1,83 @@
+package com.streamsets.pipeline.stage.origin.jdbc.cdc.constants;
+
+import com.streamsets.pipeline.stage.origin.jdbc.cdc.entity.table.LogMinerContent;
+import java.math.BigDecimal;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.TimeUnit;
+
+public abstract class RuntimeConstants {
+   public static final String LIST_TO_STRING_DELIMITER = "\n";
+   public static final String SQUARE_BULLET = "□ ";
+   public static final String EMPTY_SET = "∅";
+   public static final long SECOND_TO_MILLISECONDS = 1000L;
+   public static final int MAX_BATCH_WAIT_TIME_FOREVER = -1;
+   public static final int MAX_BATCH_WAIT_TIME_NOWAIT = 0;
+   public static final int MAX_BATCH_WAIT_TIME_MINIMUM = 5000;
+   public static final int SESSION_INTEGRITY_CHECK_WAIT_TIME = 5000;
+   public static final BigDecimal CURRENT_SYSTEM_CHANGE_NUMBER_BACKTRACK = new BigDecimal(-1);
+   public static final int MAX_BATCH_SIZE_PREVIEW = 10;
+   public static final int MAX_BATCH_WAIT_TIME_PREVIEW = 5000;
+   public static final long DISRUPTOR_KEY_START_VALUE = -1L;
+   public static final long DISRUPTOR_SHUTDOWN_TIMEOUT = 5000L;
+   public static final int CONNECTION_VALIDATION_NO_TIMEOUT = 0;
+   public static final int CONNECTION_VALIDATION_TIMEOUT = 30;
+   public static final int CONNECTION_VALIDATION_RETRIES = 120;
+   public static final int CONNECTION_VALIDATION_WAIT = 1000;
+   public static final int CONNECTION_PING_TIMEOUT = 30000;
+   public static final long DATABASE_TIME_SAFETY_DISTANCE = 1L;
+   public static final int MAX_TRANSACTION_DURATION_FOREVER = -1;
+   public static final int MAX_TRANSACTION_RETENTION_FOREVER = -1;
+   public static final int MAX_TRANSACTION_RETENTION_NONE = 0;
+   public static final int MAX_OPERATIONS_GAP_FOREVER = -1;
+   public static final int ARCHIVED_LOGS_WAIT_FOREVER = -1;
+   public static final int PARSER_THREADS_AS_PROCESSORS = 0;
+   public static final long PARSER_PARK_TIME = 10L;
+   public static final int ORACLE_EXCEPTION_MAX_NESTED_DEPTH = 10;
+   public static final long ORACLE_EXCEPTION_RETRY_WAIT_TIME;
+   public static final long ORACLE_EXCEPTION_MAX_TIME;
+   public static final long ORACLE_EXCEPTION_MAX_RETRIES;
+   public static final long ANCHORED_CHANGE_DURATION_ALARM_THRESHOLD = 30L;
+   public static final long ANCHORED_CHANGE_DURATION_SCALE_THRESHOLD = 2L;
+   public static final String MAIN_THREAD_NAME_PATTERN = "{0} - <Oracle CDC Origin Main>::<{1}>";
+   public static final String WORKER_THREAD_NAME_PATTERN = "{0} - <Oracle CDC Origin Worker>::<{1}>::{2}::<%d>";
+   public static final String DELVER_THREAD_NAME_PATTERN = "{0} - <Oracle CDC Origin Delver>::<{1}>::{2}::<%d>";
+   public static final String MERGER_THREAD_NAME_PATTERN = "{0} - <Oracle CDC Origin Merger>::<{1}>::{2}::<%d>";
+   public static final String PLACEHOLDER_PREFIX = "${";
+   public static final String PLACEHOLDER_SUFFIX = "}";
+   public static final String INPUT_DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
+   public static final String SIMPLE_LOCAL_DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
+   public static final String LOCAL_DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS";
+   public static final String SIMPLE_ZONED_DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss VV";
+   public static final String ZONED_DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS VV";
+   public static final DateTimeFormatter SIMPLE_LOCAL_DATETIME_FORMATTER;
+   public static final DateTimeFormatter LOCAL_DATETIME_FORMATTER;
+   public static final DateTimeFormatter SIMPLE_ZONED_DATETIME_FORMATTER;
+   public static final DateTimeFormatter ZONED_DATETIME_FORMATTER;
+   public static final String OPERATION_QUALIFIER_TEMPLATE = "%s\"%s";
+   public static final int REGEXP_INSENSITIVE_CASE = 66;
+   public static final int REGEXP_SENSITIVE_CASE = 0;
+   public static final LogMinerContent BIGGEST_LOGMINER_CONTENT;
+   public static final int NO_FACTOR = 1;
+   public static final int ZERO_FACTOR_INCREMENT = 0;
+   public static final int ONE_FACTOR_INCREMENT = 1;
+   public static final int FACTOR_POWER = 2;
+   public static final int MAXIMUM_FACTOR;
+   public static final int UNLIMITED_LOB_SIZE = -1;
+   public static final long ONE_HOUR = 3600000L;
+   public static final Charset BLOB_CHARSET;
+
+   static {
+      ORACLE_EXCEPTION_RETRY_WAIT_TIME = TimeUnit.SECONDS.toMillis(5L);
+      ORACLE_EXCEPTION_MAX_TIME = TimeUnit.MINUTES.toMillis(10L);
+      ORACLE_EXCEPTION_MAX_RETRIES = ORACLE_EXCEPTION_MAX_TIME / ORACLE_EXCEPTION_RETRY_WAIT_TIME;
+      SIMPLE_LOCAL_DATETIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+      LOCAL_DATETIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
+      SIMPLE_ZONED_DATETIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss VV");
+      ZONED_DATETIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS VV");
+      BIGGEST_LOGMINER_CONTENT = LogMinerContent.dummy(new BigDecimal(Long.MAX_VALUE));
+      MAXIMUM_FACTOR = (int)Math.floor(Math.pow(2.147483647E9, 0.5));
+      BLOB_CHARSET = StandardCharsets.UTF_8;
+   }
+}

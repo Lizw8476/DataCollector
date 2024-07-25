@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.kinetica.KineticaDTarget",
+  "com.streamsets.pipeline.stage.kinetica.Errors",
+  "com.streamsets.pipeline.stage.kinetica.Groups"
+]

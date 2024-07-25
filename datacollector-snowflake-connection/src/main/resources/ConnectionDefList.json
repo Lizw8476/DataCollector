@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_connection_snowpipe_SnowpipeConnection",
+	"type": "STREAMSETS_SNOWPIPE",
+	"label": "Snowpipe",
+	"description": "Defines a Snowpipe Connection",
+	"version": 2
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_connection_snowflake_SnowflakeConnection",
+	"type": "STREAMSETS_SNOWFLAKE",
+	"label": "Snowflake",
+	"description": "Connects to Snowflake",
+	"version": 8
+ }
+]

@@ -1,0 +1,28 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: hdfsTargetConfigBean.dataGeneratorFormatConfig.basicAuthUserInfo
+          value: ""
+      - setConfig:
+          name: hdfsTargetConfigBean.dataGeneratorFormatConfig.basicAuthUserInfoForRegistration
+          value: ""
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: hdfsTargetConfigBean.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 7
+    actions:
+      - setConfig:
+          name: hdfsTargetConfigBean.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: hdfsTargetConfigBean.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

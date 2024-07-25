@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.destination.influxdb2.Influx2ConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.influxdb2.Influx2DTarget"
+]

@@ -1,0 +1,25 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: ^gcsTargetConfig.credentials.(.*$)
+          newNamePattern: gcsTargetConfig.credentials.connection.(0)
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: gcsTargetConfig.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: gcsTargetConfig.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: gcsTargetConfig.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

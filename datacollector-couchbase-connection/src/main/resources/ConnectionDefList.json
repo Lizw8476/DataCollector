@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_connection_couchbase_CouchbaseConnection",
+	"type": "STREAMSETS_COUCHBASE",
+	"label": "Couchbase",
+	"description": "Connects to Couchbase Cluster",
+	"version": 1
+ }
+]

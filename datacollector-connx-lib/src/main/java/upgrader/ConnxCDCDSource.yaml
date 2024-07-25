@@ -1,0 +1,11 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - removeConfigs:
+          namePattern: connxCDCSourceConfigBean.jdbcRecordType

@@ -1,0 +1,17 @@
+[
+  "com.streamsets.pipeline.stage.destination.couchbase.CouchbaseDTarget",
+  "com.streamsets.pipeline.stage.origin.couchbase.CouchbaseDSource",
+  "com.streamsets.pipeline.stage.destination.couchbase.UnsupportedOperationType",
+  "com.streamsets.pipeline.stage.processor.couchbase.CouchbaseDProcessor",
+  "com.streamsets.pipeline.stage.destination.couchbase.Groups",
+  "com.streamsets.pipeline.stage.processor.couchbase.LookupType",
+  "com.streamsets.pipeline.stage.origin.couchbase.Groups",
+  "com.streamsets.pipeline.stage.processor.couchbase.MissingValueType",
+  "com.streamsets.pipeline.lib.couchbase.ValidationErrors",
+  "com.streamsets.pipeline.stage.destination.couchbase.WriteOperationType",
+  "com.streamsets.pipeline.stage.destination.couchbase.SubdocOperationType",
+  "com.streamsets.pipeline.lib.couchbase.Errors",
+  "com.streamsets.pipeline.stage.processor.couchbase.MultipleValueType",
+  "com.streamsets.pipeline.stage.destination.couchbase.DurabilityMethodType",
+  "com.streamsets.pipeline.stage.processor.couchbase.Groups"
+]

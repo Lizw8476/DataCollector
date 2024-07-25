@@ -39,7 +39,7 @@ public class GetPipelineFragmentConfigCommand extends BaseCommand {
       }
 
       if (this.get == null) {
-         this.get = "PipelineFragment";
+         this.get = "fragment";
       }
 
       try {

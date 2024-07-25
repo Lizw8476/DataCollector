@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_kinetica_KineticaDTarget",
+	"type": "TARGET",
+	"label": "KineticaDB",
+	"description": "Inserts data into KineticaDB",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_r1q_vxg_qbb",
+	"icon": "kinetica.png",
+	"connectionVerifierStage": false
+ }
+]

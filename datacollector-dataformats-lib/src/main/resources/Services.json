@@ -1,0 +1,6 @@
+[
+  "com.streamsets.service.generator.SdcRecordGeneratorServiceImpl",
+  "com.streamsets.service.generator.DataGeneratorServiceImpl",
+  "com.streamsets.service.parser.LogParserServiceImpl",
+  "com.streamsets.service.parser.DataParserServiceImpl"
+]

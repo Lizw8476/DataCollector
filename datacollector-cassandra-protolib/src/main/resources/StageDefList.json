@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_cassandra_CassandraDTarget",
+	"type": "TARGET",
+	"label": "Cassandra",
+	"description": "Writes data to Cassandra",
+	"version": 8,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_t1d_z3l_sr",
+	"icon": "cassandra.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_cassandra_CassandraConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Cassandra Connection Verifier",
+	"description": "Verifies connections for Cassandra",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

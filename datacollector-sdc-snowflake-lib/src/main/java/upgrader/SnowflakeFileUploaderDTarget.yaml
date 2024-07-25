@@ -1,0 +1,185 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: config.useSnowflakeRole
+          newNamePattern: config.snowflakeConnection.useSnowflakeRole
+      - renameConfig:
+          oldNamePattern: config.customSnowflakeRole
+          newNamePattern: config.snowflakeConnection.customSnowflakeRole
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: config.connectionProperties
+          newNamePattern: config.snowflakeConnection.connectionProperties
+  - toVersion: 4
+    actions:
+      # connection upgrader
+      - setConfig:
+          name: config.snowflakeConnection.useSnowflakeOrganizationURL
+          value: false
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "US_WEST_2"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_WEST_2"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "US_EAST_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_EAST_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CA_CENTRAL_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_CA_CENTRAL_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EU_WEST_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_EU_WEST_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EU_CENTRAL_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_EU_CENTRAL_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_2"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_2"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EAST_US_2__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_EAST_US_2"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CANADA_CENTRAL__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_CANADA_CENTRAL"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "WEST_EUROPE__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_WEST_EUROPE"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AUSTRALIA_EAST__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_AUSTRALIA_EAST"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "SOUTHEAST_ASIA__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_SOUTHEAST_ASIA"
+      ##
+  - toVersion: 5
+    actions:
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: config.snowflakeConnection.useCustomUrl
+          value: true
+      - setConfig:
+          # we send the snowflakeRegion back to default as CUSTOM_URL disappears
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_WEST_2"
+  - toVersion: 6
+    actions:
+      - removeConfigs:
+          # for some reason the config was there, but doing nothing
+          namePattern: config.csv.defaultsFromSnowflake
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "AVRO"
+          oldNamePattern: config.avroParquetOrc.trimSpaces
+          newNamePattern: config.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "AVRO"
+          oldNamePattern: config.avroParquetOrc.nullIf
+          newNamePattern: config.snowflakeFileFormatConfig.nullIf
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "CSV"
+          oldNamePattern: config.csv.trimSpaces
+          newNamePattern: config.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "CSV"
+          oldNamePattern: config.csv.nullIf
+          newNamePattern: config.snowflakeFileFormatConfig.nullIf
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "JSON"
+          oldNamePattern: config.json.trimSpaces
+          newNamePattern: config.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "JSON"
+          oldNamePattern: config.json.nullIf
+          newNamePattern: config.snowflakeFileFormatConfig.nullIf
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "ORC"
+          oldNamePattern: config.avroParquetOrc.trimSpaces
+          newNamePattern: config.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "ORC"
+          oldNamePattern: config.avroParquetOrc.nullIf
+          newNamePattern: config.snowflakeFileFormatConfig.nullIf
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "PARQUET"
+          oldNamePattern: config.avroParquetOrc.trimSpaces
+          newNamePattern: config.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "PARQUET"
+          oldNamePattern: config.avroParquetOrc.nullIf
+          newNamePattern: config.snowflakeFileFormatConfig.nullIf
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "XML"
+          oldNamePattern: config.xml.trimSpaces
+          newNamePattern: config.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          lookForName: config.dataFormat
+          ifValueMatches: "XML"
+          oldNamePattern: config.xml.nullIf
+          newNamePattern: config.snowflakeFileFormatConfig.nullIf
+      - removeConfigs:
+          namePattern: config.csv.trimSpaces
+      - removeConfigs:
+          namePattern: config.csv.nullIf
+      - removeConfigs:
+          namePattern: config.json.trimSpaces
+      - removeConfigs:
+          namePattern: config.json.nullIf
+      - removeConfigs:
+          namePattern: config.avroParquetOrc.trimSpaces
+      - removeConfigs:
+          namePattern: config.avroParquetOrc.nullIf
+      - removeConfigs:
+          namePattern: config.xml.trimSpaces
+      - removeConfigs:
+          namePattern: config.xml.nullIf
+  - toVersion: 7
+    actions:
+      - removeConfigs:
+          namePattern: config.snowflakeConnection.useSnowflakeRole

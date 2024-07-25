@@ -1,0 +1,10 @@
+[
+  "com.streamsets.pipeline.config.CompressionLibrary",
+  "com.streamsets.pipeline.lib.parser.Errors",
+  "com.streamsets.pipeline.lib.generator.Errors",
+  "com.streamsets.pipeline.config.Compression",
+  "com.streamsets.pipeline.config.DestinationAvroSchemaSource",
+  "com.streamsets.pipeline.config.AvroSchemaLookupMode",
+  "com.streamsets.pipeline.config.AvroCompression",
+  "com.streamsets.pipeline.config.OriginAvroSchemaSource"
+]

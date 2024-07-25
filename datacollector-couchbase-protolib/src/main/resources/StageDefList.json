@@ -1,0 +1,58 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_couchbase_CouchbaseDTarget",
+	"type": "TARGET",
+	"label": "Couchbase",
+	"description": "Writes data to Couchbase",
+	"version": 6,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_cnl_dwq_h2b",
+	"icon": "couchbase.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_couchbase_CouchbaseDSource",
+	"type": "SOURCE",
+	"label": "Couchbase",
+	"description": "Reads data from Couchbase",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_wtp_kjc_fzb",
+	"icon": "couchbase.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_processor_couchbase_CouchbaseDProcessor",
+	"type": "PROCESSOR",
+	"label": "Couchbase Lookup",
+	"description": "Performs Couchbase lookups to enrich records",
+	"version": 4,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_h5g_xxg_h3b",
+	"icon": "couchbase.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_couchbase_CouchbaseConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Couchbase Connection Verifier",
+	"description": "Verifies connections for Couchbase",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

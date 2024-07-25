@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.conf.connection.BlobStorageConnection",
+  "com.streamsets.pipeline.stage.conf.connection.ADLSGen2Connection",
+  "com.streamsets.pipeline.stage.common.synapse.AzureSynapseConnection"
+]

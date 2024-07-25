@@ -1,0 +1,13 @@
+[
+  "com.streamsets.pipeline.stage.lib.Errors",
+  "com.streamsets.pipeline.stage.origin.snowflake.Groups",
+  "com.streamsets.pipeline.stage.executor.snowflake.QueryMode",
+  "com.streamsets.pipeline.stage.destination.snowflake.Groups",
+  "com.streamsets.pipeline.stage.destination.snowflake.SnowflakeDTarget",
+  "com.streamsets.pipeline.stage.destination.snowflake.uploader.Groups",
+  "com.streamsets.pipeline.stage.executor.snowflake.Groups",
+  "com.streamsets.pipeline.stage.executor.snowflake.SnowflakeDExecutor",
+  "com.streamsets.pipeline.stage.origin.snowflake.SnowflakeBulkDSource",
+  "com.streamsets.pipeline.stage.destination.snowflake.uploader.SnowflakeFileUploaderDTarget",
+  "com.streamsets.pipeline.stage.destination.snowflake.SnowflakeS3Region"
+]

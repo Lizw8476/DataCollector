@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_connection_ConnxConnectionVerifier",
+	"type": "SOURCE",
+	"label": "ConnX Connection Verifier",
+	"description": "Verifies connections for ConnX",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_ConnxDSource",
+	"type": "SOURCE",
+	"label": "CONNX",
+	"description": "Reads data from CONNX Server.",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["CONNX", "SAG", "SoftwareAG"],
+	"onlineHelpRefUrl": "index.html?contextID=task_xl2_q4b_dwb",
+	"icon": "connx_mainframe.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_ConnxCDCDSource",
+	"type": "SOURCE",
+	"label": "CONNX CDC",
+	"description": "Reads change data from CONNX Server.",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["CONNX", "SAG", "SoftwareAG", "CDC"],
+	"onlineHelpRefUrl": "index.html?contextID=task_qxw_r4b_dwb",
+	"icon": "connx_mainframe.png",
+	"connectionVerifierStage": false
+ }
+]

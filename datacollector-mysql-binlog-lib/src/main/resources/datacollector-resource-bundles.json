@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.origin.mysql.MySQLErrorState",
+  "com.streamsets.pipeline.stage.origin.mysql.Errors",
+  "com.streamsets.pipeline.stage.origin.mysql.MySQLBinLogConnectionGroups",
+  "com.streamsets.pipeline.stage.origin.mysql.MySQLErrorCode",
+  "com.streamsets.pipeline.stage.origin.mysql.MysqlDSource"
+]

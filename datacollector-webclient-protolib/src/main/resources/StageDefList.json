@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_webclient_description_WebClientDProcessor",
+	"type": "PROCESSOR",
+	"label": "Web Client",
+	"description": "Processor to execute HTTP/S requests",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "web_client_processor.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_webclient_description_WebClientDOrigin",
+	"type": "SOURCE",
+	"label": "Web Client",
+	"description": "Origin to execute HTTP/S requests",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "web_client_origin.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_webclient_description_WebClientDDestination",
+	"type": "TARGET",
+	"label": "Web Client",
+	"description": "Destination to execute HTTP/s requests",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "web_client_destination.png",
+	"connectionVerifierStage": false
+ }
+]

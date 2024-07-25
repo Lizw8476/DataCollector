@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_hbase_HBaseDTarget",
+	"type": "TARGET",
+	"label": "HBase",
+	"description": "Writes data to HBase",
+	"version": 4,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_pyq_qx5_vr",
+	"icon": "hbase.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_processor_hbase_HBaseLookupDProcessor",
+	"type": "PROCESSOR",
+	"label": "HBase Lookup",
+	"description": "Performs KV lookups to enrich records",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_z25_b3q_bw",
+	"icon": "hbase.png",
+	"connectionVerifierStage": false
+ }
+]

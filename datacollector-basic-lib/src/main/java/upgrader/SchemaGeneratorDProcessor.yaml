@@ -1,0 +1,42 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: config.attributeName
+          newNamePattern: config.avroSchemaGeneratorConfig.attributeName
+      - renameConfig:
+          oldNamePattern: config.avroNamespace
+          newNamePattern: config.avroSchemaGeneratorConfig.avroNamespace
+      - renameConfig:
+          oldNamePattern: config.avroDoc
+          newNamePattern: config.avroSchemaGeneratorConfig.avroDoc
+      - renameConfig:
+          oldNamePattern: config.avroNullableFields
+          newNamePattern: config.avroSchemaGeneratorConfig.avroNullableFields
+      - renameConfig:
+          oldNamePattern: config.avroDefaultNullable
+          newNamePattern: config.avroSchemaGeneratorConfig.avroDefaultNullable
+      - renameConfig:
+          oldNamePattern: config.avroDefaultTypes
+          newNamePattern: config.avroSchemaGeneratorConfig.avroDefaultTypes
+      - renameConfig:
+          oldNamePattern: config.avroExpandTypes
+          newNamePattern: config.avroSchemaGeneratorConfig.avroExpandTypes
+      - renameConfig:
+          oldNamePattern: config.precisionAttribute
+          newNamePattern: config.avroSchemaGeneratorConfig.precisionAttribute
+      - renameConfig:
+          oldNamePattern: config.scaleAttribute
+          newNamePattern: config.avroSchemaGeneratorConfig.scaleAttribute
+      - renameConfig:
+          oldNamePattern: config.defaultPrecision
+          newNamePattern: config.avroSchemaGeneratorConfig.defaultPrecision
+      - renameConfig:
+          oldNamePattern: config.defaultScale
+          newNamePattern: config.avroSchemaGeneratorConfig.defaultScale

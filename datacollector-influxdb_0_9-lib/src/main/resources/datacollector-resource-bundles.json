@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.destination.influxdb.InfluxDTarget",
+  "com.streamsets.pipeline.stage.destination.influxdb.Groups",
+  "com.streamsets.pipeline.stage.destination.influxdb.RecordConverterType",
+  "com.streamsets.pipeline.stage.destination.influxdb.Errors"
+]

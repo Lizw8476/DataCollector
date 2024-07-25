@@ -1,0 +1,14 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 9
+    actions:
+      - setConfig:
+          name: jmsConfig.prefixAllHeaders
+          value: false
+

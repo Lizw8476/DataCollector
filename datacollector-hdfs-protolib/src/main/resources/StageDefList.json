@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_hdfs_HdfsDTarget",
+	"type": "TARGET",
+	"label": "Hadoop FS",
+	"description": "Writes to a Hadoop file system",
+	"version": 7,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["HDFS", "Hadoop", "File", "FileSystem", "FS"],
+	"onlineHelpRefUrl": "index.html?contextID=task_m2m_skm_zq",
+	"icon": "hdfs.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_hdfs_metadataexecutor_HdfsMetadataDExecutor",
+	"type": "EXECUTOR",
+	"label": "HDFS File Metadata",
+	"description": "Changes HDFS file metadata such as renaming files or changing permissions.",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["HDFS", "Hadoop", "File", "FileSystem", "Distributed"],
+	"onlineHelpRefUrl": "index.html?contextID=task_m3v_5lk_fx",
+	"icon": "hdfs-executor.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_hdfs_HdfsDSource",
+	"type": "SOURCE",
+	"label": "Hadoop FS Standalone",
+	"description": "Reads files from a Hadoop file system",
+	"version": 8,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["HDFS", "Hadoop", "File", "FileSystem", "FS", "Standalone"],
+	"onlineHelpRefUrl": "index.html#/datacollector/UserGuide/Origins/HDFSStandalone.html#task_l3t_sdm_hdb",
+	"icon": "hdfs-multithreaded.png",
+	"connectionVerifierStage": false
+ }
+]

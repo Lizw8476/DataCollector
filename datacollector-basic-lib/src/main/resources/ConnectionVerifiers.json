@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.lib.remote.RemoteConnectionVerifier",
+  "com.streamsets.pipeline.stage.origin.opcua.OpcUaClientConnectionVerifier",
+  "com.streamsets.pipeline.stage.origin.mqtt.connection.MqttConnectionVerifier",
+  "com.streamsets.pipeline.common.coap.CoapClientConnectionVerifier"
+]

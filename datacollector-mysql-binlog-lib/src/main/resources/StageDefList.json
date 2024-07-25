@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_mysql_MysqlDSource",
+	"type": "SOURCE",
+	"label": "MySQL Binary Log",
+	"description": "Reads MySQL binary log from MySQL server.",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["SQL", "MySQL", "Aurora", "Amazon", "AWS"],
+	"onlineHelpRefUrl": "index.html?contextID=task_qbt_kyh_xx",
+	"icon": "mysql.png",
+	"connectionVerifierStage": false
+ }
+]

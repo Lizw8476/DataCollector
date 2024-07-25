@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.mleap.MLeapDProcessor",
+  "com.streamsets.pipeline.stage.processor.mleap.MLeapProcessorConfigBean"
+]

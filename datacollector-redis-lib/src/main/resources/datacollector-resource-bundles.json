@@ -1,0 +1,13 @@
+[
+  "com.streamsets.pipeline.stage.origin.redis.Errors",
+  "com.streamsets.pipeline.stage.origin.redis.Groups",
+  "com.streamsets.pipeline.stage.processor.kv.redis.RedisLookupDProcessor",
+  "com.streamsets.pipeline.stage.destination.redis.Groups",
+  "com.streamsets.pipeline.stage.destination.redis.Errors",
+  "com.streamsets.pipeline.stage.origin.redis.RedisDSource",
+  "com.streamsets.pipeline.stage.destination.redis.ModeType",
+  "com.streamsets.pipeline.stage.processor.kv.redis.Errors",
+  "com.streamsets.pipeline.stage.processor.kv.redis.Groups",
+  "com.streamsets.pipeline.stage.destination.redis.RedisDTarget",
+  "com.streamsets.pipeline.lib.redis.DataType"
+]

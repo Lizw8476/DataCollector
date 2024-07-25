@@ -1,0 +1,16 @@
+[
+  "com.streamsets.pipeline.stage.cloudstorage.destination.GoogleCloudStorageDTarget",
+  "com.streamsets.pipeline.stage.pubsub.origin.PubSubDSource",
+  "com.streamsets.pipeline.stage.cloudstorage.lib.connection.CloudStorageConnectionVerifier",
+  "com.streamsets.pipeline.stage.cloudstorage.origin.GoogleCloudStorageDSource",
+  "com.streamsets.pipeline.stage.bigquery.enterprise.executor.BigQueryDExecutor",
+  "com.streamsets.pipeline.stage.bigquery.enterprise.destination.BigQueryDTarget",
+  "com.streamsets.pipeline.stage.bigquery.origin.BigQueryDSource",
+  "com.streamsets.pipeline.stage.cloudstorage.executor.GoogleCloudStorageDExecutor",
+  "com.streamsets.pipeline.stage.cloudstorage.destination.ToErrorGoogleCloudStorageDTarget",
+  "com.streamsets.pipeline.stage.pubsub.destination.ToErrorPubSubDTarget",
+  "com.streamsets.pipeline.stage.bigquery.lib.connection.BigQueryConnectionVerifier",
+  "com.streamsets.pipeline.stage.pubsub.destination.PubSubDTarget",
+  "com.streamsets.pipeline.stage.pubsub.lib.connection.PubSubConnectionVerifier",
+  "com.streamsets.pipeline.stage.bigquery.destination.BigQueryDTarget"
+]

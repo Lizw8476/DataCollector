@@ -1,0 +1,57 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 11
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.connectionString
+          newNamePattern: hikariConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.useCredentials
+          newNamePattern: hikariConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.username
+          newNamePattern: hikariConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.password
+          newNamePattern: hikariConfigBean.connection.password
+
+  - toVersion: 12
+    actions:
+      - renameConfig:
+          oldNamePattern: schema
+          newNamePattern: jdbcTargetConfigBean.schema
+      - renameConfig:
+          oldNamePattern: tableNameTemplate
+          newNamePattern: jdbcTargetConfigBean.tableNameTemplate
+      - renameConfig:
+          oldNamePattern: columnNames
+          newNamePattern: jdbcTargetConfigBean.columnNames
+      - renameConfig:
+          oldNamePattern: encloseTableName
+          newNamePattern: jdbcTargetConfigBean.encloseTableName
+      - renameConfig:
+          oldNamePattern: changeLogFormat
+          newNamePattern: jdbcTargetConfigBean.changeLogFormat
+      - renameConfig:
+          oldNamePattern: defaultOperation
+          newNamePattern: jdbcTargetConfigBean.defaultOperation
+      - renameConfig:
+          oldNamePattern: unsupportedAction
+          newNamePattern: jdbcTargetConfigBean.unsupportedAction
+      - renameConfig:
+          oldNamePattern: useMultiRowInsert
+          newNamePattern: jdbcTargetConfigBean.useMultiRowInsert
+      - renameConfig:
+          oldNamePattern: maxPrepStmtParameters
+          newNamePattern: jdbcTargetConfigBean.maxPrepStmtParameters
+      - renameConfig:
+          oldNamePattern: rollbackOnError
+          newNamePattern: jdbcTargetConfigBean.rollbackOnError
+      - renameConfig:
+          oldNamePattern: customDataSqlStateCodes
+          newNamePattern: jdbcTargetConfigBean.customDataSqlStateCodes

@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_hive_HiveConnection",
+	"type": "STREAMSETS_HIVE",
+	"label": "Hive",
+	"description": "Connects to Hive",
+	"version": 1
+ }
+]

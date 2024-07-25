@@ -1,0 +1,77 @@
+#
+# Copyright (c) 2023 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: config.hikariConfigBean.connectionString
+          value: ${value('config.hikariConfigBean.connectionString')}
+      - replaceConfig:
+          name: config.hikariConfigBean.connectionString
+          ifOldValueMatches: jdbc:spark(.*)
+          newValueFromMatchIndex: 1
+      - replaceConfig:
+          name: config.hikariConfigBean.connectionString
+          newValue: ${"jdbc:databricks$$$"}
+          tokenForOldValue: $$$
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: config.accessKey
+          newNamePattern: config.s3Connection.awsConfig.awsAccessKeyId
+      - renameConfig:
+          oldNamePattern: config.secretKey
+          newNamePattern: config.s3Connection.awsConfig.awsSecretAccessKey
+  - toVersion: 4
+    actions:
+      - setConfig:
+          lookForName: config.azureAuth
+          ifValueMatches: "OAUTH"
+          name: config.adlsGen2Connection.authMethod
+          value: "CLIENT"
+      - setConfig:
+          lookForName: config.azureAuth
+          ifValueMatches: "SHARED_KEY"
+          name: config.adlsGen2Connection.authMethod
+          value: "SHARED_KEY"
+      - removeConfigs:
+          namePattern: config.azureAuth
+      - renameConfig:
+          oldNamePattern: config.sharedKey
+          newNamePattern: config.adlsGen2Connection.accountKey
+      - renameConfig:
+          oldNamePattern: config.accountName
+          newNamePattern: config.adlsGen2Connection.accountFQDN
+      - renameConfig:
+          oldNamePattern: config.clientId
+          newNamePattern: config.adlsGen2Connection.clientId
+      - renameConfig:
+          oldNamePattern: config.clientKey
+          newNamePattern: config.adlsGen2Connection.clientKey
+      - setConfig:
+          name: config.adlsGen2Connection.endpointType
+          value: "URL"
+      - renameConfig:
+          oldNamePattern: config.authTokenEndpoint
+          newNamePattern: config.adlsGen2Connection.endpointURL
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: config.hikariConfigBean.connectionString
+          newNamePattern: config.hikariConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: config.hikariConfigBean.password
+          newNamePattern: config.hikariConfigBean.connection.password
+      - setConfig:
+          lookForName: config.hikariConfigBean.useCredentials
+          ifValueMatches: false
+          name: config.hikariConfigBean.connection.password
+          value: ""
+      - removeConfigs:
+          namePattern: config.hikariConfigBean.useCredentials
+      - removeConfigs:
+          namePattern: config.hikariConfigBean.username

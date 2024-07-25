@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.tensorflow.TensorFlowDProcessor",
+  "com.streamsets.pipeline.stage.processor.tensorflow.Groups"
+]

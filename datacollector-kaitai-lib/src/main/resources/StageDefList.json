@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_kaitai_KaitaiStructDProcessor",
+	"type": "PROCESSOR",
+	"label": "Kaitai Struct Parser",
+	"description": "Parser for binary data based on Kaitai Struct",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_pxh_3pm_sxb",
+	"icon": "kaitai.png",
+	"connectionVerifierStage": false
+ }
+]

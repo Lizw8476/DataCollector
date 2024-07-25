@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.lib.connection.snowflake.connection.SnowflakeConnectionVerifier",
+  "com.streamsets.pipeline.lib.connection.snowflake.connection.SnowpipeConnectionVerifier"
+]

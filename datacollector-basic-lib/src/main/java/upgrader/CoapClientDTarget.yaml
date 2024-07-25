@@ -1,0 +1,25 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.resourceUrl
+          newNamePattern: conf.connection.resourceUrl
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: conf.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: conf.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: conf.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

@@ -1,0 +1,22 @@
+[
+  "com.streamsets.pipeline.stage.webclient.common.domain.OAuth2GrantTypeValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.PaginationModeValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.SigningAlgorithmValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.GroupingStyleValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.SecureProtocolVersionValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.TrustStoreLocationValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.KeyManagerAlgorithmValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.HttpIngestionModeValues",
+  "com.streamsets.pipeline.stage.webclient.common.definition.WebClientGroup",
+  "com.streamsets.pipeline.stage.webclient.common.condition.error.WebClientError",
+  "com.streamsets.pipeline.stage.webclient.common.domain.AuthenticationSchemeValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.DataInterchangePatternValues",
+  "com.streamsets.pipeline.stage.webclient.common.definition.WebClientSetting",
+  "com.streamsets.pipeline.stage.webclient.common.domain.HttpRequestMethodValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.KeyStoreTypeValues",
+  "com.streamsets.pipeline.stage.webclient.common.definition.WebClientSettingRoot",
+  "com.streamsets.pipeline.stage.webclient.common.domain.HttpCollectModeValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.KeyStoreLocationValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.CipherSuiteValues",
+  "com.streamsets.pipeline.stage.webclient.common.domain.TrustStoreTypeValues"
+]

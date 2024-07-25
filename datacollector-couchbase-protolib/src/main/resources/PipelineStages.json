@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.destination.couchbase.CouchbaseDTarget",
+  "com.streamsets.pipeline.stage.origin.couchbase.CouchbaseDSource",
+  "com.streamsets.pipeline.stage.processor.couchbase.CouchbaseDProcessor",
+  "com.streamsets.pipeline.lib.couchbase.CouchbaseConnectionVerifier"
+]

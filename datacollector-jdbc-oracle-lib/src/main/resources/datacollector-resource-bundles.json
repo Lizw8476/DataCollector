@@ -1,0 +1,9 @@
+[
+  "com.streamsets.pipeline.stage.origin.bulkload.OracleDSource",
+  "com.streamsets.pipeline.stage.origin.bulkload.Groups",
+  "com.streamsets.pipeline.stage.origin.jdbc.cdc.condition.error.OracleCDCOriginError",
+  "com.streamsets.pipeline.stage.origin.jdbc.cdc.description.OracleCDCDOrigin",
+  "com.streamsets.pipeline.stage.origin.bulkload.Errors",
+  "com.streamsets.pipeline.stage.origin.jdbc.cdc.definition.OracleCDCOriginGroup",
+  "com.streamsets.pipeline.stage.origin.jdbc.cdc.definition.OracleCDCOriginSetting"
+]

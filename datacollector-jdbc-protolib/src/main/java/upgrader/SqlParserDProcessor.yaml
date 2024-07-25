@@ -1,0 +1,40 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: configBean.putPseudocolumnsInHeader
+          value: false
+
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: configBean.useNewParser
+          value: false
+      - setConfig:
+          name: configBean.allowNulls
+          value: false
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: configBean.hikariConfigBean.connectionString
+          newNamePattern: configBean.hikariConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: configBean.hikariConfigBean.useCredentials
+          newNamePattern: configBean.hikariConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: configBean.hikariConfigBean.username
+          newNamePattern: configBean.hikariConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: configBean.hikariConfigBean.password
+          newNamePattern: configBean.hikariConfigBean.connection.password
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: configBean.parseThreadPoolSize
+          value: 1

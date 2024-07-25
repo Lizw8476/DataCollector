@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.processor.webclient.description.WebClientDProcessor",
+  "com.streamsets.pipeline.stage.origin.webclient.description.WebClientDOrigin",
+  "com.streamsets.pipeline.stage.destination.webclient.description.WebClientDDestination"
+]

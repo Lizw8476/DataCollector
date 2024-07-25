@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_redshift_AwsRedshiftConnection",
+	"type": "STREAMSETS_AWS_REDSHIFT",
+	"label": "Amazon Redshift",
+	"description": "Connects to Amazon Redshift",
+	"version": 1
+ }
+]

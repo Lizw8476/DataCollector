@@ -1,0 +1,73 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 39
+    actions:
+      - setConfig:
+          name: errorInformationLevel
+          value: FULL_ERROR_INFORMATION
+  - toVersion: 40
+    actions:
+      - removeConfigs:
+          namePattern: mesosDispatcherURL
+      - removeConfigs:
+          namePattern: hdfsS3ConfDir
+  - toVersion: 41
+    actions:
+      - removeConfigs:
+          namePattern: ludicrousModeInputCount
+  - toVersion: 42
+    actions:
+      - setConfig:
+          lookForName: sdcEmrConnection.provisionNewCluster
+          ifValueMatches: true
+          name: sdcEmrConnection.emrClusterOption
+          value: PROVISION_CLUSTER
+      - setConfig:
+          lookForName: sdcEmrConnection.provisionNewCluster
+          ifValueMatches: false
+          name: sdcEmrConnection.emrClusterOption
+          value: EXISTING_CLUSTER
+      - removeConfigs:
+         namePattern: sdcEmrConnection.provisionNewCluster
+      - setConfig:
+          lookForName: transformerEmrConnection.provisionNewCluster
+          ifValueMatches: true
+          name: transformerEmrConnection.emrClusterOption
+          value: PROVISION_CLUSTER
+      - setConfig:
+          lookForName: transformerEmrConnection.provisionNewCluster
+          ifValueMatches: false
+          name: transformerEmrConnection.emrClusterOption
+          value: EXISTING_CLUSTER
+      - removeConfigs:
+          namePattern: transformerEmrConnection.provisionNewCluster
+      - setConfig:
+          lookForName: sdcEmrConnection.createNewApplication
+          ifValueMatches: true
+          name: sdcEmrConnection.emrClusterOption
+          value: PROVISION_CLUSTER
+      - setConfig:
+          lookForName: sdcEmrConnection.createNewApplication
+          ifValueMatches: false
+          name: sdcEmrConnection.emrClusterOption
+          value: EXISTING_CLUSTER
+      - removeConfigs:
+          namePattern: sdcEmrConnection.createNewApplication
+      - setConfig:
+          lookForName: transformerEmrConnection.createNewApplication
+          ifValueMatches: true
+          name: transformerEmrConnection.emrClusterOption
+          value: PROVISION_CLUSTER
+      - setConfig:
+          lookForName: transformerEmrConnection.createNewApplication
+          ifValueMatches: false
+          name: transformerEmrConnection.emrClusterOption
+          value: EXISTING_CLUSTER
+      - removeConfigs:
+          namePattern: transformerEmrConnection.createNewApplication
+

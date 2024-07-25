@@ -1,0 +1,18 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: applicationByNameAndTags
+          value: false
+      - setConfig:
+          name: emrApplicationName
+          value: ""
+      - setConfig:
+          name: emrApplicationTags
+          value: []

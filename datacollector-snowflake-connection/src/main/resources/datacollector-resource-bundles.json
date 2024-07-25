@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.lib.connection.snowflake.SnowflakeRegion",
+  "com.streamsets.pipeline.lib.connection.snowflake.SnowflakeConnectionGroups",
+  "com.streamsets.pipeline.lib.connection.snowpipe.SnowpipeConnectionGroups",
+  "com.streamsets.pipeline.lib.connection.Errors"
+]

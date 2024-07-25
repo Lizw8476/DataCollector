@@ -1,0 +1,84 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 12
+    actions:
+      - removeConfigs:
+          namePattern: oracleCDCConfigBean.durationDictExtract
+  - toVersion: 13
+    actions:
+      - configStringListRemove:
+          name: oracleCDCConfigBean.baseConfigBean.changeTypes
+          value: SELECT_FOR_UPDATE
+          lookForName: oracleCDCConfigBean.parseQuery
+          ifValueMatches: True
+  - toVersion: 14
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConf.connectionString
+          newNamePattern: hikariConf.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariConf.useCredentials
+          newNamePattern: hikariConf.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariConf.username
+          newNamePattern: hikariConf.connection.username
+      - renameConfig:
+          oldNamePattern: hikariConf.password
+          newNamePattern: hikariConf.connection.password
+  - toVersion: 15
+    actions:
+      - setConfig:
+            name: oracleCDCConfigBean.putPseudocolumnsInHeader
+            value: false
+  - toVersion: 16
+    actions:
+      - setConfig:
+          name: oracleCDCConfigBean.maxBatchWaitTimeSecs
+          value: 0
+  - toVersion: 17
+    actions:
+      - setConfig:
+          name: oracleCDCConfigBean.baseConfigBean.queryTimeout
+          value: 1800
+      - setConfig:
+          name: oracleCDCConfigBean.lobsEnabled
+          value: false
+      - setConfig:
+          name: oracleCDCConfigBean.maxLobSize
+          value: 0
+  - toVersion: 18
+    actions:
+      - setConfig:
+          name: oracleCDCConfigBean.windowWaitTime
+          value: 5000
+      - setConfig:
+          name: oracleCDCConfigBean.windowWarmupTime
+          value: 5000
+  - toVersion: 19
+    actions:
+      - setConfig:
+          name: oracleCDCConfigBean.fetchStrategy
+          value: 'DIRECT'
+      - setConfig:
+          name: oracleCDCConfigBean.fetchOverflow
+          value: 500000
+  - toVersion: 20
+    actions:
+      - setConfig:
+          name: oracleCDCConfigBean.minimumOperationDistance
+          value: 1
+  - toVersion: 21
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConf.(.*$)
+          newNamePattern: hikariConfigBean.(0)
+  - toVersion: 22
+    actions:
+      - setConfig:
+          name: oracleCDCConfigBean.recordsCacheSize
+          value: -2

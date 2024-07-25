@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_connx_ConnxConnection",
+	"type": "STREAMSETS_CONNX",
+	"label": "CONNX",
+	"description": "Connects to Connx JDBC Server",
+	"version": 1
+ }
+]

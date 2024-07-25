@@ -1,0 +1,13 @@
+[
+  "com.streamsets.pipeline.stage.destination.hdfs.HdfsFileType",
+  "com.streamsets.pipeline.stage.destination.hdfs.HdfsSequenceFileCompressionType",
+  "com.streamsets.pipeline.stage.destination.hdfs.Groups",
+  "com.streamsets.pipeline.stage.destination.hdfs.HdfsDTarget",
+  "com.streamsets.pipeline.stage.destination.hdfs.metadataexecutor.HdfsMetadataDExecutor",
+  "com.streamsets.pipeline.stage.origin.hdfs.HdfsDSource",
+  "com.streamsets.pipeline.stage.destination.hdfs.LateRecordsAction",
+  "com.streamsets.pipeline.lib.hdfs.common.Errors",
+  "com.streamsets.pipeline.stage.origin.hdfs.Groups",
+  "com.streamsets.pipeline.stage.destination.hdfs.metadataexecutor.HdfsMetadataErrors",
+  "com.streamsets.pipeline.stage.destination.hdfs.CompressionMode"
+]

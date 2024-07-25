@@ -1,0 +1,43 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: configBean.mongoConfig.authenticationMechanism
+          value: DEFAULT
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: configBean.improveTypeConversion
+          value: false
+  - toVersion: 7
+    actions:
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.connectionString
+          newNamePattern: configBean.mongoConfig.connection.connectionString
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.authenticationType
+          newNamePattern: configBean.mongoConfig.connection.authenticationType
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.username
+          newNamePattern: configBean.mongoConfig.connection.username
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.password
+          newNamePattern: configBean.mongoConfig.connection.password
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.authSource
+          newNamePattern: configBean.mongoConfig.connection.authSource
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.authenticationMechanism
+          newNamePattern: configBean.mongoConfig.connection.authenticationMechanism
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.sslEnabled
+          newNamePattern: configBean.mongoConfig.connection.sslEnabled
+      - renameConfig:
+          oldNamePattern: configBean.mongoConfig.sslInvalidHostNameAllowed
+          newNamePattern: configBean.mongoConfig.connection.sslInvalidHostNameAllowed

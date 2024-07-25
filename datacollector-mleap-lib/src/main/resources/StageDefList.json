@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_mleap_MLeapDProcessor",
+	"type": "PROCESSOR",
+	"label": "MLeap Evaluator",
+	"description": "Uses machine learning models stored in MLeap format to generate evaluations, scoring, or classifications of data",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=ask_k44_2ys_cfb",
+	"icon": "mleap.png",
+	"connectionVerifierStage": false
+ }
+]

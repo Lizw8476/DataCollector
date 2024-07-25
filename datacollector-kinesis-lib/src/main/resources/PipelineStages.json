@@ -1,0 +1,9 @@
+[
+  "com.streamsets.pipeline.stage.destination.kinesis.KinesisDTarget",
+  "com.streamsets.pipeline.stage.lib.kinesis.verifier.KinesisFirehoseVerifier",
+  "com.streamsets.pipeline.stage.destination.kinesis.StatsKinesisDTarget",
+  "com.streamsets.pipeline.stage.destination.kinesis.ToErrorKinesisDTarget",
+  "com.streamsets.pipeline.stage.origin.kinesis.KinesisDSource",
+  "com.streamsets.pipeline.stage.destination.kinesis.FirehoseDTarget",
+  "com.streamsets.pipeline.stage.lib.kinesis.verifier.KinesisStreamVerifier"
+]

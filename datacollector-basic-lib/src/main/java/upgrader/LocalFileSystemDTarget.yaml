@@ -1,0 +1,28 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: configs.dataGeneratorFormatConfig.basicAuthUserInfo
+          value: ""
+      - setConfig:
+          name: configs.dataGeneratorFormatConfig.basicAuthUserInfoForRegistration
+          value: ""
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: configs.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: configs.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: configs.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

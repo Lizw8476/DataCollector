@@ -1,0 +1,55 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: commonConf.tlsConfig.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: commonConf.tlsConfig.privateKey
+          value: ""
+      - setConfig:
+          name: commonConf.tlsConfig.certificateChain
+          value: []
+      - setConfig:
+          name: commonConf.tlsConfig.trustedCertificates
+          value: []
+  - toVersion: 6
+    actions:
+      - renameConfig:
+          oldNamePattern: commonConf.brokerUrl
+          newNamePattern: commonConf.connection.brokerUrl
+      - renameConfig:
+          oldNamePattern: commonConf.clientId
+          newNamePattern: commonConf.connection.clientId
+      - renameConfig:
+          oldNamePattern: commonConf.useAuth
+          newNamePattern: commonConf.connection.useAuth
+      - renameConfig:
+          oldNamePattern: commonConf.username
+          newNamePattern: commonConf.connection.username
+      - renameConfig:
+          oldNamePattern: commonConf.password
+          newNamePattern: commonConf.connection.password
+      - renameConfig:
+          oldNamePattern: commonConf.tlsConfig
+          newNamePattern: commonConf.connection.tlsConfig
+  - toVersion: 7
+    actions:
+      - setConfig:
+          name: publisherConf.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 8
+    actions:
+      - setConfig:
+          name: publisherConf.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: publisherConf.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

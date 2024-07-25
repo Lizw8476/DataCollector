@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_lib_kinesis_AwsKinesisStreamConnection",
+	"type": "STREAMSETS_AWS_KINESIS_STREAM",
+	"label": "Amazon Kinesis Streams",
+	"description": "Connects to Amazon Kinesis Streams",
+	"version": 2
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_lib_kinesis_AwsKinesisFirehoseConnection",
+	"type": "STREAMSETS_AWS_KINESIS_FIREHOSE",
+	"label": "Amazon Kinesis Firehose",
+	"description": "Connects to Amazon Kinesis Firehose",
+	"version": 2
+ }
+]

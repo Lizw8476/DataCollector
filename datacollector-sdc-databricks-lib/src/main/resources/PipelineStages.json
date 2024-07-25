@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.executor.DatabricksQueryDExecutor",
+  "com.streamsets.pipeline.stage.destination.DatabricksDeltaLakeConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.DatabricksDeltaLakeDTarget"
+]

@@ -1,0 +1,26 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariPoolConfigBean.connectionString
+          newNamePattern: hikariPoolConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariPoolConfigBean.password
+          newNamePattern: hikariPoolConfigBean.connection.password
+      - renameConfig:
+          oldNamePattern: hikariPoolConfigBean.useCredentials
+          newNamePattern: hikariPoolConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariPoolConfigBean.username
+          newNamePattern: hikariPoolConfigBean.connection.username
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariPoolConfigBean.(.*$)
+          newNamePattern: hikariConfigBean.(0)

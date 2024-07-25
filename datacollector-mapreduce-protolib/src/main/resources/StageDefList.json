@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_mapreduce_MapReduceDExecutor",
+	"type": "EXECUTOR",
+	"label": "MapReduce",
+	"description": "Starts a MapReduce job",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["MapReduce"],
+	"onlineHelpRefUrl": "index.html?contextID=task_olh_bmk_fx",
+	"icon": "mapreduce-executor.png",
+	"connectionVerifierStage": false
+ }
+]

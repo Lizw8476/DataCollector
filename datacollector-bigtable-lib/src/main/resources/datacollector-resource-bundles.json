@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.destination.bigtable.TimeBasis",
+  "com.streamsets.pipeline.stage.destination.bigtable.BigtableDTarget",
+  "com.streamsets.pipeline.stage.destination.bigtable.Groups",
+  "com.streamsets.pipeline.stage.destination.bigtable.Errors"
+]

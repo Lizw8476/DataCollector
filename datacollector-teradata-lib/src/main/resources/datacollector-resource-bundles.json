@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.teradata.destination.TeradataDTarget",
+  "com.streamsets.pipeline.stage.teradata.destination.Errors"
+]

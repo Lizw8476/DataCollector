@@ -1,0 +1,65 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfigFromJoinedConfigList:
+          name: config.dataWarehouseConfig.tableConfig.partitionConfig.partitionBoundaries
+          listName: config.dataWarehouseConfig.tableConfig.partitionConfig.partitionBoundaries
+          delimiter: ","
+  - toVersion: 3
+    actions:
+      - setConfig:
+            name: config.dataWarehouseConfig.connectionSelection
+            value: "MANUAL"
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.server
+          newNamePattern: config.dataWarehouseConfig.connection.synapseName
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.authMethod
+          newNamePattern: config.dataWarehouseConfig.connection.authMethod
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.user
+          newNamePattern: config.dataWarehouseConfig.connection.databaseUser
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.password
+          newNamePattern: config.dataWarehouseConfig.connection.databasePassword
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.aadUserId
+          newNamePattern: config.dataWarehouseConfig.connection.activeDirectoryId
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.aadPassword
+          newNamePattern: config.dataWarehouseConfig.connection.activeDirectoryPassword
+      - renameConfig:
+          oldNamePattern: config.dataWarehouseConfig.governmentAccount
+          newNamePattern: config.dataWarehouseConfig.connection.governmentAccount
+      - setConfig:
+          name: config.dataWarehouseConfig.connection.instanceType
+          value: "DATABASE_WINDOWS_NET"
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: config.dataWarehouseConfig.tableConfig.autoCreateSchema
+          value: false
+      - setConfig:
+          lookForName: config.dataWarehouseConfig.tableConfig.dataDriftEnabled
+          ifValueMatches: false
+          name: config.dataWarehouseConfig.tableConfig.autoCreateTable
+          value: false
+  - toVersion: 5
+    actions:
+      - setConfig:
+          lookForName: config.dataConfigs.cdcData
+          ifValueMatches: true
+          name: config.dataConfigs.pkLocation
+          value: "TABLE"
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: config.dataWarehouseConfig.tableConfig.propagateNumericValues
+          value: false
+

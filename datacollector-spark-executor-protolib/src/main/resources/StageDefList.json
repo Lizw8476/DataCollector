@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_datacollector_pipeline_executor_spark_SparkDExecutor",
+	"type": "EXECUTOR",
+	"label": "Spark",
+	"description": "Run Spark Applications",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Spark"],
+	"onlineHelpRefUrl": "index.html?contextID=task_cdw_wxb_1z",
+	"icon": "spark-logo-hd.png",
+	"connectionVerifierStage": false
+ }
+]

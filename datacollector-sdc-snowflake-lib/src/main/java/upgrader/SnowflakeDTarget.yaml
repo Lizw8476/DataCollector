@@ -1,0 +1,547 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: config.data.replicateDecimalColumns
+          value: false
+  - toVersion: 6
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.customSnowflakeScheme
+          ifValueMatches: "HTTPS"
+          name: config.snowflake.useTls
+          value: true
+          elseName: config.snowflake.useTls
+          elseValue: false
+      - removeConfigs:
+          namePattern: config.snowflake.customSnowflakeScheme
+  - toVersion: 7
+    actions:
+      - iterateListConfig:
+          name: config.snowflake.connectionProperties
+          actions:
+            - renameConfig:
+                oldNamePattern: name
+                newNamePattern: key
+      - setConfigFromConfigList:
+          name: config.snowflake.customSnowflakeRole
+          listName: config.snowflake.connectionProperties
+          elementName: role
+          elementMustExist: false
+          deleteFieldInList: true
+      - setConfig:
+          lookForName: config.snowflake.customSnowflakeRole
+          ifValueMatches: "^.+$"
+          name: config.snowflake.useSnowflakeRole
+          value: true
+  - toVersion: 8
+    actions:
+      - renameConfig:
+          oldNamePattern: config.snowflake.snowflakeRegion
+          newNamePattern: config.snowflake.snowflakeConnection.snowflakeRegion
+      - renameConfig:
+          oldNamePattern: config.snowflake.customSnowflakeRegion
+          newNamePattern: config.snowflake.snowflakeConnection.customSnowflakeRegion
+      - renameConfig:
+          oldNamePattern: config.snowflake.customUrl
+          newNamePattern: config.snowflake.snowflakeConnection.customUrl
+      - renameConfig:
+          oldNamePattern: config.snowflake.account
+          newNamePattern: config.snowflake.snowflakeConnection.account
+      - renameConfig:
+          oldNamePattern: config.snowflake.user
+          newNamePattern: config.snowflake.snowflakeConnection.user
+      - renameConfig:
+          oldNamePattern: config.snowflake.password
+          newNamePattern: config.snowflake.snowflakeConnection.password
+      - renameConfig:
+          oldNamePattern: config.snowflake.privateKeyPem
+          newNamePattern: config.snowflake.snowpipeConnection.privateKeyPem
+      - renameConfig:
+          oldNamePattern: config.snowflake.privateKeyPassword
+          newNamePattern: config.snowflake.snowpipeConnection.privateKeyPassword
+      - renameConfig:
+          oldNamePattern: config.snowflake.publicKeyPem
+          newNamePattern: config.snowflake.snowpipeConnection.publicKeyPem
+      - renameConfig:
+          oldNamePattern: config.snowflake.useCustomSnowflakeEndpoint
+          newNamePattern: config.snowflake.snowpipeConnection.useCustomSnowflakeEndpoint
+      - renameConfig:
+          oldNamePattern: config.snowflake.useTls
+          newNamePattern: config.snowflake.snowpipeConnection.useTls
+      - renameConfig:
+          oldNamePattern: config.snowflake.customSnowflakeHost
+          newNamePattern: config.snowflake.snowpipeConnection.customSnowflakeHost
+      - renameConfig:
+          oldNamePattern: config.snowflake.customSnowflakePort
+          newNamePattern: config.snowflake.snowpipeConnection.customSnowflakePort
+  - toVersion: 9
+    actions:
+      - setConfig:
+          name: config.snowflake.pipePrefix
+          value: ${"${pipeline:id()}"}
+      - setConfig:
+          name: config.snowflake.pipeAutoCreate
+          value: false
+      - setConfig:
+          name: config.snowflake.pipeCacheSize
+          value: 500
+      - setConfig:
+          name: config.s3Stage.awsRegion
+          value: "SAME_AS_SNOWFLAKE"
+      - renameConfig:
+          oldNamePattern: config.data.columnSeparator
+          newNamePattern: config.data.csvDataFormatConfig.columnSeparator
+      - renameConfig:
+          oldNamePattern: config.data.quotingMode
+          newNamePattern: config.data.csvDataFormatConfig.quotingMode
+      - renameConfig:
+          oldNamePattern: config.data.quoteChar
+          newNamePattern: config.data.csvDataFormatConfig.quoteChar
+      - renameConfig:
+          oldNamePattern: config.data.escapeChar
+          newNamePattern: config.data.csvDataFormatConfig.escapeChar
+      - renameConfig:
+          oldNamePattern: config.data.trimSpaces
+          newNamePattern: config.data.csvDataFormatConfig.trimSpaces
+  - toVersion: 10
+    actions:
+      - setConfig:
+          name: config.data.csvDataFormatConfig.nullIf
+          value: []
+  - toVersion: 11
+    actions:
+      - setConfig:
+          name: config.data.csvDataFormatConfig.defaultsFromSnowflake
+          value: false
+      - renameConfig:
+          oldNamePattern: config.snowflake.useSnowflakeRole
+          newNamePattern: config.snowflake.snowflakeConnection.useSnowflakeRole
+      - renameConfig:
+          oldNamePattern: config.snowflake.customSnowflakeRole
+          newNamePattern: config.snowflake.snowflakeConnection.customSnowflakeRole
+  - toVersion: 12
+    actions:
+      - setConfig:
+          name: config.snowflake.onErrorConfigStage.onErrorOption
+          value: "DEFAULT"
+      - setConfig:
+          name: config.snowflake.onErrorConfigSnowpipe.onErrorOption
+          value: "DEFAULT"
+  - toVersion: 13
+    actions:
+      - renameConfig:
+          oldNamePattern: config.snowflake.connectionProperties
+          newNamePattern: config.snowflake.snowflakeConnection.connectionProperties
+  - toVersion: 14
+    actions:
+      - setConfig:
+          lookForName: config.data.dataDriftEnabled
+          ifValueMatches: true
+          name: config.snowflake.usePipe
+          value: false
+  - toVersion: 15
+    actions:
+      - setConfig:
+          lookForName: config.data.getPKInformationFromSnowflake
+          ifValueMatches: true
+          name: config.data.pkLocation
+          value: "SNOWFLAKE"
+      - setConfig:
+          lookForName: config.data.getPKInformationFromSnowflake
+          ifValueMatches: false
+          name: config.data.pkLocation
+          value: "TABLE"
+      - removeConfigs:
+          namePattern: config.data.getPKInformationFromSnowflake
+      - setConfig:
+          name: config.snowflake.snowflakeConnection.useSnowflakeOrganizationURL
+          value: false
+      # S3 staging region
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "US_WEST_2"
+          name: config.s3Stage.awsRegion
+          value: "AWS_US_WEST_2"
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "US_EAST_1"
+          name: config.s3Stage.awsRegion
+          value: "AWS_US_EAST_1"
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "CA_CENTRAL_1"
+          name: config.s3Stage.awsRegion
+          value: "AWS_CA_CENTRAL_1"
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "EU_WEST_1"
+          name: config.s3Stage.awsRegion
+          value: "AWS_EU_WEST_1"
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "EU_CENTRAL_1"
+          name: config.s3Stage.awsRegion
+          value: "AWS_EU_CENTRAL_1"
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "AP_SOUTHEAST_1"
+          name: config.s3Stage.awsRegion
+          value: "AWS_AP_SOUTHEAST_1"
+      - setConfig:
+          lookForName: config.s3Stage.awsRegion
+          ifValueMatches: "AP_SOUTHEAST_2"
+          name: config.s3Stage.awsRegion
+          value: "AWS_AP_SOUTHEAST_2"
+      # connection upgrader
+      - setConfig:
+          name: config.snowflake.snowflakeConnection.useSnowflakeOrganizationURL
+          value: false
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "US_WEST_2"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_WEST_2"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "US_EAST_1"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_EAST_1"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CA_CENTRAL_1"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_CA_CENTRAL_1"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EU_WEST_1"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_EU_WEST_1"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EU_CENTRAL_1"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_EU_CENTRAL_1"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_1"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_1"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_2"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_2"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EAST_US_2__AZURE"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AZURE_EAST_US_2"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CANADA_CENTRAL__AZURE"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AZURE_CANADA_CENTRAL"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "WEST_EUROPE__AZURE"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AZURE_WEST_EUROPE"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AUSTRALIA_EAST__AZURE"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AZURE_AUSTRALIA_EAST"
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "SOUTHEAST_ASIA__AZURE"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AZURE_SOUTHEAST_ASIA"
+      ##
+  - toVersion: 16
+    actions:
+      - removeConfigs:
+          namePattern: config.s3Stage.awsRegion
+      - removeConfigs:
+          namePattern: config.s3Stage.customRegion
+  - toVersion: 17
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.tableAutoCreate
+          ifValueMatches: true
+          name: config.data.dataDriftEnabled
+          value: true
+      - setConfig:
+          lookForName: config.snowflake.tableAutoCreate
+          ifValueMatches: true
+          name: config.snowflake.driftTtableAutoCreate
+          value: true
+      - setConfig:
+          lookForName: config.snowflake.tableAutoCreate
+          ifValueMatches: true
+          name: config.snowflake.snowpipeTableAutoCreate
+          value: true
+      - removeConfigs:
+          namePattern: config.snowflake.tableAutoCreate
+  - toVersion: 18
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: config.snowflake.snowflakeConnection.useCustomUrl
+          value: true
+      - setConfig:
+          # we send the snowflakeRegion back to default as CUSTOM_URL disappears
+          lookForName: config.snowflake.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: config.snowflake.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_WEST_2"
+  - toVersion: 19
+    actions:
+      - removeConfigs:
+          namePattern: config.snowflake.snowpipeConnection.publicKeyPem
+  - toVersion: 20
+    actions:
+      - renameConfig:
+          oldNamePattern: config.s3Stage.connectionTimeoutSecs
+          newNamePattern: config.s3Stage.connection.proxyConfig.connectionTimeout
+      - renameConfig:
+          oldNamePattern: config.s3Stage.socketTimeoutSecs
+          newNamePattern: config.s3Stage.connection.proxyConfig.socketTimeout
+      - renameConfig:
+          oldNamePattern: config.s3Stage.maxRetryCount
+          newNamePattern: config.s3Stage.connection.proxyConfig.retryCount
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyEnabled
+          newNamePattern: config.s3Stage.connection.proxyConfig.useProxy
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyHost
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyHost
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyPort
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyPort
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyUser
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyUser
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyPassword
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyPassword
+      - renameConfig:
+          oldNamePattern: config.s3Stage.accessKey
+          newNamePattern: config.s3Stage.connection.awsConfig.awsAccessKeyId
+      - renameConfig:
+          oldNamePattern: config.s3Stage.secretKey
+          newNamePattern: config.s3Stage.connection.awsConfig.awsSecretAccessKey
+      - iterateListConfig:
+          name: config.s3Stage.encryptionContext
+          actions:
+            - renameConfig:
+                oldNamePattern: key
+                newNamePattern: name
+      - renameConfig:
+          oldNamePattern: config.s3Stage.ssEncryption
+          newNamePattern: config.s3Stage.sseEncryption
+      - setConfig:
+          lookForName: config.s3Stage.useIAMRoles
+          ifValueMatches: true
+          name: config.s3Stage.connection.awsConfig.credentialMode
+          value: "WITH_IAM_ROLES"
+      - removeConfigs:
+          namePattern: config.s3Stage.useIAMRoles
+      - removeConfigs:
+          namePattern: config.s3Stage.proxyAuthenticationEnabled
+  - toVersion: 21
+    actions:
+      - renameConfig:
+          oldNamePattern: config.azureStage.filePrefix
+          newNamePattern: config.blobStorageStage.filePrefix
+      - renameConfig:
+          oldNamePattern: config.azureStage.compressed
+          newNamePattern: config.blobStorageStage.compressed
+      - setConfig:
+          lookForName: config.stageLocation
+          ifValueMatches: "AZURE"
+          name: config.stageLocation
+          value: "BLOB_STORAGE"
+      - setConfig:
+          lookForName: config.azureStage.authenticationType
+          ifValueMatches: "ACCOUNT_NAME_KEY"
+          name: config.blobStorageStage.connection.authMethod
+          value: "SHARED_KEY"
+      - setConfig:
+          lookForName: config.azureStage.authenticationType
+          ifValueMatches: "SAS_TOKEN"
+          name: config.blobStorageStage.connection.authMethod
+          value: "SAS_TOKEN"
+      - removeConfigs:
+          namePattern: config.azureStage.authenticationType
+      - setConfig:
+          name: config.azureStage.accountName
+          value: ${value('config.azureStage.accountName')}
+      - replaceConfig:
+          name: config.azureStage.accountName
+          newValue: ${"$$$.blob.core.windows.net"}
+          tokenForOldValue: $$$
+      - renameConfig:
+          oldNamePattern: config.azureStage.accountName
+          newNamePattern: config.blobStorageStage.connection.accountFQDN
+      - renameConfig:
+          oldNamePattern: config.azureStage.accountKey
+          newNamePattern: config.blobStorageStage.connection.accountKey
+      - renameConfig:
+          oldNamePattern: config.azureStage.sasToken
+          newNamePattern: config.blobStorageStage.connection.sasToken
+      - renameConfig:
+          oldNamePattern: config.azureStage.useCustomBlobServiceUrl
+          newNamePattern: config.blobStorageStage.connection.useCustomBlobServiceUrl
+      - renameConfig:
+          oldNamePattern: config.azureStage.blobServiceUrl
+          newNamePattern: config.blobStorageStage.connection.blobServiceUrl
+      - removeConfigs:
+          namePattern: config.azureStage.encryption
+  - toVersion: 22
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.s3Stage.purgeDataFile
+          value: true
+          elseName: config.s3Stage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.blobStorageStage.purgeDataFile
+          value: true
+          elseName: config.blobStorageStage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.gcsStage.purgeDataFile
+          value: true
+          elseName: config.gcsStage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.snowflakeInternalStage.purgeDataFile
+          value: true
+          elseName: config.snowflakeInternalStage.purgeDataFile
+          elseValue: false
+      - removeConfigs:
+          namePattern: config.snowflake.purgeDataFile
+  - toVersion: 23
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.snowflakeConnection.warehouse
+          value: ${value('config.snowflake.warehouse')}
+          elseName: config.snowflake.snowflakeConnection.warehouse
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.warehouse
+          value: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.snowflakeConnection.database
+          value: ${value('config.snowflake.database')}
+          elseName: config.snowflake.snowflakeConnection.database
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.database
+          value: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.snowflakeConnection.schema
+          value: ${value('config.snowflake.schema')}
+          elseName: config.snowflake.snowflakeConnection.schema
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.schema
+          value: ""
+      - removeConfigs:
+          namePattern: config.snowflake.snowflakeConnection.useSnowflakeRole
+  - toVersion: 24
+    actions:
+      - renameConfig:
+          oldNamePattern: config.snowflake.fileFormat
+          newNamePattern: config.data.fileFormatName
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.defaultsFromSnowflake
+          newNamePattern: config.data.defaultsFromSnowflake
+      # csv
+      - renameConfig:
+          oldNamePattern: config.data.nullValue
+          newNamePattern: config.data.stringSerializableFileFormatConfig.nullValue
+      - renameConfig:
+          oldNamePattern: config.data.replaceNewLines
+          newNamePattern: config.data.stringSerializableFileFormatConfig.replaceNewLines
+      - renameConfig:
+          oldNamePattern: config.data.newLineReplacement
+          newNamePattern: config.data.stringSerializableFileFormatConfig.newLineReplacement
+      - renameConfig:
+          # move it to snowflake instead of csv, and hide csv, as both present the property
+          oldNamePattern: config.data.csvDataFormatConfig.trimSpaces
+          newNamePattern: config.data.snowflakeFileFormatConfig.trimSpaces
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.nullIf
+          newNamePattern: config.data.snowflakeFileFormatConfig.nullIf
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.columnSeparator
+          newNamePattern: config.data.csvFileFormatConfig.columnSeparator
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.quotingMode
+          newNamePattern: config.data.csvFileFormatConfig.quotingMode
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.quoteChar
+          newNamePattern: config.data.csvFileFormatConfig.quoteChar
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.escapeChar
+          newNamePattern: config.data.csvFileFormatConfig.escapeChar
+      # parquet
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSource
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSource
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.nullableFields
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.nullableFields
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSubject
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSubject
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.compressionCodec
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.compressionCodec
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.formatVersion
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.formatVersion
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.rowGroupSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.rowGroupSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.pageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.pageSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.maxPaddingSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.maxPaddingSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryEncoding
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryEncoding
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryPageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryPageSize

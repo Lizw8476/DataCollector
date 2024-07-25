@@ -1,0 +1,23 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_GoogleCloudStorageConnection",
+	"type": "STREAMSETS_GOOGLE_CLOUD_STORAGE",
+	"label": "Google Cloud Storage",
+	"description": "Connects to Google Cloud Storage",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_GooglePubSubConnection",
+	"type": "STREAMSETS_GOOGLE_PUB_SUB",
+	"label": "Google Pub Sub",
+	"description": "Connects to Google Pub Sub",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_GoogleBigQueryConnection",
+	"type": "STREAMSETS_GOOGLE_BIG_QUERY",
+	"label": "Google BigQuery",
+	"description": "Connects to Google BigQuery",
+	"version": 1
+ }
+]

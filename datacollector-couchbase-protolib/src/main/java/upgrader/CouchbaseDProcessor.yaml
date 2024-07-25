@@ -1,0 +1,41 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: config.couchbase.tls.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: config.couchbase.tls.privateKey
+          value: ""
+      - setConfig:
+          name: config.couchbase.tls.certificateChain
+          value: []
+      - setConfig:
+          name: config.couchbase.tls.trustedCertificates
+          value: []
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: ^config.subdocMappingConfigs.subdocPath$
+          newNamePattern: config.subdocMappingConfigs.property
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: config.couchbase.bucket
+          newNamePattern: config.location.bucket
+      - renameConfig:
+          oldNamePattern: ^config.couchbase.tls.(.*$)
+          newNamePattern: config.connection.tls.(0)
+      - renameConfig:
+          oldNamePattern: ^config.couchbase.(.*$)
+          newNamePattern: config.connection.couchbase.(0)
+      - renameConfig:
+          oldNamePattern: ^config.credentials.(.*$)
+          newNamePattern: config.connection.credentials.(0)

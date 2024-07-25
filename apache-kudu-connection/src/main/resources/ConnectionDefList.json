@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_kudu_KuduConnection",
+	"type": "STREAMSETS_KUDU",
+	"label": "Kudu",
+	"description": "Connects to Kudu",
+	"version": 1
+ }
+]

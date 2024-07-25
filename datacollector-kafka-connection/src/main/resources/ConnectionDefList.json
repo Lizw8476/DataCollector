@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_kafka_connection_KafkaConnection",
+	"type": "STREAMSETS_KAFKA",
+	"label": "Kafka",
+	"description": "Connects to Kafka",
+	"version": 3
+ }
+]

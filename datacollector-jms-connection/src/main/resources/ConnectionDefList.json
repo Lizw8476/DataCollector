@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_jms_config_connection_JmsConnection",
+	"type": "STREAMSETS_JMS",
+	"label": "JMS",
+	"description": "Connects to JMS",
+	"version": 1
+ }
+]

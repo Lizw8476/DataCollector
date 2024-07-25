@@ -1,0 +1,40 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: pulsarConfig.serviceURL
+          newNamePattern: pulsarConfig.connection.serviceURL
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.tlsEnabled
+          newNamePattern: pulsarConfig.connection.tlsEnabled
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.tlsAuthEnabled
+          newNamePattern: pulsarConfig.connection.tlsAuthEnabled
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.caCertPem
+          newNamePattern: pulsarConfig.connection.caCertPem
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.clientCertPem
+          newNamePattern: pulsarConfig.connection.clientCertPem
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.clientKeyPem
+          newNamePattern: pulsarConfig.connection.clientKeyPem
+      - setConfig:
+          name: pulsarConfig.connection.useOauth
+          value: false
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: pulsarConfig.pulsarSchemaRegistryConfig.schemaConfiguration
+          value: "NO_SCHEMA"
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: pulsarConfig.connection.jwtAuthEnabled
+          value: false

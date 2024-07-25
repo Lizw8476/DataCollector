@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2021 StreamSets Inc.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.streamsets</groupId>
+    <artifactId>streamsets-datacollector-root</artifactId>
+    <version>5.10.0</version>
+    <relativePath>../root</relativePath>
+  </parent>
+  <artifactId>streamsets-datacollector-mapr-cluster-bootstrap_2_2</artifactId>
+  <description>StreamSets Data Collector Mapr Cluster Bootstrap 2.2</description>
+  <name>StreamSets Data Collector Mapr Cluster Bootstrap 2.2</name>
+  <packaging>jar</packaging>
+
+  <properties>
+    <spark.mapr.version>2.2.1-mapr-1803</spark.mapr.version>
+    <kafka.version>1.0.1-mapr-1803</kafka.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.streamsets</groupId>
+      <artifactId>streamsets-datacollector-cluster-bootstrap-api</artifactId>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.spark</groupId>
+      <artifactId>spark-streaming_2.11</artifactId>
+      <version>${spark.mapr.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.spark</groupId>
+      <artifactId>spark-streaming-kafka-0-9_2.11</artifactId>
+      <version>${spark.mapr.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!--above spark-streaming-kafka package ships kafka-client in Spark 2.1, but does not ship in Spark 2.2 -->
+      <groupId>org.apache.kafka</groupId>
+      <artifactId>kafka-clients</artifactId>
+      <version>${kafka.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.streamsets</groupId>
+      <artifactId>streamsets-testing</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

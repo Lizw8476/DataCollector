@@ -1,0 +1,24 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: useUsernameAndPassword
+          value: false
+      - setConfig:
+          name: username
+          value: ""
+      - setConfig:
+          name: password
+          value: ""
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: overrideHost
+          value: false

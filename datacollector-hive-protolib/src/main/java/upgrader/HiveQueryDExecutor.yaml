@@ -1,0 +1,46 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: config.timeZoneID
+          value: UTC
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.hiveJDBCUrl
+          newNamePattern: config.hiveConfigBean.connection.hiveJDBCUrl
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.hiveJDBCDriver
+          newNamePattern: config.hiveConfigBean.connection.hiveJDBCDriver
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.useCredentials
+          newNamePattern: config.hiveConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.username
+          newNamePattern: config.hiveConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.password
+          newNamePattern: config.hiveConfigBean.connection.password
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.confDir
+          newNamePattern: config.hiveConfigBean.connection.confDir
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.additionalConfigProperties
+          newNamePattern: config.hiveConfigBean.connection.additionalConfigProperties
+      - renameConfig:
+          oldNamePattern: config.hiveConfigBean.driverProperties
+          newNamePattern: config.hiveConfigBean.connection.driverProperties
+  - toVersion: 5
+    actions:
+      - iterateListConfig:
+          name: config.hiveConfigBean.connection.additionalConfigProperties
+          actions:
+            - renameConfig:
+                oldNamePattern: key
+                newNamePattern: property

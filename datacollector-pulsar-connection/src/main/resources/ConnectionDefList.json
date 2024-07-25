@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_pulsar_connection_PulsarConnection",
+	"type": "STREAMSETS_PULSAR",
+	"label": "Pulsar",
+	"description": "Connects to Apache Pulsar",
+	"version": 2
+ }
+]

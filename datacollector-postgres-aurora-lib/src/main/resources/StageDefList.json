@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_AuroraPostgresCDCDSource",
+	"type": "SOURCE",
+	"label": "Aurora PostgreSQL CDC Client",
+	"description": "Processes Write-Ahead Logging (WAL) data to generate change data capture records for an Amazon Aurora PostgreSQL database",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["AWS", "Amazon", "Aurora", "PostgreSQL", "Postgres", "CDC"],
+	"onlineHelpRefUrl": "index.html?contextID=task_ilc_x3k_lsb",
+	"icon": "rdbms.png",
+	"connectionVerifierStage": false
+ }
+]

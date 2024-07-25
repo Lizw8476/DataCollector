@@ -1,0 +1,58 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_maprfs_MapRFSDSource",
+	"type": "SOURCE",
+	"label": "MapR FS Standalone",
+	"description": "Reads files from a MapR filesystem",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["MapR", "Standalone", "FS", "File", "FileSystem", "HDFS", "Hadoop"],
+	"onlineHelpRefUrl": "index.html#/datacollector/UserGuide/Origins/MapRFSStandalone.html#task_tpv_kqc_mdb",
+	"icon": "mapr_xd-multithreaded.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_maprfs_MapRFSDExecutor",
+	"type": "EXECUTOR",
+	"label": "MapR FS File Metadata",
+	"description": "Changes MapR FS file metadata such as renaming files or changing permissions.",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_v3c_bvh_z1b",
+	"icon": "mapr_xd.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_maprfs_MapRFSDTarget",
+	"type": "TARGET",
+	"label": "MapR FS",
+	"description": "Writes to a MapR filesystem",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_spl_1fj_fv",
+	"icon": "mapr_xd.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_maprfs_ClusterMapRFSDSource",
+	"type": "SOURCE",
+	"label": "MapR FS",
+	"description": "Reads from a MapR filesystem",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_h2p_mb4_lx",
+	"icon": "mapr_xd.png",
+	"connectionVerifierStage": false
+ }
+]

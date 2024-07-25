@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_coap_CoapClientConnection",
+	"type": "STREAMSETS_COAP_CLIENT",
+	"label": "CoAP Client",
+	"description": "Connects to CoAP Client",
+	"version": 1
+ }
+]

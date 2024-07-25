@@ -1,0 +1,22 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: conf.lowercaseColumnNames
+          value: true
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: conf.omitConstraintsWhenCreatingTables
+          value: true
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: conf.queryOriginTable
+          value: true

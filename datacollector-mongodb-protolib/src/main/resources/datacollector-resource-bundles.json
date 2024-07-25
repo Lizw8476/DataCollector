@@ -1,0 +1,11 @@
+[
+  "com.streamsets.pipeline.stage.origin.mongodb.ReadPreferenceLabel",
+  "com.streamsets.pipeline.stage.destination.mongodb.MongoDBDTarget",
+  "com.streamsets.pipeline.stage.destination.mongodb.WriteConcernLabel",
+  "com.streamsets.pipeline.stage.origin.mongodb.MongoDBDSource",
+  "com.streamsets.pipeline.stage.common.mongodb.Groups",
+  "com.streamsets.pipeline.stage.common.mongodb.Errors",
+  "com.streamsets.pipeline.stage.processor.mongodb.MongoDBDProcessor",
+  "com.streamsets.pipeline.stage.origin.mongodb.oplog.MongoDBOplogDSource",
+  "com.streamsets.pipeline.stage.origin.mongodb.OffsetFieldType"
+]

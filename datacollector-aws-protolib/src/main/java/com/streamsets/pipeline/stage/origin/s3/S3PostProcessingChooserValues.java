@@ -1,0 +1,10 @@
+package com.streamsets.pipeline.stage.origin.s3;
+
+import com.streamsets.pipeline.api.base.BaseEnumChooserValues;
+import com.streamsets.pipeline.config.PostProcessingOptions;
+
+public class S3PostProcessingChooserValues extends BaseEnumChooserValues {
+   public S3PostProcessingChooserValues() {
+      super(PostProcessingOptions.class);
+   }
+}

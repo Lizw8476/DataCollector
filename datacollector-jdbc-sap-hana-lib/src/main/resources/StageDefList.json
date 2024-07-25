@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_jdbc_SapHanaDSource",
+	"type": "SOURCE",
+	"label": "SAP HANA Query Consumer",
+	"description": "Reads data from SAP HANA using a query",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["SAP", "HANA", "Query"],
+	"onlineHelpRefUrl": "index.html?contextID=task_xkt_kww_gmb",
+	"icon": "sapHanaIcon.png",
+	"connectionVerifierStage": false
+ }
+]

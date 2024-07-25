@@ -1,0 +1,23 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_conf_connection_BlobStorageConnection",
+	"type": "STREAMSETS_BLOB_STORAGE",
+	"label": "Azure Blob Storage",
+	"description": "Connects to Azure Blob Storage",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_conf_connection_ADLSGen2Connection",
+	"type": "STREAMSETS_ADLS_GEN2",
+	"label": "Azure Data Lake Storage Gen2",
+	"description": "Connects to Azure Data Lake Storage Gen2",
+	"version": 2
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_common_synapse_AzureSynapseConnection",
+	"type": "STREAMSETS_AZURE_SYNAPSE",
+	"label": "Azure Synapse",
+	"description": "Connects to Azure Synapse",
+	"version": 1
+ }
+]

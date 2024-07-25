@@ -1,0 +1,47 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 8
+    actions:
+      - setConfig:
+          name: tableJdbcConfigBean.createJDBCHeaders
+          value: true
+  - toVersion: 9
+    actions:
+      - iterateListConfig:
+          name: tableJdbcConfigBean.tableConfigs
+          actions:
+            - setConfig:
+                name: isTablePatternListProvided
+                value: false
+            - setConfig:
+                name: tablePatternList
+                value: []
+  - toVersion: 10
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.connectionString
+          newNamePattern: hikariConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.useCredentials
+          newNamePattern: hikariConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.username
+          newNamePattern: hikariConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.password
+          newNamePattern: hikariConfigBean.connection.password
+  - toVersion: 12
+    actions:
+      - setConfig:
+          name: tableJdbcConfigBean.maxNumberOfTables
+          value: -1
+  - toVersion: 13
+    actions:
+      - setConfig:
+          name: tableJdbcConfigBean.queryTimeout
+          value: 1800

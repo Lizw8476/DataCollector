@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.origin.ConnxDSource",
+  "com.streamsets.pipeline.stage.config.ConnxGroups",
+  "com.streamsets.pipeline.stage.origin.ConnxCDCDSource"
+]

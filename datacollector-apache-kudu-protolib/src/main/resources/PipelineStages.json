@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.destination.kudu.KuduDTarget",
+  "com.streamsets.pipeline.stage.processor.kudulookup.KuduLookupDProcessor",
+  "com.streamsets.pipeline.stage.lib.kudu.KuduConnectionVerifier"
+]

@@ -556,7 +556,7 @@ public class FragmentStoreResource {
       String title = name;
       Object data;
       switch (get) {
-         case "PipelineFragment":
+         case "fragment":
             PipelineFragmentConfiguration fragment = this.store.load(name, rev);
             PipelineFragmentConfigurationValidator validator = (new PipelineFragmentConfigurationValidator.Builder()).setStageLibraryTask(this.stageLibrary).setBuildInfo(this.buildInfo).setName(name).setPipelineFragmentConfiguration(fragment).setUser(this.user).setConnections(new HashMap()).build();
             fragment = validator.validate();

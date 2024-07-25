@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.destination.influxdb2.Errors",
+  "com.streamsets.pipeline.stage.destination.influxdb2.Groups",
+  "com.streamsets.pipeline.stage.destination.influxdb2.Influx2DTarget"
+]

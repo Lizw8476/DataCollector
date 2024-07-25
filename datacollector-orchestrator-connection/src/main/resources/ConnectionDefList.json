@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_orchestrator_connection_OrchestratorConnection",
+	"type": "STREAMSETS_ORCHESTRATOR",
+	"label": "Orchestrator",
+	"description": "Connects to Control Hub",
+	"version": 1
+ }
+]

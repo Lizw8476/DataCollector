@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.lib.parser.log.Errors",
+  "com.streamsets.pipeline.lib.lineage.Errors",
+  "com.streamsets.pipeline.stage.common.Errors"
+]

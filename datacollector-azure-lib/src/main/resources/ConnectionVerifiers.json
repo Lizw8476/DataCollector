@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.conf.connection.BlobStorageConnectionVerifier",
+  "com.streamsets.pipeline.stage.conf.connection.AzureSynapseConnectionVerifier",
+  "com.streamsets.pipeline.stage.conf.connection.DataLakeGen2ConnectionVerifier"
+]

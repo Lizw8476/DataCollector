@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.destination.elasticsearch.ElasticSearchDTarget",
+  "com.streamsets.pipeline.stage.origin.elasticsearch.ElasticsearchDSource",
+  "com.streamsets.pipeline.stage.config.elasticsearch.Errors",
+  "com.streamsets.pipeline.stage.destination.elasticsearch.UnsupportedOperationAction",
+  "com.streamsets.pipeline.stage.destination.elasticsearch.ToErrorElasticSearchDTarget"
+]

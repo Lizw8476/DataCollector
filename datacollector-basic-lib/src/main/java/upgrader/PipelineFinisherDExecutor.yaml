@@ -1,0 +1,15 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: config.reactToEvents
+          value: false
+      - setConfig:
+          name: config.eventType
+          value: "no-more-data"

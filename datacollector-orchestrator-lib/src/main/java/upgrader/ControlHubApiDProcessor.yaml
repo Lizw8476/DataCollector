@@ -1,0 +1,116 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: conf.client.tlsConfig.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: conf.client.tlsConfig.privateKey
+          value: ""
+      - setConfig:
+          name: conf.client.tlsConfig.certificateChain
+          value: []
+      - setConfig:
+          name: conf.client.tlsConfig.trustedCertificates
+          value: []
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: conf\.baseUrl
+          newNamePattern: conf.controlHubConfig.baseUrl
+      - renameConfig:
+          oldNamePattern: conf\.client\.basicAuth\.username
+          newNamePattern: conf.controlHubConfig.username
+      - renameConfig:
+          oldNamePattern: conf\.client\.basicAuth\.password
+          newNamePattern: conf.controlHubConfig.password
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: conf\.client\.connectTimeoutMillis
+          newNamePattern: conf.controlHubConfig.client.connectTimeoutMillis
+      - renameConfig:
+          oldNamePattern: conf\.client\.readTimeoutMillis
+          newNamePattern: conf.controlHubConfig.client.readTimeoutMillis
+
+      - replaceConfig:
+          name: conf.client.connectTimeoutMillis
+          ifOldValueMatches: 0
+          newValue: 10000
+      - replaceConfig:
+          name: conf.client.readTimeoutMillis
+          ifOldValueMatches: 0
+          newValue: 10000
+
+      - renameConfig:
+          oldNamePattern: conf\.client\.numThreads
+          newNamePattern: conf.controlHubConfig.client.numThreads
+
+      - renameConfig:
+          oldNamePattern: conf\.client\.useProxy
+          newNamePattern: conf.controlHubConfig.client.useProxy
+
+      - renameConfig:
+          oldNamePattern: conf\.client\.proxy\.(.*)
+          newNamePattern: conf.controlHubConfig.client.proxy.(0)
+
+      - renameConfig:
+          oldNamePattern: conf\.client\.tlsConfig\.(.*)
+          newNamePattern: conf.controlHubConfig.client.tlsConfig.(0)
+
+      - renameConfig:
+          oldNamePattern: conf\.client\.requestLoggingConfig\.(.*)
+          newNamePattern: conf.controlHubConfig.client.requestLoggingConfig.(0)
+
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: conf.controlHubConfig.authenticationType
+          value: USER_PASSWORD
+      - setConfig:
+          name: conf.controlHubConfig.componentId
+          value: ""
+      - setConfig:
+          name: conf.controlHubConfig.authToken
+          value: ""
+  - toVersion: 6
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.authenticationType
+          newNamePattern: conf.controlHubConfig.connection.authenticationType
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.authToken
+          newNamePattern: conf.controlHubConfig.connection.authToken
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.baseUrl
+          newNamePattern: conf.controlHubConfig.connection.baseUrl
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.componentId
+          newNamePattern: conf.controlHubConfig.connection.componentId
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.password
+          newNamePattern: conf.controlHubConfig.connection.password
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.username
+          newNamePattern: conf.controlHubConfig.connection.username
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.client.useProxy
+          newNamePattern: conf.controlHubConfig.connection.useProxy
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.client.proxy
+          newNamePattern: conf.controlHubConfig.connection.proxy
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.client.proxy.(.*$)
+          newNamePattern: conf.controlHubConfig.connection.proxy.(0)
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.client.tlsConfig
+          newNamePattern: conf.controlHubConfig.connection.tlsConfig
+      - renameConfig:
+          oldNamePattern: conf.controlHubConfig.client.tlsConfig.(.*$)
+          newNamePattern: conf.controlHubConfig.connection.tlsConfig.(0)

@@ -1,0 +1,10 @@
+[
+  "com.streamsets.pipeline.stage.connection.remote.FTPSMode",
+  "com.streamsets.pipeline.stage.connection.remote.Protocol",
+  "com.streamsets.pipeline.stage.connection.remote.FTPSTrustStore",
+  "com.streamsets.pipeline.stage.connection.remote.Authentication",
+  "com.streamsets.pipeline.stage.connection.remote.RemoteConnectionGroups",
+  "com.streamsets.pipeline.stage.connection.remote.FTPSDataChannelProtectionLevel",
+  "com.streamsets.pipeline.stage.connection.remote.ProxyType",
+  "com.streamsets.pipeline.stage.connection.remote.PrivateKeyProvider"
+]

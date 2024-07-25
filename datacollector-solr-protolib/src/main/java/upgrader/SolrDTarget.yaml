@@ -1,0 +1,26 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 6                          # upgrades up to version 6
+    actions:
+
+      - renameConfig:                       # Configurations were moved to a ConfigBean in version 6
+          oldNamePattern: ^(?!stage)(.*$)     # Configs which start with "stage" are not in the configBean
+          newNamePattern: conf.(0)
+
+
+  - toVersion: 7
+    actions:
+
+      - setConfig:
+          name: conf.connectionTimeout
+          value: 0
+
+      - setConfig:
+          name: conf.socketTimeout
+          value: 0

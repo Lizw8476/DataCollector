@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_spark_SparkDProcessor",
+	"type": "PROCESSOR",
+	"label": "Spark Evaluator",
+	"description": "Process Records in Spark",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_g1p_gqn_zx",
+	"icon": "spark-logo-hd.png",
+	"connectionVerifierStage": false
+ }
+]

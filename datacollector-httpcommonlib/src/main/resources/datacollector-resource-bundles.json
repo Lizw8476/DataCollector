@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.lib.fragmentqueue.Errors",
+  "com.streamsets.pipeline.lib.http.AuthenticationType",
+  "com.streamsets.pipeline.lib.http.Errors",
+  "com.streamsets.pipeline.lib.http.HttpCompressionType",
+  "com.streamsets.pipeline.lib.http.HttpServerErrors"
+]

@@ -1,0 +1,11 @@
+[
+  "com.streamsets.pipeline.stage.connection.OrchestratorConnectionVerifier",
+  "com.streamsets.pipeline.stage.processor.waitForPipelineCompletion.WaitForPipelineCompletionDProcessor",
+  "com.streamsets.pipeline.stage.processor.waitForJobCompletion.WaitForJobCompletionDProcessor",
+  "com.streamsets.pipeline.stage.processor.startJob.StartJobDProcessor",
+  "com.streamsets.pipeline.stage.origin.scheduler.SchedulerDPushSource",
+  "com.streamsets.pipeline.stage.processor.controlHub.ControlHubApiDProcessor",
+  "com.streamsets.pipeline.stage.processor.startPipeline.StartPipelineDProcessor",
+  "com.streamsets.pipeline.stage.origin.startJob.StartJobDSource",
+  "com.streamsets.pipeline.stage.origin.startPipeline.StartPipelineDSource"
+]

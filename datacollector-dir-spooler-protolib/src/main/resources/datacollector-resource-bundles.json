@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.lib.dirspooler.Errors",
+  "com.streamsets.pipeline.lib.dirspooler.client.ArchivingOption",
+  "com.streamsets.pipeline.lib.dirspooler.filesystem.PathMatcherMode"
+]

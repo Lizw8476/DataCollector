@@ -1,0 +1,9 @@
+<jdbc-perf-logger>
+  <target-console host="localhost" port="4561"/>
+  <jdbc-drivers>
+    <jdbc-driver>
+      <prefix>jdbc:postgresql:</prefix>
+      <driver-class-name>com.streamsets.pipeline.lib.jdbc.ProxyDriver</driver-class-name>
+    </jdbc-driver>
+  </jdbc-drivers>
+</jdbc-perf-logger>

@@ -1,0 +1,65 @@
+#
+# Copyright (c) 2023 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      # csv
+      - renameConfig:
+          oldNamePattern: config.data.nullValue
+          newNamePattern: config.data.stringSerializableFileFormatConfig.nullValue
+      - renameConfig:
+          oldNamePattern: config.data.replaceNewLines
+          newNamePattern: config.data.stringSerializableFileFormatConfig.replaceNewLines
+      - renameConfig:
+          oldNamePattern: config.data.newLineReplacement
+          newNamePattern: config.data.stringSerializableFileFormatConfig.newLineReplacement
+      - renameConfig:
+          oldNamePattern: config.data.trimSpaces
+          newNamePattern: config.data.csvFileFormatConfig.trimSpaces
+      - renameConfig:
+          oldNamePattern: config.data.columnSeparator
+          newNamePattern: config.data.csvFileFormatConfig.columnSeparator
+      - renameConfig:
+          oldNamePattern: config.data.quotingMode
+          newNamePattern: config.data.csvFileFormatConfig.quotingMode
+      - renameConfig:
+          oldNamePattern: config.data.quoteChar
+          newNamePattern: config.data.csvFileFormatConfig.quoteChar
+      - renameConfig:
+          oldNamePattern: config.data.escapeChar
+          newNamePattern: config.data.csvFileFormatConfig.escapeChar
+      # parquet
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSource
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSource
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.nullableFields
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.nullableFields
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSubject
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSubject
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.compressionCodec
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.compressionCodec
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.formatVersion
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.formatVersion
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.rowGroupSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.rowGroupSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.pageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.pageSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.maxPaddingSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.maxPaddingSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryEncoding
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryEncoding
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryPageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryPageSize

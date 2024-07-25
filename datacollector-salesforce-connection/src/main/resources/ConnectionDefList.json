@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_salesforce_connection_SalesforceConnection",
+	"type": "STREAMSETS_SALESFORCE",
+	"label": "Salesforce",
+	"description": "Connects to Salesforce and Salesforce Einstein Analytics",
+	"version": 3
+ }
+]

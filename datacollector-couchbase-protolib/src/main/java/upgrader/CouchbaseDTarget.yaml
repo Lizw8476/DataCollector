@@ -1,0 +1,58 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: config.couchbase.tls.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: config.couchbase.tls.privateKey
+          value: ""
+      - setConfig:
+          name: config.couchbase.tls.certificateChain
+          value: []
+      - setConfig:
+          name: config.couchbase.tls.trustedCertificates
+          value: []
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: config.dataFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: config.dataFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: config.dataFormatConfig.multiCharacterLineDelimiter
+          value: "\n"
+  - toVersion: 6
+    actions:
+      - renameConfig:
+          oldNamePattern: config.couchbase.bucket
+          newNamePattern: config.location.bucket
+      - replaceConfig:
+          name: config.subdocOperationEL
+          tokenForOldValue: $$$
+          ifOldValueMatches: "INSERT|REPLACE|UPSERT|DELETE|ARRAY_PREPEND|ARRAY_APPEND|ARRAY_ADD_UNIQUE"
+          newValue: $$$
+          elseNewValue: "DEFAULT"
+      - renameConfig:
+          oldNamePattern: config.subdocOperationEL
+          newNamePattern: config.subdocOperation
+      - renameConfig:
+          oldNamePattern: ^config.couchbase.tls.(.*$)
+          newNamePattern: config.connection.tls.(0)
+      - renameConfig:
+          oldNamePattern: ^config.couchbase.(.*$)
+          newNamePattern: config.connection.couchbase.(0)
+      - renameConfig:
+          oldNamePattern: ^config.credentials.(.*$)
+          newNamePattern: config.connection.credentials.(0)

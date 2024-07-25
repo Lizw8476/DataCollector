@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.multikafka.Groups",
+  "com.streamsets.pipeline.stage.origin.multikafka.MultiKafkaDSource"
+]

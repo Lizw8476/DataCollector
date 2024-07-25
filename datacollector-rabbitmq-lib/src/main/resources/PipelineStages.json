@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.lib.rabbitmq.connection.RabbitConnectionVerifier",
+  "com.streamsets.pipeline.stage.origin.rabbitmq.RabbitDSource",
+  "com.streamsets.pipeline.stage.destination.rabbitmq.RabbitDTarget"
+]

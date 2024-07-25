@@ -1,0 +1,143 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+    - setConfig:
+        name: conf.tlsConfig.tlsEnabled
+        value: false
+    - setConfig:
+        name: conf.tlsConfig.keyStoreFilePath
+        value: ""
+    - setConfig:
+        name: conf.tlsConfig.keyStoreType
+        value: JKS
+    - setConfig:
+        name: conf.tlsConfig.keyStorePassword
+        value: ""
+    - setConfig:
+        name: conf.tlsConfig.keyStoreAlgorithm
+        value: SunX509
+    - setConfig:
+        name: conf.tlsConfig.trustStoreFilePath
+        value: ""
+    - setConfig:
+        name: conf.tlsConfig.trustStoreType
+        value: JKS
+    - setConfig:
+        name: conf.tlsConfig.trustStorePassword
+        value: ""
+    - setConfig:
+        name: conf.tlsConfig.trustStoreAlgorithm
+        value: SunX509
+    - setConfig:
+        name: conf.tlsConfig.useDefaultProtocols
+        value: true
+    - setConfig:
+        name: conf.tlsConfig.protocols
+        value: []
+    - setConfig:
+        name: conf.tlsConfig.useDefaultCiperSuites
+        value: true
+    - setConfig:
+        name: conf.tlsConfig.cipherSuites
+        value: []
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: conf.tlsConfig.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: conf.tlsConfig.privateKey
+          value: ""
+      - setConfig:
+          name: conf.tlsConfig.certificateChain
+          value: []
+      - setConfig:
+          name: conf.tlsConfig.trustedCertificates
+          value: []
+  - toVersion: 6
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.uri
+          newNamePattern: conf.connection.uri
+      - renameConfig:
+          oldNamePattern: conf.credentialsConfig.useCredentials
+          newNamePattern: conf.connection.credentialsConfig.useCredentials
+      - renameConfig:
+          oldNamePattern: conf.credentialsConfig.username
+          newNamePattern: conf.connection.credentialsConfig.username
+      - renameConfig:
+          oldNamePattern: conf.credentialsConfig.password
+          newNamePattern: conf.connection.credentialsConfig.password
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.tlsEnabled
+          newNamePattern: conf.connection.tlsConfig.tlsEnabled
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteKeyStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteKeyStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStoreFilePath
+          newNamePattern: conf.connection.tlsConfig.keyStoreFilePath
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.privateKey
+          newNamePattern: conf.connection.tlsConfig.privateKey
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStoreType
+          newNamePattern: conf.connection.tlsConfig.keyStoreType
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStorePassword
+          newNamePattern: conf.connection.tlsConfig.keyStorePassword
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStoreAlgorithm
+          newNamePattern: conf.connection.tlsConfig.keyStoreAlgorithm
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteTrustStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteTrustStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStoreFilePath
+          newNamePattern: conf.connection.tlsConfig.trustStoreFilePath
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStoreType
+          newNamePattern: conf.connection.tlsConfig.trustStoreType
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStorePassword
+          newNamePattern: conf.connection.tlsConfig.trustStorePassword
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStoreAlgorithm
+          newNamePattern: conf.connection.tlsConfig.trustStoreAlgorithm
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useDefaultProtocols
+          newNamePattern: conf.connection.tlsConfig.useDefaultProtocols
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useDefaultCiperSuites
+          newNamePattern: conf.connection.tlsConfig.useDefaultCiperSuites
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.certificateChain
+          newNamePattern: conf.connection.tlsConfig.certificateChain
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustedCertificates
+          newNamePattern: conf.connection.tlsConfig.trustedCertificates
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.protocols
+          newNamePattern: conf.connection.tlsConfig.protocols
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.cipherSuites
+          newNamePattern: conf.connection.tlsConfig.cipherSuites
+  - toVersion: 7
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 8
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: conf.dataFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

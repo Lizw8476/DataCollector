@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_mongodb_atlas_MongoDBAtlasConnection",
+	"type": "STREAMSETS_MONGODB_ATLAS",
+	"label": "MongoDB Atlas",
+	"description": "Connects to MongoDB Atlas databases",
+	"version": 1
+ }
+]

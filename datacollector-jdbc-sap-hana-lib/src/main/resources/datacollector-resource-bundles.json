@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.config.SapHanaGroups",
+  "com.streamsets.pipeline.stage.origin.jdbc.SapHanaDSource"
+]

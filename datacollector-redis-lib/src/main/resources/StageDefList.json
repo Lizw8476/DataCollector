@@ -1,0 +1,58 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_kv_redis_RedisLookupDProcessor",
+	"type": "PROCESSOR",
+	"label": "Redis Lookup Processor",
+	"description": "Performs key-value lookups in Redis.",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_gpv_npr_pv",
+	"icon": "redis.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_common_RedisConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Redis Connection Verifier",
+	"description": "Verifies connections for Redis",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_redis_RedisDSource",
+	"type": "SOURCE",
+	"label": "Redis Consumer",
+	"description": "Reads data from Redis",
+	"version": 7,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_dtz_npv_jw",
+	"icon": "redis.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_redis_RedisDTarget",
+	"type": "TARGET",
+	"label": "Redis",
+	"description": "Writes data to Redis",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Redis"],
+	"onlineHelpRefUrl": "index.html?contextID=task_mzk_lw2_gw",
+	"icon": "redis.png",
+	"connectionVerifierStage": false
+ }
+]

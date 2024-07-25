@@ -1,0 +1,36 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: ^conf.credentials.(.*$)
+          newNamePattern: conf.credentials.connection.(0)
+  - toVersion: 4
+    actions:
+      - replaceConfig:
+          name: conf.maxOutstandingElementCount
+          ifOldValueMatches: 0
+          newValue: 1000
+      - replaceConfig:
+          name: conf.maxOutstandingRequestBytes
+          ifOldValueMatches: 0
+          newValue: 8000
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: conf.dataFormatConfig.multiCharacterLineDelimiter
+          value: "\n"
+

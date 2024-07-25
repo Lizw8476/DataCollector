@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.common.mongodb.MongoDBConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.mongodb.MongoDBDTarget",
+  "com.streamsets.pipeline.stage.origin.mongodb.MongoDBDSource",
+  "com.streamsets.pipeline.stage.processor.mongodb.MongoDBDProcessor",
+  "com.streamsets.pipeline.stage.origin.mongodb.oplog.MongoDBOplogDSource"
+]

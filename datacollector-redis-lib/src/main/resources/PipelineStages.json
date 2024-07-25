@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.processor.kv.redis.RedisLookupDProcessor",
+  "com.streamsets.pipeline.common.RedisConnectionVerifier",
+  "com.streamsets.pipeline.stage.origin.redis.RedisDSource",
+  "com.streamsets.pipeline.stage.destination.redis.RedisDTarget"
+]

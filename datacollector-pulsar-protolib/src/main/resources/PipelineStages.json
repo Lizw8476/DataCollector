@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.origin.pulsar.PulsarDSource",
+  "com.streamsets.pipeline.stage.destination.pulsar.PulsarDTarget",
+  "com.streamsets.pipeline.stage.origin.pulsarmultithread.PulsarDSourceMultiThread",
+  "com.streamsets.pipeline.lib.pulsar.connection.PulsarConnectionVerifier"
+]

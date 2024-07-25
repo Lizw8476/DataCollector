@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_cdc_maprdb_MapRDBCDCDSource",
+	"type": "SOURCE",
+	"label": "MapR DB CDC Consumer",
+	"description": "Reads MapR DB CDC data from MapR Streams",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["MapR", "CDC"],
+	"onlineHelpRefUrl": "index.html?contextID=task_mmx_zvm_pbb",
+	"icon": "mapr_db.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_maprdb_MapRDBDTarget",
+	"type": "TARGET",
+	"label": "MapR DB",
+	"description": "Writes to a MapR DB",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_pgk_p2z_yv",
+	"icon": "mapr_db.png",
+	"connectionVerifierStage": false
+ }
+]

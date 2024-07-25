@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.lib.kinesis.AwsKinesisStreamConnection",
+  "com.streamsets.pipeline.stage.lib.kinesis.AwsKinesisFirehoseConnection"
+]

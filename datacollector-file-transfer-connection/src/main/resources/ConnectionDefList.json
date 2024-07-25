@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_connection_remote_RemoteConnection",
+	"type": "STREAMSETS_REMOTE_FILE",
+	"label": "SFTP/FTP/FTPS",
+	"description": "SFTP/FTP/FTPS connector",
+	"version": 2
+ }
+]

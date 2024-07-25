@@ -1,0 +1,29 @@
+package com.streamsets.datacollector.config.json;
+
+public enum PipelineStatusJson {
+   EDITED,
+   STARTING,
+   STARTING_ERROR,
+   START_ERROR,
+   RUNNING,
+   RUNNING_ERROR,
+   RUN_ERROR,
+   FINISHING,
+   FINISHED,
+   RETRY,
+   KILLED,
+   STOPPING,
+   STOPPED,
+   STOPPING_ERROR,
+   STOP_ERROR,
+   DISCONNECTING,
+   DISCONNECTED,
+   CONNECTING,
+   CONNECT_ERROR,
+   DELETED;
+
+   // $FF: synthetic method
+   private static PipelineStatusJson[] $values() {
+      return new PipelineStatusJson[]{EDITED, STARTING, STARTING_ERROR, START_ERROR, RUNNING, RUNNING_ERROR, RUN_ERROR, FINISHING, FINISHED, RETRY, KILLED, STOPPING, STOPPED, STOPPING_ERROR, STOP_ERROR, DISCONNECTING, DISCONNECTED, CONNECTING, CONNECT_ERROR, DELETED};
+   }
+}

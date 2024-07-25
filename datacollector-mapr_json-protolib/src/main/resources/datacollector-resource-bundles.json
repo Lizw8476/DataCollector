@@ -1,0 +1,10 @@
+[
+  "com.streamsets.pipeline.stage.origin.maprjson.MapRJsonOriginDSource",
+  "com.streamsets.pipeline.stage.destination.mapr.InsertOrReplace",
+  "com.streamsets.pipeline.stage.destination.mapr.SetOrReplace",
+  "com.streamsets.pipeline.stage.origin.maprjson.Errors",
+  "com.streamsets.pipeline.stage.origin.maprjson.Groups",
+  "com.streamsets.pipeline.stage.destination.mapr.Errors",
+  "com.streamsets.pipeline.stage.destination.mapr.Groups",
+  "com.streamsets.pipeline.stage.destination.mapr.MapRJsonDTarget"
+]

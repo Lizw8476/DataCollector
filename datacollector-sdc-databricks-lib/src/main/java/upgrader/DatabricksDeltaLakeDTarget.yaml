@@ -1,0 +1,265 @@
+#
+# Copyright (c) 2023 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: config.destinationConfig.connectionString
+          newNamePattern: config.destinationConfig.connection.connectionString
+      - renameConfig:
+          oldNamePattern: config.destinationConfig.password
+          newNamePattern: config.destinationConfig.connection.password
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: config.destinationConfig.partitionTable
+          value: false
+      - setConfig:
+          name: config.destinationConfig.partitionColumnsList
+          value: []
+      - setConfig:
+          name: config.data.fileFormat
+          value: CSV
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: config.destinationConfig.specifyRegion
+          value: false
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: config.destinationConfig.specifyRegion
+          newNamePattern: config.s3Stage.specifyRegion
+      - renameConfig:
+          oldNamePattern: config.destinationConfig.region
+          newNamePattern: config.s3Stage.region
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: config.data.pkLocation
+          value: "TABLE"
+  - toVersion: 7
+    actions:
+      - setConfig:
+          name: config.destinationConfig.connection.connectionString
+          value: ${value('config.destinationConfig.connection.connectionString')}
+      - replaceConfig:
+          name: config.destinationConfig.connection.connectionString
+          ifOldValueMatches: jdbc:spark(.*)
+          newValueFromMatchIndex: 1
+      - replaceConfig:
+          name: config.destinationConfig.connection.connectionString
+          newValue: ${"jdbc:databricks$$$"}
+          tokenForOldValue: $$$
+  - toVersion: 8
+    actions:
+      - renameConfig:
+          oldNamePattern: config.s3Stage.connectionTimeoutSecs
+          newNamePattern: config.s3Stage.connection.proxyConfig.connectionTimeout
+      - renameConfig:
+          oldNamePattern: config.s3Stage.socketTimeoutSecs
+          newNamePattern: config.s3Stage.connection.proxyConfig.socketTimeout
+      - renameConfig:
+          oldNamePattern: config.s3Stage.maxRetryCount
+          newNamePattern: config.s3Stage.connection.proxyConfig.retryCount
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyEnabled
+          newNamePattern: config.s3Stage.connection.proxyConfig.useProxy
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyHost
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyHost
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyPort
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyPort
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyUser
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyUser
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyPassword
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyPassword
+      - renameConfig:
+          oldNamePattern: config.s3Stage.customRegion
+          newNamePattern: config.s3Stage.connection.specifiedCustomRegion
+      - renameConfig:
+          oldNamePattern: config.s3Stage.specifyRegion
+          newNamePattern: config.s3Stage.connection.useRegion
+      - renameConfig:
+          oldNamePattern: config.s3Stage.region
+          newNamePattern: config.s3Stage.connection.region
+      - renameConfig:
+          oldNamePattern: config.s3Stage.accessKey
+          newNamePattern: config.s3Stage.connection.awsConfig.awsAccessKeyId
+      - renameConfig:
+          oldNamePattern: config.s3Stage.secretKey
+          newNamePattern: config.s3Stage.connection.awsConfig.awsSecretAccessKey
+      - renameConfig:
+          oldNamePattern: config.s3Stage.ssEncryption
+          newNamePattern: config.s3Stage.sseEncryption
+      - setConfig:
+          lookForName: config.s3Stage.useIAMRoles
+          ifValueMatches: true
+          name: config.s3Stage.connection.awsConfig.credentialMode
+          value: "WITH_IAM_ROLES"
+      - removeConfigs:
+          namePattern: config.s3Stage.useIAMRoles
+      - removeConfigs:
+          namePattern: config.s3Stage.proxyAuthenticationEnabled
+  - toVersion: 9
+    actions:
+      - renameConfig:
+          oldNamePattern: config.azureStage.filePrefix
+          newNamePattern: config.dataLakeGen2Stage.filePrefix
+      - renameConfig:
+          oldNamePattern: config.azureStage.compressed
+          newNamePattern: config.dataLakeGen2Stage.compressed
+      - setConfig:
+          lookForName: config.azureStage.authenticationType
+          ifValueMatches: "OAUTH"
+          name: config.dataLakeGen2Stage.connection.authMethod
+          value: "CLIENT"
+      - setConfig:
+          lookForName: config.azureStage.authenticationType
+          ifValueMatches: "SHARED_KEY"
+          name: config.dataLakeGen2Stage.connection.authMethod
+          value: "SHARED_KEY"
+      - removeConfigs:
+          namePattern: config.azureStage.authenticationType
+      - renameConfig:
+          oldNamePattern: config.azureStage.sharedKey
+          newNamePattern: config.dataLakeGen2Stage.connection.accountKey
+      - renameConfig:
+          oldNamePattern: config.azureStage.container
+          newNamePattern: config.dataLakeGen2Stage.connection.storageContainer
+      - renameConfig:
+          oldNamePattern: config.azureStage.accountName
+          newNamePattern: config.dataLakeGen2Stage.connection.accountFQDN
+      - renameConfig:
+          oldNamePattern: config.azureStage.applicationId
+          newNamePattern: config.dataLakeGen2Stage.connection.clientId
+      - renameConfig:
+          oldNamePattern: config.azureStage.applicationKey
+          newNamePattern: config.dataLakeGen2Stage.connection.clientKey
+      - setConfig:
+          name: config.dataLakeGen2Stage.connection.endpointType
+          value: "URL"
+      - renameConfig:
+          oldNamePattern: config.azureStage.authTokenEndpoint
+          newNamePattern: config.dataLakeGen2Stage.connection.endpointURL
+  - toVersion: 10
+    actions:
+      - setConfig:
+          lookForName: config.destinationConfig.purgeDataFile
+          ifValueMatches: true
+          name: config.s3Stage.purgeDataFile
+          value: true
+          elseName: config.s3Stage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.destinationConfig.purgeDataFile
+          ifValueMatches: true
+          name: config.dataLakeGen2Stage.purgeDataFile
+          value: true
+          elseName: config.dataLakeGen2Stage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.destinationConfig.purgeDataFile
+          ifValueMatches: true
+          name: config.gcsStage.purgeDataFile
+          value: true
+          elseName: config.gcsStage.purgeDataFile
+          elseValue: false
+      - removeConfigs:
+          namePattern: config.destinationConfig.purgeDataFile
+  - toVersion: 11
+    actions:
+      # csv
+      - renameConfig:
+          oldNamePattern: config.data.nullValue
+          newNamePattern: config.data.stringSerializableFileFormatConfig.nullValue
+      - renameConfig:
+          oldNamePattern: config.data.replaceNewLines
+          newNamePattern: config.data.stringSerializableFileFormatConfig.replaceNewLines
+      - renameConfig:
+          oldNamePattern: config.data.newLineReplacement
+          newNamePattern: config.data.stringSerializableFileFormatConfig.newLineReplacement
+      - renameConfig:
+          oldNamePattern: config.data.trimSpaces
+          newNamePattern: config.data.csvFileFormatConfig.trimSpaces
+      - renameConfig:
+          oldNamePattern: config.data.columnSeparator
+          newNamePattern: config.data.csvFileFormatConfig.columnSeparator
+      - renameConfig:
+          oldNamePattern: config.data.quotingMode
+          newNamePattern: config.data.csvFileFormatConfig.quotingMode
+      - renameConfig:
+          oldNamePattern: config.data.quoteChar
+          newNamePattern: config.data.csvFileFormatConfig.quoteChar
+      - renameConfig:
+          oldNamePattern: config.data.escapeChar
+          newNamePattern: config.data.csvFileFormatConfig.escapeChar
+      # parquet
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSource
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSource
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.nullableFields
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.nullableFields
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSubject
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSubject
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.compressionCodec
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.compressionCodec
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.formatVersion
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.formatVersion
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.rowGroupSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.rowGroupSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.pageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.pageSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.maxPaddingSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.maxPaddingSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryEncoding
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryEncoding
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryPageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryPageSize
+      # avro
+      - renameConfig:
+          oldNamePattern: config.data.avroSchemaSource
+          newNamePattern: config.data.avroFileFormatConfig.avroSchemaSource
+      - renameConfig:
+          oldNamePattern: config.data.avroSchema
+          newNamePattern: config.data.avroFileFormatConfig.avroSchema
+      - renameConfig:
+          oldNamePattern: config.data.isAvroNullableFieldsConfig
+          newNamePattern: config.data.avroFileFormatConfig.isAvroNullableFieldsConfig
+      - renameConfig:
+          oldNamePattern: config.data.isAvroDefaultNullableConfig
+          newNamePattern: config.data.avroFileFormatConfig.isAvroDefaultNullableConfig
+      - renameConfig:
+          oldNamePattern: config.data.avroDefaultTypes
+          newNamePattern: config.data.avroFileFormatConfig.avroDefaultTypes
+      - renameConfig:
+          oldNamePattern: config.data.avroExpandTypes
+          newNamePattern: config.data.avroFileFormatConfig.avroExpandTypes
+      - renameConfig:
+          oldNamePattern: config.data.precisionAttribute
+          newNamePattern: config.data.avroFileFormatConfig.precisionAttribute
+      - renameConfig:
+          oldNamePattern: config.data.scaleAttribute
+          newNamePattern: config.data.avroFileFormatConfig.scaleAttribute
+      - renameConfig:
+          oldNamePattern: config.data.defaultPrecision
+          newNamePattern: config.data.avroFileFormatConfig.defaultPrecision
+      - renameConfig:
+          oldNamePattern: config.data.defaultScale
+          newNamePattern: config.data.avroFileFormatConfig.defaultScale

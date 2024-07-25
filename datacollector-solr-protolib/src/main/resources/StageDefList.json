@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_solr_SolrDTarget",
+	"type": "TARGET",
+	"label": "Solr",
+	"description": "Upload data to an Apache Solr",
+	"version": 7,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_ld1_phr_wr",
+	"icon": "solr.png",
+	"connectionVerifierStage": false
+ }
+]

@@ -1,0 +1,109 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: useSnowflakeOrganizationURL
+          value: false
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "US_WEST_2"
+          name: snowflakeRegion
+          value: "AWS_US_WEST_2"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "US_EAST_1"
+          name: snowflakeRegion
+          value: "AWS_US_EAST_1"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "CA_CENTRAL_1"
+          name: snowflakeRegion
+          value: "AWS_CA_CENTRAL_1"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "EU_WEST_1"
+          name: snowflakeRegion
+          value: "AWS_EU_WEST_1"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "EU_CENTRAL_1"
+          name: snowflakeRegion
+          value: "AWS_EU_CENTRAL_1"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_1"
+          name: snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_1"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_2"
+          name: snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_2"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "EAST_US_2__AZURE"
+          name: snowflakeRegion
+          value: "AZURE_EAST_US_2"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "CANADA_CENTRAL__AZURE"
+          name: snowflakeRegion
+          value: "AZURE_CANADA_CENTRAL"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "WEST_EUROPE__AZURE"
+          name: snowflakeRegion
+          value: "AZURE_WEST_EUROPE"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "AUSTRALIA_EAST__AZURE"
+          name: snowflakeRegion
+          value: "AZURE_AUSTRALIA_EAST"
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "SOUTHEAST_ASIA__AZURE"
+          name: snowflakeRegion
+          value: "AZURE_SOUTHEAST_ASIA"
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: snowflakeAuthenticationMethod
+          value: "CREDENTIALS"
+      - setConfig:
+          name: privateKeyPemPath
+          value: ""
+      - setConfig:
+          name: privateKeyPassword
+          value: ""
+  - toVersion: 7
+    actions:
+      - setConfig:
+          lookForName: snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: useCustomUrl
+          value: true
+      - setConfig:
+          # we send the snowflakeRegion back to default as CUSTOM_URL disappears
+          lookForName: snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: snowflakeRegion
+          value: "AWS_US_WEST_2"
+  - toVersion: 8
+    actions:
+      - setConfig:
+          name: warehouse
+          value: ""
+      - setConfig:
+          name: database
+          value: ""
+      - setConfig:
+          name: schema
+          value: ""
+      - removeConfigs:
+          namePattern: useSnowflakeRole

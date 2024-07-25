@@ -1,0 +1,18 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.url
+          newNamePattern: conf.connection.url
+      - renameConfig:
+          oldNamePattern: conf.username
+          newNamePattern: conf.connection.username
+      - renameConfig:
+          oldNamePattern: conf.password
+          newNamePattern: conf.connection.password

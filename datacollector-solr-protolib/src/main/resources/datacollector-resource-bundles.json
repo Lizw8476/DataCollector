@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.destination.solr.SolrDTarget",
+  "com.streamsets.pipeline.stage.destination.solr.InstanceTypeOptions",
+  "com.streamsets.pipeline.stage.destination.solr.MissingFieldAction",
+  "com.streamsets.pipeline.stage.destination.solr.Groups"
+]

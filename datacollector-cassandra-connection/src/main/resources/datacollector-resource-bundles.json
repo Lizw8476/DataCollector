@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.lib.connection.cassandra.CassandraConnectionGroups",
+  "com.streamsets.pipeline.lib.connection.cassandra.AuthProviderOption"
+]

@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_deltalake_DatabricksDeltaLakeConnection",
+	"type": "STREAMSETS_DATABRICKS_DELTA_LAKE",
+	"label": "Databricks Delta Lake",
+	"description": "Connects to Databricks Delta Lake",
+	"version": 1
+ }
+]

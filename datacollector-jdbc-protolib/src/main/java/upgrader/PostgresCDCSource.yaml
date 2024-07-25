@@ -1,0 +1,79 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConf.connectionString
+          newNamePattern: hikariConf.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariConf.useCredentials
+          newNamePattern: hikariConf.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariConf.username
+          newNamePattern: hikariConf.connection.username
+      - renameConfig:
+          oldNamePattern: hikariConf.password
+          newNamePattern: hikariConf.connection.password
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: hikariConf.sslMode
+          value: 'DISABLED'
+  - toVersion: 6
+    actions:
+      - removeConfigs:
+          namePattern: postgresCDCConfigBean.convertTimestampToString
+      - setConfig:
+          name: postgresCDCConfigBean.parseDateTime
+          value: false
+      - setConfig:
+          lookForName: postgresCDCConfigBean.dbTimeZone
+          ifValueMatches: .+
+          elseName: postgresCDCConfigBean.dbTimeZone
+          elseValue: "UTC"
+  - toVersion: 7
+    actions:
+      - setConfig:
+          name: postgresCDCConfigBean.recordContents
+          value: 'TRANSACTION'
+  - toVersion: 8
+    actions:
+      - setConfig:
+          name: postgresCDCConfigBean.wal2jsonFormat
+          value: 'TRANSACTION'
+  - toVersion: 9
+    actions:
+      - setConfig:
+          name: postgresCDCConfigBean.queryTimeout
+          value: ${value("postgresCDCConfigBean.queryTimeout")}
+          convertToString: true
+      - replaceConfig:
+          name: postgresCDCConfigBean.queryTimeout
+          ifOldValueMatches: \$\{(.*)\}
+          newValueFromMatchIndex: 1
+      - replaceConfig:
+          name: postgresCDCConfigBean.queryTimeout
+          newValue: ${"${$$$ * 1000}"}
+          tokenForOldValue: $$$
+      - setConfig:
+          name: postgresCDCConfigBean.pollInterval
+          value: ${value("postgresCDCConfigBean.pollInterval")}
+          convertToString: true
+      - replaceConfig:
+          name: postgresCDCConfigBean.pollInterval
+          ifOldValueMatches: \$\{(.*)\}
+          newValueFromMatchIndex: 1
+      - replaceConfig:
+          name: postgresCDCConfigBean.pollInterval
+          newValue: ${"${$$$ * 1000}"}
+          tokenForOldValue: $$$
+  - toVersion: 10
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConf.(.*$)
+          newNamePattern: hikariConfigBean.(0)

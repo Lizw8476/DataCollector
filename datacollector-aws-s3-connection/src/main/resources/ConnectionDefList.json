@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_s3_AwsS3Connection",
+	"type": "STREAMSETS_AWS_S3",
+	"label": "Amazon S3",
+	"description": "Connects to Amazon S3",
+	"version": 3
+ }
+]

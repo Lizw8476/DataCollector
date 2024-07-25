@@ -1,0 +1,4 @@
+[
+  "com.streamsets.datacollector.lib.emr.EMRServerlessConnectionVerifier",
+  "com.streamsets.datacollector.lib.emr.EMRClusterConnectionVerifier"
+]

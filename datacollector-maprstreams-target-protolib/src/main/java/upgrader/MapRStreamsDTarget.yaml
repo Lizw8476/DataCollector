@@ -1,0 +1,26 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: maprStreamsTargetConfigBean.mapRStreamsTargetConfig.overrideConfigurations
+          value: false
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: maprStreamsTargetConfigBean.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: maprStreamsTargetConfigBean.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: maprStreamsTargetConfigBean.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"
+

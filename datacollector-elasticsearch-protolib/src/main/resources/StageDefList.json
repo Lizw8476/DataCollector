@@ -1,0 +1,58 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_elasticsearch_ElasticSearchDTarget",
+	"type": "TARGET",
+	"label": "Elasticsearch",
+	"description": "Upload data to an Elasticsearch cluster",
+	"version": 12,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_uns_gtv_4r",
+	"icon": "elasticsearch.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_elasticsearch_ElasticsearchDSource",
+	"type": "SOURCE",
+	"label": "Elasticsearch",
+	"description": "Read data from an Elasticsearch cluster",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Elasticsearch"],
+	"onlineHelpRefUrl": "index.html?contextID=task_pmh_xpm_2z",
+	"icon": "elasticsearch_multithreaded.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_config_elasticsearch_ElasticsearchConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Elasticsearch Connection Verifier",
+	"description": "Verifies a connection to an Elasticsearch server",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_elasticsearch_ToErrorElasticSearchDTarget",
+	"type": "TARGET",
+	"label": "Write to Elasticsearch",
+	"description": "",
+	"version": 12,
+	"statsAggregatorStage": false,
+	"errorStage": true,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_uns_gtv_4r",
+	"icon": "",
+	"connectionVerifierStage": false
+ }
+]

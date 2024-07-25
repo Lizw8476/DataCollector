@@ -1,0 +1,242 @@
+#
+# Copyright (c) 2023 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: config.s3Stage.connectionTimeoutSecs
+          newNamePattern: config.s3Stage.connection.proxyConfig.connectionTimeout
+      - renameConfig:
+          oldNamePattern: config.s3Stage.socketTimeoutSecs
+          newNamePattern: config.s3Stage.connection.proxyConfig.socketTimeout
+      - renameConfig:
+          oldNamePattern: config.s3Stage.maxRetryCount
+          newNamePattern: config.s3Stage.connection.proxyConfig.retryCount
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyEnabled
+          newNamePattern: config.s3Stage.connection.proxyConfig.useProxy
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyHost
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyHost
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyPort
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyPort
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyUser
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyUser
+      - renameConfig:
+          oldNamePattern: config.s3Stage.proxyPassword
+          newNamePattern: config.s3Stage.connection.proxyConfig.proxyPassword
+      - renameConfig:
+          oldNamePattern: config.s3Stage.accessKey
+          newNamePattern: config.s3Stage.connection.awsConfig.awsAccessKeyId
+      - renameConfig:
+          oldNamePattern: config.s3Stage.secretKey
+          newNamePattern: config.s3Stage.connection.awsConfig.awsSecretAccessKey
+      - iterateListConfig:
+          name: config.s3Stage.encryptionContext
+          actions:
+            - renameConfig:
+                oldNamePattern: key
+                newNamePattern: name
+      - renameConfig:
+          oldNamePattern: config.s3Stage.ssEncryption
+          newNamePattern: config.s3Stage.sseEncryption
+      - setConfig:
+          lookForName: config.s3Stage.useIAMRoles
+          ifValueMatches: true
+          name: config.s3Stage.connection.awsConfig.credentialMode
+          value: "WITH_IAM_ROLES"
+      - removeConfigs:
+          namePattern: config.s3Stage.useIAMRoles
+      - removeConfigs:
+          namePattern: config.s3Stage.proxyAuthenticationEnabled
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: config.azureStage.filePrefix
+          newNamePattern: config.blobStorageStage.filePrefix
+      - renameConfig:
+          oldNamePattern: config.azureStage.compressed
+          newNamePattern: config.blobStorageStage.compressed
+      - setConfig:
+          lookForName: config.stageLocation
+          ifValueMatches: "AZURE"
+          name: config.stageLocation
+          value: "BLOB_STORAGE"
+      - setConfig:
+          lookForName: config.azureStage.authenticationType
+          ifValueMatches: "ACCOUNT_NAME_KEY"
+          name: config.blobStorageStage.connection.authMethod
+          value: "SHARED_KEY"
+      - setConfig:
+          lookForName: config.azureStage.authenticationType
+          ifValueMatches: "SAS_TOKEN"
+          name: config.blobStorageStage.connection.authMethod
+          value: "SAS_TOKEN"
+      - removeConfigs:
+          namePattern: config.azureStage.authenticationType
+      - setConfig:
+          name: config.azureStage.accountName
+          value: ${value('config.azureStage.accountName')}
+      - replaceConfig:
+          name: config.azureStage.accountName
+          newValue: ${"$$$.blob.core.windows.net"}
+          tokenForOldValue: $$$
+      - renameConfig:
+          oldNamePattern: config.azureStage.accountName
+          newNamePattern: config.blobStorageStage.connection.accountFQDN
+      - renameConfig:
+          oldNamePattern: config.azureStage.accountKey
+          newNamePattern: config.blobStorageStage.connection.accountKey
+      - renameConfig:
+          oldNamePattern: config.azureStage.sasToken
+          newNamePattern: config.blobStorageStage.connection.sasToken
+      - renameConfig:
+          oldNamePattern: config.azureStage.useCustomBlobServiceUrl
+          newNamePattern: config.blobStorageStage.connection.useCustomBlobServiceUrl
+      - renameConfig:
+          oldNamePattern: config.azureStage.blobServiceUrl
+          newNamePattern: config.blobStorageStage.connection.blobServiceUrl
+      - removeConfigs:
+          namePattern: config.azureStage.encryption
+  - toVersion: 4
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.s3Stage.purgeDataFile
+          value: true
+          elseName: config.s3Stage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.blobStorageStage.purgeDataFile
+          value: true
+          elseName: config.blobStorageStage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.gcsStage.purgeDataFile
+          value: true
+          elseName: config.gcsStage.purgeDataFile
+          elseValue: false
+      - setConfig:
+          lookForName: config.snowflake.purgeDataFile
+          ifValueMatches: true
+          name: config.snowflakeInternalStage.purgeDataFile
+          value: true
+          elseName: config.snowflakeInternalStage.purgeDataFile
+          elseValue: false
+      - removeConfigs:
+          namePattern: config.snowflake.purgeDataFile
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: config.maxBatchSize
+          newNamePattern: config.snowflake.maxBatchSize
+      - setConfig:
+          name: config.snowflake.readValuesAsString
+          value: true
+      - setConfig:
+          name: config.snowflake.tableConfig.table
+          value: ${value('config.snowflake.tableConfig.table')}
+      - setConfig:
+          name: config.snowflake.tableConfig.where
+          value: ${value('config.snowflake.tableConfig.where')}
+      - setConfig:
+          name: config.snowflake.tableConfig.tableExclusionPattern
+          value: ${value('config.snowflake.tableConfig.tableExclusionPattern')}
+      # convert either single table config or list into new list format
+      - renameConfig:
+          oldNamePattern: config.snowflake.tableConfig.tablePatternList
+          newNamePattern: config.snowflake.tableConfig.tablesInformation
+      - setConfig:
+          lookForName: config.snowflake.tableConfig.isTablePatternListProvided
+          ifValueMatches: false
+          name: config.snowflake.tableConfig.tablesInformation
+          value: [ { inclusionPattern: "${value('config.snowflake.tableConfig.table')}",
+                     exclusionPattern: "",
+                     whereClause: "${value('config.snowflake.tableConfig.where')}" } ]
+      - iterateListConfig:
+          lookForName: config.snowflake.tableConfig.isTablePatternListProvided
+          ifValueMatches: true
+          name: config.snowflake.tableConfig.tablesInformation
+          actions:
+            - renameConfig:
+                oldNamePattern: pattern
+                newNamePattern: inclusionPattern
+            - renameConfig:
+                oldNamePattern: where
+                newNamePattern: whereClause
+      - setConfigInListMap:
+          lookForName: config.snowflake.tableConfig.isTablePatternListProvided
+          ifValueMatches: true
+          name: exclusionPattern
+          listName: config.snowflake.tableConfig.tablesInformation
+          value: ${value('config.snowflake.tableConfig.tableExclusionPattern')}
+      #
+      - removeConfigs:
+          namePattern: config.snowflake.tableConfig.table
+      - removeConfigs:
+          namePattern: config.snowflake.tableConfig.where
+      - removeConfigs:
+          namePattern: config.snowflake.tableConfig.isTablePatternListProvided
+      - removeConfigs:
+          namePattern: config.snowflake.tableConfig.tablePatternList
+      - removeConfigs:
+          namePattern: config.snowflake.tableConfig.tableExclusionPattern
+      - removeConfigs:
+          namePattern: config.dataFormat
+  - toVersion: 6
+    actions:
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.snowflakeConnection.warehouse
+          value: ${value('config.snowflake.warehouse')}
+          elseName: config.snowflake.snowflakeConnection.warehouse
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.warehouse
+          value: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.snowflakeConnection.database
+          value: ${value('config.snowflake.database')}
+          elseName: config.snowflake.snowflakeConnection.database
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.database
+          value: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.snowflakeConnection.schema
+          value: ${value('config.snowflake.schema')}
+          elseName: config.snowflake.snowflakeConnection.schema
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflake.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflake.schema
+          value: ""
+      - removeConfigs:
+          namePattern: config.snowflake.snowflakeConnection.useSnowflakeRole
+  - toVersion: 7
+    actions:
+      - renameConfig:
+          oldNamePattern: config.data.csvDataFormatConfig.defaultsFromSnowflake
+          newNamePattern: config.data.defaultsFromSnowflake

@@ -1,0 +1,20 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: producerConf.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: producerConf.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: producerConf.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

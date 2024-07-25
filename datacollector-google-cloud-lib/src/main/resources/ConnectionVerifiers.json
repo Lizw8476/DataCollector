@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.cloudstorage.lib.connection.CloudStorageConnectionVerifier",
+  "com.streamsets.pipeline.stage.bigquery.lib.connection.BigQueryConnectionVerifier",
+  "com.streamsets.pipeline.stage.pubsub.lib.connection.PubSubConnectionVerifier"
+]

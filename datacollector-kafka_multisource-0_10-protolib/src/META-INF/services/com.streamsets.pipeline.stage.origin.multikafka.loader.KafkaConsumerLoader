@@ -1,0 +1,5 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+com.streamsets.pipeline.stage.origin.multikafka.v0_10.loader.Kafka0_10ConsumerLoader

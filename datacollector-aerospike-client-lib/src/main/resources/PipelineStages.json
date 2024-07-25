@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.destination.AerospikeClientDTarget",
+  "com.streamsets.pipeline.stage.connection.AerospikeClientConnectionVerifier"
+]

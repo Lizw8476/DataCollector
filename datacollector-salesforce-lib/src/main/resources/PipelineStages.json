@@ -1,0 +1,10 @@
+[
+  "com.streamsets.pipeline.lib.salesforce.connection.SalesforceConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.bulkapiv2.Bulk2DTarget",
+  "com.streamsets.pipeline.stage.processor.bulk2lookup.Bulk2LookupDProcessor",
+  "com.streamsets.pipeline.stage.origin.salesforce.ForceDSource",
+  "com.streamsets.pipeline.stage.destination.salesforce.ForceDTarget",
+  "com.streamsets.pipeline.stage.processor.lookup.ForceLookupDProcessor",
+  "com.streamsets.pipeline.stage.destination.waveanalytics.WaveAnalyticsDTarget",
+  "com.streamsets.pipeline.stage.origin.bulkapiv2.Bulk2DSource"
+]

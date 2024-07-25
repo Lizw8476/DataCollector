@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.GoogleCloudStorageConnection",
+  "com.streamsets.pipeline.stage.GooglePubSubConnection",
+  "com.streamsets.pipeline.stage.GoogleBigQueryConnection"
+]

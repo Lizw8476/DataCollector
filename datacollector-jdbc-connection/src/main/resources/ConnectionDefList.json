@@ -1,0 +1,37 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_jdbc_connection_OracleConnection",
+	"type": "STREAMSETS_ORACLE",
+	"label": "Oracle",
+	"description": "Connects to Oracle",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_jdbc_connection_MySQLConnection",
+	"type": "STREAMSETS_MYSQL",
+	"label": "MySQL",
+	"description": "Connects to MySQL",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_jdbc_connection_PostgresConnection",
+	"type": "STREAMSETS_POSTGRES",
+	"label": "PostgreSQL",
+	"description": "Connects to PostgreSQL",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_jdbc_connection_JdbcConnection",
+	"type": "STREAMSETS_JDBC",
+	"label": "JDBC",
+	"description": "Connects to JDBC",
+	"version": 1
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_jdbc_connection_SQLServerConnection",
+	"type": "STREAMSETS_SQLSERVER",
+	"label": "SQLServer",
+	"description": "Connects to SQLServer",
+	"version": 1
+ }
+]

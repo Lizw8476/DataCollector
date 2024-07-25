@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_mongodb_MongoDBConnection",
+	"type": "STREAMSETS_MONGODB",
+	"label": "MongoDB",
+	"description": "Connects to MongoDB",
+	"version": 1
+ }
+]

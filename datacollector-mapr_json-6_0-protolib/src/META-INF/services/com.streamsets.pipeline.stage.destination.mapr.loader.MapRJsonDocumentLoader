@@ -1,0 +1,5 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+com.streamsets.pipeline.stage.destination.mapr.v6_0.loader.MapRJson6_0DocumentLoader

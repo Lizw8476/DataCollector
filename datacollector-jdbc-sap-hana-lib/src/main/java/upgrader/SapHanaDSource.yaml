@@ -1,0 +1,39 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: isIncrementalMode
+          newNamePattern: jdbcSourceConfigBean.isIncrementalMode
+      - renameConfig:
+          oldNamePattern: query
+          newNamePattern: jdbcSourceConfigBean.query
+      - renameConfig:
+          oldNamePattern: initialOffset
+          newNamePattern: jdbcSourceConfigBean.initialOffset
+      - renameConfig:
+          oldNamePattern: offsetColumn
+          newNamePattern: jdbcSourceConfigBean.offsetColumn
+      - renameConfig:
+          oldNamePattern: jdbcRecordType
+          newNamePattern: jdbcSourceConfigBean.jdbcRecordType
+      - renameConfig:
+          oldNamePattern: queryInterval
+          newNamePattern: jdbcSourceConfigBean.queryInterval
+      - renameConfig:
+          oldNamePattern: createJDBCNsHeaders
+          newNamePattern: jdbcSourceConfigBean.createJDBCNsHeaders
+      - renameConfig:
+          oldNamePattern: jdbcNsHeaderPrefix
+          newNamePattern: jdbcSourceConfigBean.jdbcNsHeaderPrefix
+      - renameConfig:
+          oldNamePattern: disableValidation
+          newNamePattern: jdbcSourceConfigBean.disableValidation
+      - renameConfig:
+          oldNamePattern: unknownTypeAction
+          newNamePattern: jdbcSourceConfigBean.unknownTypeAction

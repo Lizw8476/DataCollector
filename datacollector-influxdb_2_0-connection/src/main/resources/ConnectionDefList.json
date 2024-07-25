@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_connection_influxdb2_Influx2Connection",
+	"type": "STREAMSETS_INFLUX2",
+	"label": "InfluxDB 2.x",
+	"description": "Connects to InfluxDB 2.x",
+	"version": 1
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_kudu_KuduDTarget",
+	"type": "TARGET",
+	"label": "Kudu",
+	"description": "Writes data to Kudu",
+	"version": 6,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_c4x_tmh_4v",
+	"icon": "kudu.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_processor_kudulookup_KuduLookupDProcessor",
+	"type": "PROCESSOR",
+	"label": "Kudu Lookup",
+	"description": "Performs KV lookups to enrich records",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_b5b_dyl_p1b",
+	"icon": "kudu.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_lib_kudu_KuduConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Kudu Connection Verifier",
+	"description": "Verifies connections for Kudu",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

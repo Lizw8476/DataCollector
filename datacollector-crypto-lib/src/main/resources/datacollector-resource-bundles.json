@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.processor.crypto.FieldEncryptDProcessor",
+  "com.streamsets.pipeline.stage.processor.crypto.ProcessorEncryptGroups",
+  "com.streamsets.pipeline.stage.processor.crypto.EncryptionMode",
+  "com.streamsets.pipeline.stage.processor.crypto.MasterKeyProviders",
+  "com.streamsets.pipeline.stage.processor.crypto.ProtectorEncryptGroups"
+]

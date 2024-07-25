@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_crypto_FieldEncryptDProcessor",
+	"type": "PROCESSOR",
+	"label": "Encrypt and Decrypt Fields",
+	"description": "Encrypts or decrypts field values",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=ask_fyd_vcj_x2b",
+	"icon": "crypto.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_processor_crypto_EncryptFieldProtector",
+	"type": "PROCESSOR",
+	"label": "Encrypt Data",
+	"description": "Encrypt Fields",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=concept_w3j_24j_cgb",
+	"icon": "",
+	"connectionVerifierStage": false
+ }
+]

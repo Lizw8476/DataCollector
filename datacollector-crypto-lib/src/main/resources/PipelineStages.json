@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.crypto.FieldEncryptDProcessor",
+  "com.streamsets.pipeline.stage.processor.crypto.EncryptFieldProtector"
+]

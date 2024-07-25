@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_OracleDTarget",
+	"type": "TARGET",
+	"label": "Oracle (Preview)",
+	"description": "Write data to Oracle.",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_fbj_hjd_r1c",
+	"icon": "oracle.png",
+	"connectionVerifierStage": false
+ }
+]

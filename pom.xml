@@ -1,0 +1,1033 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2021 StreamSets Inc.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.streamsets</groupId>
+  <artifactId>streamsets-datacollector</artifactId>
+  <version>5.10.0</version>
+  <description>StreamSets Data Collector</description>
+  <name>StreamSets Data Collector</name>
+  <packaging>pom</packaging>
+  <url>http://www.streamsets.com</url>
+  <scm>
+    <url>https://github.com/streamsets/datacollector</url>
+  </scm>
+
+  <organization>
+    <name>StreamSets</name>
+    <url>http://www.streamsets.com</url>
+  </organization>
+
+  <developers>
+        <developer>
+            <id>rohit</id>
+            <name>rohit</name>
+            <email>rohit@streamsets.com</email>
+        </developer>
+  </developers>
+
+  <licenses>
+    <license>
+      <name>Proprietary</name>
+    </license>
+  </licenses>
+
+  <properties>
+    <!--
+         Stage libraries that always built with the data collector (they dont have protolibs)
+
+         IMPORTANT: keep this in alphabetical order
+
+         IMPORTANT: define a property matching the module directory name
+         for every stage library here with the directory name as value
+    -->
+
+    <aerospike-lib>aerospike-lib</aerospike-lib>
+    <aws-lib>aws-lib</aws-lib>
+    <aws-secrets-manager-credentialstore-lib>aws-secrets-manager-credentialstore-lib</aws-secrets-manager-credentialstore-lib>
+    <azure-keyvault-credentialstore-lib>azure-keyvault-credentialstore-lib</azure-keyvault-credentialstore-lib>
+    <basic-lib>basic-lib</basic-lib>
+    <bigtable-lib>bigtable-lib</bigtable-lib>
+    <crypto-lib>crypto-lib</crypto-lib>
+    <cyberark-credentialstore-lib>cyberark-credentialstore-lib</cyberark-credentialstore-lib>
+    <dev-lib>dev-lib</dev-lib>
+    <dataformats-lib>dataformats-lib</dataformats-lib>
+    <google-cloud-lib>google-cloud-lib</google-cloud-lib>
+    <influxdb_0_9-lib>influxdb_0_9-lib</influxdb_0_9-lib>
+    <jks-credentialstore-lib>jks-credentialstore-lib</jks-credentialstore-lib>
+    <jdbc-lib>jdbc-lib</jdbc-lib>
+    <jms-lib>jms-lib</jms-lib>
+    <kinesis-lib>kinesis-lib</kinesis-lib>
+    <mleap-lib>mleap-lib</mleap-lib>
+    <mysql-binlog-lib>mysql-binlog-lib</mysql-binlog-lib>
+    <omniture-lib>omniture-lib</omniture-lib>
+    <orchestrator-lib>orchestrator-lib</orchestrator-lib>
+    <rabbitmq-lib>rabbitmq-lib</rabbitmq-lib>
+    <redis-lib>redis-lib</redis-lib>
+    <salesforce-lib>salesforce-lib</salesforce-lib>
+    <sap_hana-lib>sap_hana-lib</sap_hana-lib>
+    <stats-lib>stats-lib</stats-lib>
+    <tensorflow-lib>tensorflow-lib</tensorflow-lib>
+    <vault-credentialstore-lib>vault-credentialstore-lib</vault-credentialstore-lib>
+    <wholefile-transformer-lib>wholefile-transformer-lib</wholefile-transformer-lib>
+    <windows-lib>windows-lib</windows-lib>
+    <rootProject>true</rootProject>
+    <datacollector-api.version>5.10.0</datacollector-api.version>
+    <datacollector-spark-api.version>5.10.0</datacollector-spark-api.version>
+    <thycotic-credentialstore-lib>thycotic-credentialstore-lib</thycotic-credentialstore-lib>
+    <rat-plugin.version>0.13</rat-plugin.version>
+    <oraclejdbc8.version>21.7.0.0</oraclejdbc8.version>
+  </properties>
+
+  <!-- StreamSets Data Collector API being used -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>javax.servlet</groupId>
+        <artifactId>javax.servlet-api</artifactId>
+        <version>3.1.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <modules>
+
+    <!-- IMPORTANT: The main section of the POM must not include any stage library module -->
+
+    <module>datacollector-rbgen-maven-plugin</module>
+    <module>root-proto</module>
+    <module>root</module>
+    <module>testing</module>
+    <module>plugin-api</module>
+    <module>datacollector-data-loading-lib</module>
+    <module>datacollector-api</module>
+
+    <module>datacollector-java-version-specific</module>
+    <module>datacollector-bootstrap</module>
+    <module>datacollector-utils</module>
+    <module>sso</module>
+<!--    <module>datacollector-aster-client</module>-->
+    <module>datacollector-common</module>
+    <module>datacollector-upgrader</module>
+    <module>datacollector-container-common</module>
+    <module>stage-lib-parent</module>
+    <module>datacollector-metadata-generator</module>
+    <module>datacollector-google-cloud-lib</module>
+    <module>datacollector-google-cloud-support</module>
+    <module>datacollector-google-connection</module>
+    <module>datacollector-json-dto</module>
+    <module>datacollector-messaging-client</module>
+    <module>datacollector-container</module>
+<!--    <module>datacollector-miniSDC</module>-->
+<!--    <module>datacollector-sdk</module>-->
+    <module>datacollector-hadoop-common</module>
+    <module>datacollector-mapr-common</module>
+    <module>datacollector-jks-common</module>
+    <module>datacollector-aws-support</module>
+    <module>datacollector-aws-s3-connection</module>
+    <module>datacollector-aws-kinesis-connection</module>
+    <module>datacollector-jdbc-connection</module>
+    <module>datacollector-aws-sqs-connection</module>
+    <module>datacollector-salesforce-connection</module>
+    <module>datacollector-kafka-connection</module>
+    <module>datacollector-elasticsearch-connection</module>
+    <module>datacollector-aws-shared</module>
+
+    <!-- cluster connections -->
+    <module>emr-cluster-connection</module>
+    <module>datacollector-opcuaclient-connection</module>
+    <module>datacollector-coap-client-connection</module>
+    <module>datacollector-avro-data-format-cluster</module>
+    <module>datacollector-avro-data-format-non-cluster</module>
+    <module>datacollector-mqtt-connection</module>
+    <module>root-lib</module>
+
+    <module>datacollector-stagesupport</module>
+    <module>datacollector-guavasupport</module>
+
+    <module>datacollector-avro-data-format-commons</module>
+    <module>datacollector-avro-data-format-utils</module>
+    <module>datacollector-commonlib</module>
+    <module>datacollector-httpcommonlib</module>
+    <module>datacollector-net-commonlib</module>
+
+    <module>datacollector-aws-secrets-manager-credentialstore-protolib</module>
+    <module>datacollector-azure-keyvault-credentialstore-protolib</module>
+    <module>datacollector-cyberark-credentialstore-protolib</module>
+    <module>datacollector-lookup-protolib</module>
+
+    <module>datacollector-hdfs-protolib</module>
+    <module>datacollector-mapreduce-protolib</module>
+    <module>datacollector-maprfs-protolib</module>
+    <module>datacollector-maprdb-protolib</module>
+    <module>datacollector-mapr_json-protolib</module>
+    <module>datacollector-mapr_json-6_0-protolib</module>
+    <module>datacollector-mapr_json-7_0-protolib</module>
+    <module>datacollector-hive-protolib</module>
+    <module>datacollector-jks-credentialstore-protolib</module>
+
+    <module>datacollector-dir-spooler-protolib</module>
+
+    <module>datacollector-sdc-kafka-api</module>
+    <module>datacollector-sdc-kafka-09-common</module>
+    <module>datacollector-sdc-kafka-09</module>
+    <module>datacollector-sdc-kafka-11</module>
+    <module>datacollector-sdc-kafka-11-common</module>
+    <module>datacollector-sdc-kafka-1_0</module>
+    <module>datacollector-sdc-kafka-2_0</module>
+    <module>datacollector-sdc-kafka-11-mapr-61</module>
+    <module>datacollector-sdc-kafka-11-mapr-70</module>
+    <module>datacollector-kafka-common</module>
+    <module>datacollector-kafka_source-protolib</module>
+    <module>datacollector-kafka_multisource-protolib</module>
+    <module>datacollector-kafka_multisource-0_11-protolib</module>
+    <module>datacollector-kafka_multisource-0_10-protolib</module>
+    <module>datacollector-kafka_target-protolib</module>
+    <module>datacollector-maprstreams-common</module>
+    <module>datacollector-maprstreams-target-protolib</module>
+    <module>datacollector-maprstreams-source-protolib</module>
+    <module>datacollector-maprstreams-multisource-protolib</module>
+    <module>datacollector-jython-protolib</module>
+    <module>datacollector-groovy-protolib</module>
+    <module>datacollector-kinetica-protolib</module>
+    <module>datacollector-kinetica-6_2-protolib</module>
+    <module>datacollector-couchbase-protolib</module>
+    <module>datacollector-couchbase-connection</module>
+
+    <module>datacollector-snowflake-connection</module>
+
+    <module>datacollector-elasticsearch-protolib</module>
+
+    <module>datacollector-solr-protolib</module>
+
+    <module>datacollector-cassandra-protolib</module>
+
+    <module>datacollector-mongodb-protolib</module>
+
+    <module>datacollector-cluster-hdfs-protolib</module>
+    <module>datacollector-sdc-hbase-0_98</module>
+    <module>datacollector-sdc-hbase-2_0</module>
+    <module>datacollector-sdc-hbase-api</module>
+    <module>datacollector-hbase-protolib</module>
+    <module>datacollector-apache-kudu-protolib</module>
+    <module>datacollector-cluster-common</module>
+    <module>datacollector-cluster-kafka-protolib</module>
+    <module>datacollector-cluster-bootstrap-api</module>
+    <module>datacollector-cluster-bootstrap</module>
+    <module>datacollector-mapr-cluster-bootstrap</module>
+    <module>datacollector-mapr-cluster-bootstrap_2_2</module>
+<!--    <module>datacollector-mesos-bootstrap</module>-->
+    <module>datacollector-client-api</module>
+    <module>datacollector-cli</module>
+    <module>datacollector-sdc-solr-api</module>
+    <module>datacollector-sdc-solr_6</module>
+    <module>datacollector-sdc-solr_8</module>
+    <module>datacollector-spark-executor-protolib</module>
+    <module>datacollector-spark-processor-protolib</module>
+    <module>datacollector-scripting-protolib</module>
+    <module>datacollector-wholefile-converter-protolib</module>
+    <module>datacollector-emr-protolib</module>
+    <module>datacollector-databricks-connection</module>
+
+    <!--
+         Stage libraries that always built with the data collector (they dont have protolibs)
+
+         IMPORTANT: keep this in alphabetical order
+
+         IMPORTANT: define a property matching the module directory name
+         for every stage library here with the directory name as value
+    -->
+    <module>datacollector-aerospike-connection</module>
+    <module>datacollector-aerospike-client-lib</module>
+    <module>datacollector-aws-lib</module>
+    <module>datacollector-aws-secrets-manager-credentialstore-lib</module>
+    <module>datacollector-azure-lib</module>
+    <module>datacollector-azure-keyvault-credentialstore-lib</module>
+    <module>datacollector-basic-lib</module>
+    <module>datacollector-file-transfer-connection</module>
+    <module>datacollector-bigtable-lib</module>
+    <module>datacollector-crypto-lib</module>
+    <module>datacollector-cyberark-credentialstore-lib</module>
+    <module>datacollector-dev-lib</module>
+    <module>datacollector-dataformats-lib</module>
+    <module>datacollector-influxdb_0_9-connection</module>
+    <module>datacollector-influxdb_0_9-lib</module>
+    <module>datacollector-jks-credentialstore-lib</module>
+    <module>datacollector-jdbc-lib</module>
+    <module>datacollector-jdbc-protolib</module>
+    <module>datacollector-jms-lib</module>
+    <module>datacollector-kinesis-lib</module>
+    <module>datacollector-mleap-lib</module>
+    <module>datacollector-mysql-binlog-lib</module>
+    <module>datacollector-omniture-lib</module>
+    <module>datacollector-orchestrator-lib</module>
+    <module>datacollector-rabbitmq-lib</module>
+    <module>datacollector-redis-lib</module>
+    <module>datacollector-salesforce-lib</module>
+    <module>datacollector-jdbc-sap-hana-lib</module>
+<!--    <module>datacollector-stats-lib</module>-->
+    <module>datacollector-tensorflow-lib</module>
+    <module>datacollector-vault-credentialstore-lib</module>
+    <module>datacollector-wholefile-transformer-lib</module>
+<!--    <module>datacollector-windows-lib</module>-->
+    <module>datacollector-pulsar-protolib</module>
+    <module>datacollector-thycotic-credentialstore-lib</module>
+    <module>apache-kudu-connection</module>
+    <module>datacollector-azure-connection</module>
+    <module>datacollector-jms-connection</module>
+    <module>datacollector-rabbitmq-connection</module>
+    <module>datacollector-mongodb-connection</module>
+    <module>datacollector-redis-connection</module>
+
+    <module>datacollector-ui</module>
+
+  </modules>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-deploy-plugin</artifactId>
+        <version>2.8.2</version>
+        <configuration>
+          <skip>false</skip>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.rat</groupId>
+        <artifactId>apache-rat-plugin</artifactId>
+        <version>${rat-plugin.version}</version>
+        <configuration>
+          <excludeSubProjects>false</excludeSubProjects>
+          <excludes>
+            <exclude>CHANGES.txt</exclude>
+            <!-- Eclipse -->
+            <exclude>**/.settings/*</exclude>
+            <exclude>**/.classpath</exclude>
+            <exclude>**/.project</exclude>
+            <!-- IntelliJ IDE -->
+            <exclude>**/.idea/**</exclude>
+            <exclude>**/*.iml</exclude>
+
+            <!-- Git -->
+            <exclude>**/.gitignore</exclude>
+            <exclude>.gitreview</exclude>
+            <exclude>.git/**</exclude>
+
+            <!-- Jenkins -->
+            <exclude>**/buildInfo*.properties</exclude>
+
+            <!-- Maven -->
+            <exclude>**/target/**</exclude>
+            <exclude>.m2/**</exclude> <!-- maven on jenkins -->
+
+            <!-- Node.js Modules -->
+            <exclude>**/node_modules/**</exclude>
+
+            <!-- Bower -->
+            <exclude>**/.bowerrc</exclude>
+
+            <!-- Rat doesn't properly recognize header in some files -->
+            <exclude>salesforce-connection/src/main/java/com/streamsets/pipeline/lib/salesforce/connection/mutualauth/ClientSSLTransport.java</exclude>
+
+            <!-- Files that do not support comments, cannot have Licence header -->
+            <exclude>**/META-INF/services/**</exclude>
+            <exclude>sdk/src/main/services/**</exclude>
+            <exclude>**/*.conf</exclude>
+            <exclude>**/*.svg</exclude>
+            <exclude>**/MANIFEST.MF</exclude>
+            <exclude>**/service.sdl</exclude>
+            <exclude>**/*.avro</exclude>
+            <exclude>**/*.db</exclude>
+            <exclude>**/*.csv</exclude>
+            <exclude>**/*.txt</exclude>
+            <exclude>**/*.json</exclude>
+            <exclude>**/*.log</exclude>
+            <exclude>**/*.html</exclude>
+            <exclude>common/src/main/resources/*</exclude>
+            <exclude>**/*.desc</exclude>
+            <exclude>**/*.proto</exclude>
+            <exclude>**/*.md</exclude>
+            <exclude>**/*.xls</exclude>
+            <exclude>**/*.xlsx</exclude>
+            <exclude>**/*.properties</exclude>
+
+            <!-- Protobuf generated files which are checked in for testing-->
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/EmployeeProto.java</exclude>
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/EngineerProto.java</exclude>
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/ExecutiveProto.java</exclude>
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/ExtensionsProto.java</exclude>
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/PersonProto.java</exclude>
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/RepeatedProto.java</exclude>
+            <exclude>commonlib/src/test/java/com/streamsets/pipeline/lib/util/OneofProto.java</exclude>
+            <exclude>commonlib/src/test/resources/*.ser</exclude>
+            <exclude>commonlib/src/main/resources/*</exclude>
+            <exclude>basic-lib/src/test/resources/*.ser</exclude>
+            <exclude>**/id_rsa_test</exclude>
+            <exclude>**/id_rsa_test_unencrypted</exclude>
+            <exclude>**/*.pub</exclude>
+
+            <!-- TestOverrunStreamingXmlParser relies on this file being small, cannot add license header -->
+            <exclude>common/src/test/resources/TestStreamingXmlParser-records.xml</exclude>
+
+            <!-- Modules to exclude (for now), not java stuff -->
+            <exclude>python/**</exclude>
+            <exclude>docs/**</exclude>
+            <exclude>cloudera-integration/csd/**</exclude>
+            <exclude>datacollector-ui/src/main/webapp/common/directives/**</exclude>
+
+            <!-- Test Databricks ML Model files -->
+            <exclude>databricks-ml-protolib/src/test/resources/**</exclude>
+
+            <!-- Example scripts for scripting stages -->
+            <exclude>jython-protolib/src/main/resources/com/streamsets/pipeline/stage/processor/jython/default_init_script.py</exclude>
+            <exclude>jython-protolib/src/main/resources/com/streamsets/pipeline/stage/processor/jython/default_script.py</exclude>
+            <exclude>jython-protolib/src/main/resources/com/streamsets/pipeline/stage/processor/jython/default_destroy_script.py</exclude>
+            <exclude>basic-lib/src/main/resources/com/streamsets/pipeline/stage/processor/javascript/default_init_script.js</exclude>
+            <exclude>basic-lib/src/main/resources/com/streamsets/pipeline/stage/processor/javascript/default_script.js</exclude>
+            <exclude>basic-lib/src/main/resources/com/streamsets/pipeline/stage/processor/javascript/default_destroy_script.js</exclude>
+            <exclude>groovy-protolib/src/main/resources/com/streamsets/pipeline/stage/processor/groovy/default_init_script.groovy</exclude>
+            <exclude>groovy-protolib/src/main/resources/com/streamsets/pipeline/stage/processor/groovy/default_script.groovy</exclude>
+            <exclude>groovy-protolib/src/main/resources/com/streamsets/pipeline/stage/processor/groovy/default_destroy_script.groovy</exclude>
+            <exclude>groovy-protolib/src/main/resources/com/streamsets/pipeline/stage/origin/groovy/GeneratorOriginScript.groovy</exclude>
+            <exclude>basic-lib/src/main/resources/com/streamsets/pipeline/stage/origin/javascript/GeneratorOriginScript.js</exclude>
+            <exclude>jython-protolib/src/main/resources/com/streamsets/pipeline/stage/origin/jython/GeneratorOriginScript.py</exclude>
+
+          </excludes>
+          <goal>run</goal>
+        </configuration>
+      </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+                <source>8</source>
+                <target>8</target>
+            </configuration>
+        </plugin>
+    </plugins>
+  </build>
+  <reporting>
+    <plugins>
+      <plugin>
+        <groupId>org.owasp</groupId>
+        <artifactId>dependency-check-maven</artifactId>
+        <version>3.1.2</version>
+        <inherited>false</inherited>
+        <configuration>
+          <!-- The plugin's report is not manageable since we don't control what stage libraries ship. The
+            GitHub interface is a bit more useful than this one.
+          -->
+          <skip>true</skip>
+
+          <!-- We don't have any .NET code -->
+          <assemblyAnalyzerEnabled>false</assemblyAnalyzerEnabled>
+          <!-- skip non-bundled jars -->
+          <skipProvidedScope>true</skipProvidedScope>
+          <skipRuntimeScope>true</skipRuntimeScope>
+          <!-- We want HTML for easy viewing, but XML for reporting via SonarQube -->
+          <format>ALL</format>
+          <suppressionFile>${basedir}/dependency-check-suppression.xml</suppressionFile>
+        </configuration>
+        <reportSets>
+          <reportSet>
+            <id>aggregate</id>
+            <inherited>false</inherited>
+            <reports>
+              <report>aggregate</report>
+            </reports>
+          </reportSet>
+        </reportSets>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+        <version>2.8</version>
+        <configuration>
+          <dependencyLocationsEnabled>false</dependencyLocationsEnabled>
+          <dependencyDetailsEnabled>false</dependencyDetailsEnabled>
+        </configuration>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>dependencies</report>
+            </reports>
+          </reportSet>
+        </reportSets>
+      </plugin>
+    </plugins>
+  </reporting>
+
+  <profiles>
+    <profile>
+      <id>rat-check</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+        <property>
+          <name>!skipRat</name>
+
+        </property>
+      </activation>
+      <build>
+        <plugins>
+<!--          <plugin>-->
+<!--            <inherited>false</inherited>-->
+<!--            <groupId>org.codehaus.mojo</groupId>-->
+<!--            <artifactId>exec-maven-plugin</artifactId>-->
+<!--            <version>1.6.0</version>-->
+<!--            <executions>-->
+<!--              <execution>-->
+<!--                <id>rat-check</id>-->
+<!--                <phase>generate-sources</phase>-->
+<!--                <goals>-->
+<!--                  <goal>exec</goal>-->
+<!--                </goals>-->
+<!--              </execution>-->
+<!--            </executions>-->
+<!--            <configuration>-->
+<!--              <executable>mvn</executable>-->
+<!--              <workingDirectory>${basedir}</workingDirectory>-->
+<!--              <arguments>-->
+<!--                <argument>apache-rat:check</argument>-->
+<!--                <argument>-N</argument>-->
+<!--              </arguments>-->
+<!--            </configuration>-->
+<!--          </plugin>-->
+        </plugins>
+      </build>
+    </profile>
+
+    <profile>
+      <id>all-libs</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <properties>
+        <!--
+             IMPORTANT: keep this in alphabetical order
+
+             IMPORTANT: define a property matching the module directory name
+             for every stage library here with the directory name as value
+        -->
+        <apache-kafka_0_8_1-lib>apache-kafka_0_8_1-lib</apache-kafka_0_8_1-lib>
+        <apache-kafka_0_8_2-lib>apache-kafka_0_8_2-lib</apache-kafka_0_8_2-lib>
+        <apache-kafka_0_9-lib>apache-kafka_0_9-lib</apache-kafka_0_9-lib>
+        <apache-kafka_0_10-lib>apache-kafka_0_10-lib</apache-kafka_0_10-lib>
+        <apache-kafka_0_11-lib>apache-kafka_0_11-lib</apache-kafka_0_11-lib>
+        <apache-kafka_1_0-lib>apache-kafka_1_0-lib</apache-kafka_1_0-lib>
+        <apache-kafka_1_1-lib>apache-kafka_1_1-lib</apache-kafka_1_1-lib>
+        <apache-kafka_2_0-lib>apache-kafka_2_0-lib</apache-kafka_2_0-lib>
+        <apache-kafka_2_1-lib>apache-kafka_2_1-lib</apache-kafka_2_1-lib>
+        <apache-kafka_2_2-lib>apache-kafka_2_2-lib</apache-kafka_2_2-lib>
+        <apache-kafka_2_3-lib>apache-kafka_2_3-lib</apache-kafka_2_3-lib>
+        <apache-kafka_2_4-lib>apache-kafka_2_4-lib</apache-kafka_2_4-lib>
+        <apache-kafka_2_5-lib>apache-kafka_2_5-lib</apache-kafka_2_5-lib>
+        <apache-kafka_2_6-lib>apache-kafka_2_6-lib</apache-kafka_2_6-lib>
+        <apache-kafka_2_7-lib>apache-kafka_2_7-lib</apache-kafka_2_7-lib>
+        <apache-kudu_1_0-lib>apache-kudu_1_0-lib</apache-kudu_1_0-lib>
+        <apache-kudu_1_1-lib>apache-kudu_1_1-lib</apache-kudu_1_1-lib>
+        <apache-kudu_1_2-lib>apache-kudu_1_2-lib</apache-kudu_1_2-lib>
+        <apache-kudu_1_3-lib>apache-kudu_1_3-lib</apache-kudu_1_3-lib>
+        <apache-kudu_1_4-lib>apache-kudu_1_4-lib</apache-kudu_1_4-lib>
+        <apache-kudu_1_5-lib>apache-kudu_1_5-lib</apache-kudu_1_5-lib>
+        <apache-kudu_1_6-lib>apache-kudu_1_6-lib</apache-kudu_1_6-lib>
+        <apache-kudu_1_7-lib>apache-kudu_1_7-lib</apache-kudu_1_7-lib>
+        <apache-pulsar_2-lib>apache-pulsar_2-lib</apache-pulsar_2-lib>
+        <apache-solr_6_1_0-lib>apache-solr_6_1_0-lib</apache-solr_6_1_0-lib>
+        <cassandra_3-lib>cassandra_3-lib</cassandra_3-lib>
+        <cdh_5_2-lib>cdh_5_2-lib</cdh_5_2-lib>
+        <cdh_5_3-lib>cdh_5_3-lib</cdh_5_3-lib>
+        <cdh_5_4-lib>cdh_5_4-lib</cdh_5_4-lib>
+        <cdh_5_5-lib>cdh_5_5-lib</cdh_5_5-lib>
+        <cdh_5_7-lib>cdh_5_7-lib</cdh_5_7-lib>
+        <cdh_5_8-lib>cdh_5_8-lib</cdh_5_8-lib>
+        <cdh_5_9-lib>cdh_5_9-lib</cdh_5_9-lib>
+        <cdh_5_10-lib>cdh_5_10-lib</cdh_5_10-lib>
+        <cdh_5_11-lib>cdh_5_11-lib</cdh_5_11-lib>
+        <cdh_5_12-lib>cdh_5_12-lib</cdh_5_12-lib>
+        <cdh_5_13-lib>cdh_5_13-lib</cdh_5_13-lib>
+        <cdh_5_14-lib>cdh_5_14-lib</cdh_5_14-lib>
+        <cdh_5_15-lib>cdh_5_15-lib</cdh_5_15-lib>
+        <cdh_5_16-lib>cdh_5_16-lib</cdh_5_16-lib>
+        <cdh-spark_2_1-lib>cdh-spark_2_1-lib</cdh-spark_2_1-lib>
+        <cdh-spark_2_2-lib>cdh-spark_2_2-lib</cdh-spark_2_2-lib>
+        <cdh-spark_2_3-lib>cdh-spark_2_3-lib</cdh-spark_2_3-lib>
+        <cdh-spark_2_3_r3-lib>cdh-spark_2_3_r3-lib</cdh-spark_2_3_r3-lib>
+        <cdh-spark_2_3_r4-lib>cdh-spark_2_3_r4-lib</cdh-spark_2_3_r4-lib>
+        <cdh_6_0-lib>cdh_6_0-lib</cdh_6_0-lib>
+        <cdh_6_1-lib>cdh_6_1-lib</cdh_6_1-lib>
+        <cdh_6_2-lib>cdh_6_2-lib</cdh_6_2-lib>
+        <cdh_6_3-lib>cdh_6_3-lib</cdh_6_3-lib>
+        <cdp_7_1-lib>cdp_7_1-lib</cdp_7_1-lib>
+        <cdh_kafka_1_2-lib>cdh_kafka_1_2-lib</cdh_kafka_1_2-lib>
+        <cdh_kafka_1_3-lib>cdh_kafka_1_3-lib</cdh_kafka_1_3-lib>
+        <cdh_kafka_2_0-lib>cdh_kafka_2_0-lib</cdh_kafka_2_0-lib>
+        <cdh_kafka_2_1-lib>cdh_kafka_2_1-lib</cdh_kafka_2_1-lib>
+        <cdh_kafka_3_0-lib>cdh_kafka_3_0-lib</cdh_kafka_3_0-lib>
+        <cdh_kafka_3_1-lib>cdh_kafka_3_1-lib</cdh_kafka_3_1-lib>
+        <cdh_kafka_4_1-lib>cdh_kafka_4_1-lib</cdh_kafka_4_1-lib>
+        <couchbase_5-lib>couchbase_5-lib</couchbase_5-lib>
+        <cdh_spark_2_1_r1-lib>cdh_spark_2_1_r1-lib</cdh_spark_2_1_r1-lib>
+        <elasticsearch_5-lib>elasticsearch_5-lib</elasticsearch_5-lib>
+        <elasticsearch_6-lib>elasticsearch_6-lib</elasticsearch_6-lib>
+        <elasticsearch_7-lib>elasticsearch_7-lib</elasticsearch_7-lib>
+        <emr_hadoop_2_8_3-lib>emr_hadoop_2_8_3-lib</emr_hadoop_2_8_3-lib>
+        <groovy_2_4-lib>groovy_2_4-lib</groovy_2_4-lib>
+        <hdp_2_2-lib>hdp_2_2-lib</hdp_2_2-lib>
+        <hdp_2_3-lib>hdp_2_3-lib</hdp_2_3-lib>
+        <hdp_2_3-hive1-lib>hdp_2_3-hive1-lib</hdp_2_3-hive1-lib>
+        <hdp_2_4-lib>hdp_2_4-lib</hdp_2_4-lib>
+        <hdp_2_4-hive1-lib>hdp_2_4-hive1-lib</hdp_2_4-hive1-lib>
+        <hdp_2_5-lib>hdp_2_5-lib</hdp_2_5-lib>
+        <hdp_2_5-flume-lib>hdp_2_5-flume-lib</hdp_2_5-flume-lib>
+        <hdp_2_6-lib>hdp_2_6-lib</hdp_2_6-lib>
+        <hdp_2_6_1-hive1-lib>hdp_2_6_1-hive1-lib</hdp_2_6_1-hive1-lib>
+        <hdp_2_6_2-hive1-lib>hdp_2_6_2-hive1-lib</hdp_2_6_2-hive1-lib>
+        <hdp_2_6-hive2-lib>hdp_2_6-hive2-lib</hdp_2_6-hive2-lib>
+        <hdp_2_6-flume-lib>hdp_2_6-flume-lib</hdp_2_6-flume-lib>
+        <hdp_3_1-lib>hdp_3_1-lib</hdp_3_1-lib>
+        <jython_2_7-lib>jython_2_7-lib</jython_2_7-lib>
+        <kinetica_6_0-lib>kinetica_6_0-lib</kinetica_6_0-lib>
+        <kinetica_6_1-lib>kinetica_6_1-lib</kinetica_6_1-lib>
+        <kinetica_6_2-lib>kinetica_6_2-lib</kinetica_6_2-lib>
+        <kinetica_7_0-lib>kinetica_7_0-lib</kinetica_7_0-lib>
+        <mapr_6_0-lib>mapr_6_0-lib</mapr_6_0-lib>
+        <mapr_6_0-mep4-lib>mapr_6_0-mep4-lib</mapr_6_0-mep4-lib>
+        <mapr_6_0-mep5-lib>mapr_6_0-mep5-lib</mapr_6_0-mep5-lib>
+        <mapr_6_1-lib>mapr_6_1-lib</mapr_6_1-lib>
+        <mapr_6_1-mep6-lib>mapr_6_1-mep6-lib</mapr_6_1-mep6-lib>
+        <mongodb_3-lib>mongodb_3-lib</mongodb_3-lib>
+        <mongodb_4-lib>mongodb_4-lib</mongodb_4-lib>
+        <databricks-ml_2-lib>databricks-ml_2-lib</databricks-ml_2-lib>
+      </properties>
+      <modules>
+        <!--
+             IMPORTANT: keep this in alphabetical order
+
+             IMPORTANT: the modules for all stage libraries
+        -->
+        <module>datacollector-apache-kafka_1_0-lib</module>
+        <module>datacollector-apache-kafka_1_1-lib</module>
+        <module>datacollector-apache-kafka_2_0-lib</module>
+        <module>datacollector-apache-kafka_2_1-lib</module>
+        <module>datacollector-apache-kafka_2_2-lib</module>
+        <module>datacollector-apache-kafka_2_3-lib</module>
+        <module>datacollector-apache-kafka_2_4-lib</module>
+        <module>datacollector-apache-kafka_2_5-lib</module>
+        <module>datacollector-apache-kafka_2_6-lib</module>
+        <module>datacollector-apache-kafka_2_7-lib</module>
+        <module>datacollector-apache-kafka_2_8-lib</module>
+        <module>datacollector-apache-kafka_3_0-lib</module>
+        <module>datacollector-apache-kafka_3_1-lib</module>
+        <module>datacollector-apache-kafka_3_2-lib</module>
+        <module>datacollector-apache-kafka_3_3-lib</module>
+        <module>datacollector-apache-kafka_3_4-lib</module>
+        <module>datacollector-apache-kafka_3_5-lib</module>
+        <module>datacollector-apache-kafka_3_6-lib</module>
+        <module>datacollector-apache-pulsar_2-lib</module>
+        <module>datacollector-apache-solr_6_1_0-lib</module>
+        <module>datacollector-cassandra_3-lib</module>
+        <module>datacollector-cdp_7_1-lib</module>
+        <module>datacollector-cdp_7_1_8-lib</module>
+        <module>datacollector-couchbase_2-lib</module>
+        <module>datacollector-couchbase_3-lib</module>
+        <module>datacollector-elasticsearch_5-lib</module>
+        <module>datacollector-elasticsearch_6-lib</module>
+        <module>datacollector-elasticsearch_7-lib</module>
+        <module>datacollector-emr_hadoop_2_8_3-lib</module>
+        <module>datacollector-groovy_2_4-lib</module>
+        <module>datacollector-kinetica_6_0-lib</module>
+        <module>datacollector-kinetica_6_1-lib</module>
+        <module>datacollector-kinetica_6_2-lib</module>
+        <module>datacollector-kinetica_7_0-lib</module>
+        <module>datacollector-jython_2_7-lib</module>
+        <module>datacollector-mapr_6_1-lib</module>
+        <module>datacollector-mapr_6_1-mep6-lib</module>
+        <module>datacollector-mapr_7_0-lib</module>
+        <module>datacollector-mapr_7_0-mep8-lib</module>
+        <module>datacollector-mongodb_3-lib</module>
+        <module>datacollector-mongodb_4-lib</module>
+        <module>datacollector-sdc-databricks-lib</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <id>sample-dev-libs</id>
+      <activation>
+        <property>
+          <name>!protolibs-only</name>
+        </property>
+      </activation>
+      <properties>
+        <!--
+             Use only the latest versions here. If new version needs to be added, move the older version in all-libs
+
+             IMPORTANT: keep this in alphabetical order
+
+             IMPORTANT: define a property matching the module directory name
+             for all the sample dev stage libraries here with the directory name as value
+        -->
+        <apache-kafka_2_7-lib>apache-kafka_2_7-lib</apache-kafka_2_7-lib>
+        <apache-pulsar_2-lib>apache-pulsar_2-lib</apache-pulsar_2-lib>
+        <apache-solr_6_1_0-lib>apache-solr_6_1_0-lib</apache-solr_6_1_0-lib>
+        <cassandra_3-lib>cassandra_3-lib</cassandra_3-lib>
+        <cdp_7_1-lib>cdp_7_1-lib</cdp_7_1-lib>
+        <couchbase_5-lib>couchbase_5-lib</couchbase_5-lib>
+        <elasticsearch_7-lib>elasticsearch_7-lib</elasticsearch_7-lib>
+        <emr_hadoop_2_8_3-lib>emr_hadoop_2_8_3-lib</emr_hadoop_2_8_3-lib>
+        <groovy_2_4-lib>groovy_2_4-lib</groovy_2_4-lib>
+        <hdp_3_1-lib>hdp_3_1-lib</hdp_3_1-lib>
+        <jython_2_7-lib>jython_2_7-lib</jython_2_7-lib>
+        <kinetica_7_0-lib>kinetica_7_0-lib</kinetica_7_0-lib>
+        <mongodb_4-lib>mongodb_4-lib</mongodb_4-lib>
+        <azure-lib>azure_lib</azure-lib>
+        <databricks-ml_2-lib>databricks-ml_2-lib</databricks-ml_2-lib>
+      </properties>
+      <modules>
+        <!--
+             Use only the latest versions here. If new version needs to be added, move the older version in all-libs
+
+             IMPORTANT: keep this in alphabetical order
+
+             IMPORTANT: the modules for the sample dev stage libraries
+        -->
+        <module>datacollector-apache-kafka_2_7-lib</module>
+        <module>datacollector-apache-pulsar_2-lib</module>
+        <module>datacollector-apache-solr_6_1_0-lib</module>
+        <module>datacollector-cassandra_3-lib</module>
+        <module>datacollector-cdp_7_1-lib</module>
+        <module>datacollector-couchbase_2-lib</module>
+        <module>datacollector-couchbase_3-lib</module>
+        <module>datacollector-elasticsearch_7-lib</module>
+        <module>datacollector-emr_hadoop_2_8_3-lib</module>
+        <module>datacollector-groovy_2_4-lib</module>
+        <module>datacollector-kinetica_7_0-lib</module>
+        <module>datacollector-jython_2_7-lib</module>
+        <module>datacollector-mongodb_4-lib</module>
+        <module>datacollector-sdc-databricks-lib</module>
+      </modules>
+    </profile>
+
+<!--    <profile>-->
+<!--      <id>archetype</id>-->
+<!--      <activation>-->
+<!--        <activeByDefault>true</activeByDefault>-->
+<!--      </activation>-->
+<!--      <modules>-->
+<!--        <module>datacollector-stage-lib-archetype</module>-->
+<!--      </modules>-->
+<!--    </profile>-->
+
+    <profile>
+      <id>sign</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <executions>
+              <execution>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <!-- IMPORTANT: keep the following profiles at the end -->
+
+    <!--
+         Some maven plugins don't work properly unless the stage-lib-parent is being
+         build as well. Example is mvn version:set command.
+     -->
+    <profile>
+      <id>stage-lib-parent</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <modules>
+        <module>stage-lib-parent</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <!-- include all "base" modules, where a set of stagelibs needs a common parent pom that doesn't necessarily
+           need to be imported as a module in its own right; this is necessary in order to run the version update
+           properly -->
+      <id>all-poms</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+      <modules>
+<!--        <module>datacollector-hdp-stagelib-base</module>-->
+<!--        <module>datacollector-cdh_6-stagelib-base</module>-->
+      </modules>
+    </profile>
+
+    <profile>
+      <id>ui</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <modules>
+        <module>datacollector-ui</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <id>docs</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <modules>
+        <module>datacollector-docs</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <id>dist</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <modules>
+        <module>datacollector-dist</module>
+        <module>datacollector-cloudera-integration</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <id>release</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <modules>
+        <module>datacollector-release</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <id>rpm</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+        <property>
+          <name>release</name>
+        </property>
+      </activation>
+      <modules>
+        <module>datacollector-rpm</module>
+      </modules>
+    </profile>
+
+    <profile>
+      <id>java-src</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-assembly-plugin</artifactId>
+            <!--<version>2.6</version>-->
+            <inherited>false</inherited>
+            <configuration>
+              <appendAssemblyId>false</appendAssemblyId>
+              <attach>false</attach>
+              <tarLongFileMode>gnu</tarLongFileMode>
+              <finalName>streamsets-datacollector-java-src-${project.version}</finalName>
+              <descriptors>
+                <descriptor>release/src/main/assemblies/java-src.xml</descriptor>
+              </descriptors>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <profile>
+      <id>generate-sources</id>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
+  <pluginRepositories>
+    <pluginRepository>
+      <id>cdh.plugin.repo</id>
+      <url>https://repository.cloudera.com/artifactory/cloudera-repos/</url>
+      <name>Cloudera Repositories</name>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <repositories>
+    <repository>
+      <id>clojars</id>
+      <url>https://repo.clojars.org/</url>
+    </repository>  <repository>
+      <id>cdh.repo</id>
+      <url>https://repository.cloudera.com/artifactory/cloudera-repos/</url>
+      <name>Cloudera Repositories</name>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
+      <id>confluent</id>
+      <url>http://packages.confluent.io/maven/</url>
+    </repository>
+    <repository>
+      <id>elasticsearch-releases</id>
+      <url>https://artifacts.elastic.co/maven</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
+      <id>mapr-releases</id>
+      <url>https://repository.mapr.com/maven/</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+    </repository>
+    <repository>
+      <releases>
+        <enabled>true</enabled>
+        <updatePolicy>always</updatePolicy>
+        <checksumPolicy>warn</checksumPolicy>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+        <updatePolicy>never</updatePolicy>
+        <checksumPolicy>fail</checksumPolicy>
+      </snapshots>
+      <id>HDPReleases</id>
+      <name>HDP Releases</name>
+      <url>http://repo.hortonworks.com/content/repositories/releases/</url>
+      <layout>default</layout>
+    </repository>
+    <repository>
+      <releases>
+        <enabled>true</enabled>
+        <updatePolicy>always</updatePolicy>
+        <checksumPolicy>warn</checksumPolicy>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+        <updatePolicy>never</updatePolicy>
+        <checksumPolicy>fail</checksumPolicy>
+      </snapshots>
+      <id>HDPRehosted</id>
+      <name>HDP Releases</name>
+      <url>http://repo.hortonworks.com/content/repositories/re-hosted/</url>
+      <layout>default</layout>
+    </repository>
+    <repository>
+      <releases>
+        <enabled>true</enabled>
+        <updatePolicy>always</updatePolicy>
+        <checksumPolicy>warn</checksumPolicy>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+        <updatePolicy>never</updatePolicy>
+        <checksumPolicy>fail</checksumPolicy>
+      </snapshots>
+      <id>HDPJetty</id>
+      <name>HDP Jetty</name>
+      <url>http://repo.hortonworks.com/content/repositories/jetty-hadoop/</url>
+      <layout>default</layout>
+    </repository>
+    <repository>
+      <id>snapshots-repo</id>
+      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+
+    <!-- for Kinetica -->
+    <repository>
+      <id>kinetica-releases</id>
+      <url>http://files.kinetica.com/nexus/content/repositories/releases/</url>
+    </repository>
+
+    <!-- Databricks ML -->
+    <repository>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+      <id>bintray-databricks-maven</id>
+      <name>bintray</name>
+      <url>https://dl.bintray.com/databricks/maven</url>
+    </repository>
+    <repository>
+      <id>local-repo</id>
+      <url>file://C:\Users\Administrator\.m2\repository</url>
+    </repository>
+  </repositories>
+
+  <distributionManagement>
+    <repository>
+      <id>local-repo</id>
+      <url>file://C:\Users\Administrator\.m2\repository</url>
+    </repository>
+<!--    <snapshotRepository>-->
+<!--      <id>artifactory-server</id>-->
+<!--      <name>Snapshots</name>-->
+<!--      <url>https://repo.streamsets.net/artifactory/libs-snapshot-local</url>-->
+<!--    </snapshotRepository>-->
+<!--    <repository>-->
+<!--      <id>artifactory-server</id>-->
+<!--      <name>Releases</name>-->
+<!--      <url>https://repo.streamsets.net/artifactory/libs-release-local</url>-->
+<!--    </repository>-->
+  </distributionManagement>
+
+</project>

@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_influxdb2_Influx2ConnectionVerifier",
+	"type": "SOURCE",
+	"label": "InfluxDB 2+ Connection Verifier",
+	"description": "Verifies connections for InfluxDB 2+",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_influxdb2_Influx2DTarget",
+	"type": "TARGET",
+	"label": "InfluxDB 2.x",
+	"description": "Writes data to InfluxDB 2.x",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_wkl_rpt_tqb",
+	"icon": "influxdb2.png",
+	"connectionVerifierStage": false
+ }
+]

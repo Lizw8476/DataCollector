@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.destination.singlestore.SingleStoreGroups",
+  "com.streamsets.pipeline.stage.destination.singlestore.SingleStoreDTarget"
+]

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/streamsets-datacollector.iml" filepath="$PROJECT_DIR$/streamsets-datacollector.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-azure-connection/streamsets-datacollector-azure-connection.iml" filepath="$PROJECT_DIR$/datacollector-azure-connection/streamsets-datacollector-azure-connection.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-azure-keyvault-credentialstore-lib/streamsets-datacollector-azure-keyvault-credentialstore-lib.iml" filepath="$PROJECT_DIR$/datacollector-azure-keyvault-credentialstore-lib/streamsets-datacollector-azure-keyvault-credentialstore-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-azure-keyvault-credentialstore-protolib/streamsets-datacollector-azure-keyvault-credentialstore-protolib.iml" filepath="$PROJECT_DIR$/datacollector-azure-keyvault-credentialstore-protolib/streamsets-datacollector-azure-keyvault-credentialstore-protolib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-azure-lib/streamsets-datacollector-azure-lib.iml" filepath="$PROJECT_DIR$/datacollector-azure-lib/streamsets-datacollector-azure-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-commonlib/streamsets-datacollector-commonlib.iml" filepath="$PROJECT_DIR$/datacollector-commonlib/streamsets-datacollector-commonlib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-data-loading-lib/streamsets-datacollector-data-loading-lib.iml" filepath="$PROJECT_DIR$/datacollector-data-loading-lib/streamsets-datacollector-data-loading-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-google-cloud-lib/streamsets-datacollector-google-cloud-lib.iml" filepath="$PROJECT_DIR$/datacollector-google-cloud-lib/streamsets-datacollector-google-cloud-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-jdbc-lib/streamsets-datacollector-jdbc-lib.iml" filepath="$PROJECT_DIR$/datacollector-jdbc-lib/streamsets-datacollector-jdbc-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-jdbc-protolib/streamsets-datacollector-jdbc-protolib.iml" filepath="$PROJECT_DIR$/datacollector-jdbc-protolib/streamsets-datacollector-jdbc-protolib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-jdbc-sap-hana-lib/streamsets-datacollector-jdbc-sap-hana-lib.iml" filepath="$PROJECT_DIR$/datacollector-jdbc-sap-hana-lib/streamsets-datacollector-jdbc-sap-hana-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-mysql-binlog-lib/streamsets-datacollector-mysql-binlog-lib.iml" filepath="$PROJECT_DIR$/datacollector-mysql-binlog-lib/streamsets-datacollector-mysql-binlog-lib.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datacollector-sdc-databricks-lib/streamsets-datacollector-sdc-databricks-lib.iml" filepath="$PROJECT_DIR$/datacollector-sdc-databricks-lib/streamsets-datacollector-sdc-databricks-lib.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,398 @@
+package com.streamsets.datacollector.restapi;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.api.client.util.Lists;
+import com.google.common.base.Splitter;
+import com.streamsets.datacollector.bundles.BundleType;
+import com.streamsets.datacollector.bundles.SupportBundle;
+import com.streamsets.datacollector.bundles.SupportBundleManager;
+import com.streamsets.datacollector.cli.sch.SchAdmin;
+import com.streamsets.datacollector.inspector.HealthInspectorManager;
+import com.streamsets.datacollector.main.RuntimeInfo;
+import com.streamsets.datacollector.main.UserGroupManager;
+import com.streamsets.datacollector.restapi.bean.BeanHelper;
+import com.streamsets.datacollector.restapi.bean.DPMInfoJson;
+import com.streamsets.datacollector.restapi.bean.MultiStatusResponseJson;
+import com.streamsets.datacollector.restapi.bean.SupportBundleContentDefinitionJson;
+import com.streamsets.datacollector.restapi.bean.UserJson;
+import com.streamsets.datacollector.store.PipelineStoreException;
+import com.streamsets.datacollector.util.Configuration;
+import com.streamsets.datacollector.util.PipelineDirectoryUtil;
+import com.streamsets.lib.security.http.SSOPrincipal;
+import com.streamsets.pipeline.api.impl.Utils;
+import com.streamsets.pipeline.lib.util.ThreadUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.Authorization;
+import java.io.IOException;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadInfo;
+import java.lang.management.ThreadMXBean;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.security.DenyAll;
+import javax.annotation.security.RolesAllowed;
+import javax.inject.Inject;
+import javax.servlet.http.HttpServletRequest;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.DELETE;
+import javax.ws.rs.DefaultValue;
+import javax.ws.rs.GET;
+import javax.ws.rs.POST;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
+import javax.ws.rs.client.ClientBuilder;
+import javax.ws.rs.client.Entity;
+import javax.ws.rs.client.WebTarget;
+import javax.ws.rs.core.Context;
+import javax.ws.rs.core.Response;
+import javax.ws.rs.core.Response.Status;
+import org.apache.commons.lang3.StringUtils;
+import org.glassfish.jersey.client.filter.CsrfProtectionFilter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Path("/v1/system")
+@Api("system")
+@DenyAll
+@RequiresCredentialsDeployed
+public class AdminResource {
+   private static final Logger LOG = LoggerFactory.getLogger(AdminResource.class);
+   private final RuntimeInfo runtimeInfo;
+   private final Configuration config;
+   private final UserGroupManager userGroupManager;
+   private final SupportBundleManager supportBundleManager;
+
+   @Inject
+   public AdminResource(RuntimeInfo runtimeInfo, Configuration config, UserGroupManager userGroupManager, SupportBundleManager supportBundleManager) {
+      this.runtimeInfo = runtimeInfo;
+      this.config = config;
+      this.userGroupManager = userGroupManager;
+      this.supportBundleManager = supportBundleManager;
+   }
+
+   @POST
+   @Path("/shutdown")
+   @ApiOperation(
+      value = "Shutdown SDC",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response shutdown() throws PipelineStoreException {
+      LOG.info("Shutdown requested.");
+      Thread thread = new Thread("Shutdown Request") {
+         public void run() {
+            ThreadUtil.sleep(500L);
+            AdminResource.LOG.info("Initiating shutdown");
+            AdminResource.this.runtimeInfo.shutdown(0);
+         }
+      };
+      thread.setDaemon(true);
+      thread.start();
+      return Response.ok().build();
+   }
+
+   @POST
+   @Path("/restart")
+   @ApiOperation(
+      value = "Restart SDC",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin", "admin-activation"})
+   public Response restart() throws PipelineStoreException {
+      LOG.info("Restart requested.");
+      Thread thread = new Thread("Shutdown Request") {
+         public void run() {
+            ThreadUtil.sleep(500L);
+            AdminResource.LOG.info("Initiating restart");
+            AdminResource.this.runtimeInfo.shutdown(88);
+         }
+      };
+      thread.setDaemon(true);
+      thread.start();
+      return Response.ok().build();
+   }
+
+   @POST
+   @Path("/enableDPM")
+   @ApiOperation(
+      value = "Enables DPM by getting application token from DPM",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin", "admin-activation"})
+   public Response enableDPM(DPMInfoJson dpmInfo) throws IOException {
+      Utils.checkNotNull(dpmInfo, "DPMInfo");
+      String jsonResponseData = SchAdmin.enableDPM(dpmInfo, new SchAdmin.Context(this.runtimeInfo, this.config));
+      return Response.ok((new ObjectMapper()).writeValueAsString(jsonResponseData)).header("Content-Type", "application/json").build();
+   }
+
+   @POST
+   @Path("/disableDPM")
+   @ApiOperation(
+      value = "Disables DPM",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response disableDPM(@Context HttpServletRequest request) throws IOException {
+      if (!this.runtimeInfo.isDPMEnabled()) {
+         throw new RuntimeException("disableDPM is supported only when DPM is enabled");
+      } else {
+         SSOPrincipal ssoPrincipal = (SSOPrincipal)request.getUserPrincipal();
+         String userAuthToken = ssoPrincipal.getTokenStr();
+         String organizationId = ssoPrincipal.getOrganizationId();
+         SchAdmin.disableDPM(userAuthToken, organizationId, new SchAdmin.Context(this.runtimeInfo, this.config));
+         return Response.ok().build();
+      }
+   }
+
+   @POST
+   @Path("/createDPMUsers")
+   @ApiOperation(
+      value = "Create Users & Groups in DPM",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response createDPMUsers(DPMInfoJson dpmInfo) throws IOException {
+      Utils.checkNotNull(dpmInfo, "DPMInfo");
+      List successEntities = new ArrayList();
+      List errorMessages = new ArrayList();
+      String dpmBaseURL = dpmInfo.getBaseURL();
+      if (dpmBaseURL.endsWith("/")) {
+         dpmBaseURL = dpmBaseURL.substring(0, dpmBaseURL.length() - 1);
+      }
+
+      Response response = null;
+
+      try {
+         Map loginJson = new HashMap();
+         loginJson.put("userName", dpmInfo.getUserID());
+         loginJson.put("password", dpmInfo.getUserPassword());
+         response = ((WebTarget)ClientBuilder.newClient().target(dpmBaseURL + "/security/public-rest/v1/authentication/login").register(new CsrfProtectionFilter("CSRF"))).request().post(Entity.json(loginJson));
+         if (response.getStatus() != Status.OK.getStatusCode()) {
+            throw new RuntimeException(Utils.format("DPM Login failed, status code '{}': {}", new Object[]{response.getStatus(), response.readEntity(String.class)}));
+         }
+      } finally {
+         if (response != null) {
+            response.close();
+         }
+
+      }
+
+      String userAuthToken = response.getHeaderString("X-SS-User-Auth-Token");
+      String appAuthToken = null;
+      Iterator var8 = dpmInfo.getDpmGroupList().iterator();
+
+      Map user;
+      while(var8.hasNext()) {
+         user = (Map)var8.next();
+
+         try {
+            response = ((WebTarget)ClientBuilder.newClient().target(dpmBaseURL + "/security/rest/v1/organization/" + dpmInfo.getOrganization() + "/groups").register(new CsrfProtectionFilter("CSRF"))).request().header("X-SS-User-Auth-Token", userAuthToken).put(Entity.json(user));
+            if (response.getStatus() != Status.CREATED.getStatusCode()) {
+               errorMessages.add(Utils.format("DPM Create Group '{}' failed, status code '{}': {}", new Object[]{user.get("id"), response.getStatus(), response.readEntity(String.class)}));
+            } else {
+               successEntities.add(Utils.format("Created DPM Group '{}' successfully", new Object[]{user.get("id")}));
+            }
+         } finally {
+            if (response != null) {
+               response.close();
+            }
+
+         }
+      }
+
+      var8 = dpmInfo.getDpmUserList().iterator();
+
+      while(var8.hasNext()) {
+         user = (Map)var8.next();
+
+         try {
+            response = ((WebTarget)ClientBuilder.newClient().target(dpmBaseURL + "/security/rest/v1/organization/" + dpmInfo.getOrganization() + "/users").register(new CsrfProtectionFilter("CSRF"))).request().header("X-SS-User-Auth-Token", userAuthToken).put(Entity.json(user));
+            if (response.getStatus() != Status.CREATED.getStatusCode()) {
+               errorMessages.add(Utils.format("DPM Create User '{}' failed, status code '{}': {}", new Object[]{user.get("id"), response.getStatus(), response.readEntity(String.class)}));
+            } else {
+               successEntities.add(Utils.format("Created DPM User '{}' successfully", new Object[]{user.get("id")}));
+            }
+         } finally {
+            if (response != null) {
+               response.close();
+            }
+
+         }
+      }
+
+      try {
+         response = ((WebTarget)ClientBuilder.newClient().target(dpmBaseURL + "/security/_logout").register(new CsrfProtectionFilter("CSRF"))).request().header("X-SS-User-Auth-Token", userAuthToken).cookie("SS-SSO-LOGIN", userAuthToken).get();
+      } finally {
+         if (response != null) {
+            response.close();
+         }
+
+      }
+
+      return Response.status(207).type("application/json").entity(new MultiStatusResponseJson(successEntities, errorMessages)).build();
+   }
+
+   @GET
+   @Path("/threads")
+   @ApiOperation(
+      value = "Returns Thread Dump along with stack trace",
+      response = Map.class,
+      responseContainer = "List",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response getThreadsDump() throws IOException {
+      ThreadMXBean threadMXBean = ManagementFactory.getThreadMXBean();
+      ThreadInfo[] threads = threadMXBean.dumpAllThreads(true, true);
+      List augmented = new ArrayList(threads.length);
+      ThreadInfo[] var4 = threads;
+      int var5 = threads.length;
+
+      for(int var6 = 0; var6 < var5; ++var6) {
+         ThreadInfo thread = var4[var6];
+         Map map = new LinkedHashMap();
+         map.put("threadInfo", thread);
+         map.put("userTimeNanosecs", threadMXBean.getThreadUserTime(thread.getThreadId()));
+         map.put("cpuTimeNanosecs", threadMXBean.getThreadCpuTime(thread.getThreadId()));
+         augmented.add(map);
+      }
+
+      return Response.ok(augmented).build();
+   }
+
+   @GET
+   @Path("/directories")
+   @ApiOperation(
+      value = "Returns SDC Directories",
+      response = Map.class,
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response getSDCDirectories() throws IOException {
+      Map map = new LinkedHashMap();
+      map.put("runtimeDir", this.runtimeInfo.getRuntimeDir());
+      map.put("configDir", this.runtimeInfo.getConfigDir());
+      map.put("dataDir", this.runtimeInfo.getDataDir());
+      map.put("logDir", this.runtimeInfo.getLogDir());
+      map.put("resourcesDir", this.runtimeInfo.getResourcesDir());
+      map.put("libsExtraDir", this.runtimeInfo.getLibsExtraDir());
+      return Response.ok(map).build();
+   }
+
+   @GET
+   @Path("/health/categories")
+   @ApiOperation(
+      value = "Get list of available health check categories",
+      response = Map.class,
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response getHealthInspector() throws IOException {
+      HealthInspectorManager healthInspector = new HealthInspectorManager(this.config, this.runtimeInfo);
+      return Response.ok(healthInspector.availableInspectors()).build();
+   }
+
+   @GET
+   @Path("/health/report")
+   @ApiOperation(
+      value = "Generate health report for given categories (all by default).",
+      response = Map.class,
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response getHealthInspector(@QueryParam("categories") @DefaultValue("") String categories) throws IOException {
+      HealthInspectorManager healthInspector = new HealthInspectorManager(this.config, this.runtimeInfo);
+      return Response.ok(healthInspector.inspectHealth(Lists.newArrayList(Splitter.on(" , ").trimResults().omitEmptyStrings().split(categories)))).build();
+   }
+
+   @GET
+   @Path("/users")
+   @ApiOperation(
+      value = "Returns All Users Info",
+      response = UserJson.class,
+      responseContainer = "List",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin", "creator", "datacollector:creator"})
+   public Response getUsers() throws IOException {
+      return Response.ok(this.userGroupManager.getUsers()).build();
+   }
+
+   @GET
+   @Path("/groups")
+   @ApiOperation(
+      value = "Returns All Group names",
+      response = UserJson.class,
+      responseContainer = "List",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin", "creator", "datacollector:creator"})
+   public Response getGroups() throws IOException {
+      return Response.ok(this.userGroupManager.getGroups()).build();
+   }
+
+   @GET
+   @Path("/bundle/list")
+   @ApiOperation(
+      value = "Return list of available content generators for support bundles.",
+      response = SupportBundleContentDefinitionJson.class,
+      responseContainer = "List",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response getSupportBundlesContentGenerators() throws IOException {
+      return Response.ok(BeanHelper.wrapSupportBundleDefinitions(this.supportBundleManager.getContentDefinitions())).build();
+   }
+
+   @GET
+   @Path("/bundle/generate")
+   @ApiOperation(
+      value = "Generates a new support bundle.",
+      response = Object.class,
+      authorizations = {@Authorization("basic")}
+   )
+   @Consumes({"application/json"})
+   @Produces({"application/octet-stream"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response createSupportBundlesContentGenerators(@QueryParam("generators") @DefaultValue("") String generators) throws IOException {
+      SupportBundle bundle = this.supportBundleManager.generateNewBundle(this.getGeneratorList(generators), BundleType.SUPPORT);
+      return Response.ok().header("content-disposition", "attachment; filename=\"" + bundle.getBundleName() + "\"").entity(bundle.getInputStream()).build();
+   }
+
+   private List getGeneratorList(String queryValue) {
+      return StringUtils.isEmpty(queryValue) ? Collections.emptyList() : Arrays.asList(queryValue.split(","));
+   }
+
+   @Path("/runHistory")
+   @DELETE
+   @ApiOperation(
+      value = "Deletes all the files in the runHistory folder, where we save the runInfo contents of the older pipeline runs.",
+      authorizations = {@Authorization("basic")}
+   )
+   @Produces({"application/json"})
+   @RolesAllowed({"admin", "datacollector:admin"})
+   public Response deleteRunHistory() {
+      PipelineDirectoryUtil.deleteRunHistoryDir(this.runtimeInfo);
+      return Response.ok().build();
+   }
+}

@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.origin.maprfs.MapRFSDSource",
+  "com.streamsets.pipeline.stage.destination.maprfs.MapRFSDExecutor",
+  "com.streamsets.pipeline.stage.destination.maprfs.MapRFSDTarget",
+  "com.streamsets.pipeline.stage.origin.maprfs.ClusterMapRFSDSource"
+]

@@ -1,0 +1,20 @@
+[
+  "com.streamsets.pipeline.stage.conf.connection.BlobStorageConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.iothub.IotHubProducerDTarget",
+  "com.streamsets.pipeline.stage.destination.datawarehouse.AzureDataWarehouseDTarget",
+  "com.streamsets.pipeline.stage.destination.eventhubs.EventHubProducerDTarget",
+  "com.streamsets.pipeline.stage.metadata.gen2.DataLakeGen2MetadataDExecutor",
+  "com.streamsets.pipeline.stage.origin.eventhubs.EventHubConsumerDSource",
+  "com.streamsets.pipeline.stage.metadata.gen1.DataLakeMetadataDExecutor",
+  "com.streamsets.pipeline.stage.destination.datalake.DataLakeDTarget",
+  "com.streamsets.pipeline.stage.conf.connection.AzureSynapseConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.datalake.gen1.DataLakeDTarget",
+  "com.streamsets.pipeline.stage.destination.client.blob.BlobStorageDTarget",
+  "com.streamsets.pipeline.stage.origin.client.blob.BlobStorageDSource",
+  "com.streamsets.pipeline.stage.origin.datalake.gen1.DataLakeDSource",
+  "com.streamsets.pipeline.stage.origin.datalake.gen2.DataLakeGen2DSource",
+  "com.streamsets.pipeline.stage.conf.connection.DataLakeGen2ConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.datalake.gen2.DataLakeGen2DTarget",
+  "com.streamsets.pipeline.stage.origin.client.datalake.DataLakeStorageGen2DSource",
+  "com.streamsets.pipeline.stage.destination.eventhubs.ToErrorEventHubProducerDTarget"
+]

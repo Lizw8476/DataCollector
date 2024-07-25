@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.destination.maprstreams.MapRStreamsDTarget",
+  "com.streamsets.pipeline.stage.destination.maprstreams.ToErrorMapRStreamsDTarget",
+  "com.streamsets.pipeline.stage.destination.maprstreams.MapRStreamsTargetGroups",
+  "com.streamsets.pipeline.stage.destination.maprstreams.StatsMapRStreamsDTarget"
+]

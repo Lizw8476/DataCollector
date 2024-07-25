@@ -1,0 +1,7 @@
+[
+  "com.streamsets.stage.config.local.LocalErrors",
+  "com.streamsets.stage.config.gcs.GoogleErrors",
+  "com.streamsets.stage.config.DataLoadingErrors",
+  "com.streamsets.stage.config.azure.AzureErrors",
+  "com.streamsets.stage.config.utils.DestinationAvroSchemaSource"
+]

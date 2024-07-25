@@ -1,0 +1,108 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - renameConfig:
+          oldNamePattern: config.connectionProperties
+          newNamePattern: config.snowflakeConnection.connectionProperties
+  - toVersion: 3
+    actions:
+      # connection upgrader
+      - setConfig:
+          name: config.snowflakeConnection.useSnowflakeOrganizationURL
+          value: false
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "US_WEST_2"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_WEST_2"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "US_EAST_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_EAST_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CA_CENTRAL_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_CA_CENTRAL_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EU_WEST_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_EU_WEST_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EU_CENTRAL_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_EU_CENTRAL_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_1"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_1"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AP_SOUTHEAST_2"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_AP_SOUTHEAST_2"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "EAST_US_2__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_EAST_US_2"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CANADA_CENTRAL__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_CANADA_CENTRAL"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "WEST_EUROPE__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_WEST_EUROPE"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "AUSTRALIA_EAST__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_AUSTRALIA_EAST"
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "SOUTHEAST_ASIA__AZURE"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AZURE_SOUTHEAST_ASIA"
+      ##
+  - toVersion: 5
+    actions:
+      - setConfig:
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: config.snowflakeConnection.useCustomUrl
+          value: true
+      - setConfig:
+          # we send the snowflakeRegion back to default as CUSTOM_URL disappears
+          lookForName: config.snowflakeConnection.snowflakeRegion
+          ifValueMatches: "CUSTOM_URL"
+          name: config.snowflakeConnection.snowflakeRegion
+          value: "AWS_US_WEST_2"
+  - toVersion: 6
+    actions:
+      - setConfig:
+          lookForName: config.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.snowflakeConnection.warehouse
+          value: ${value('config.warehouse')}
+          elseName: config.snowflakeConnection.warehouse
+          elseValue: ""
+      - setConfig:
+          lookForName: config.snowflakeConnectionSelection
+          ifValueMatches: "MANUAL"
+          name: config.warehouse
+          value: ""
+      - removeConfigs:
+          namePattern: config.snowflakeConnection.useSnowflakeRole

@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.cdc.maprdb.MapRDBCDCDSource",
+  "com.streamsets.pipeline.stage.destination.maprdb.MapRDBDTarget"
+]

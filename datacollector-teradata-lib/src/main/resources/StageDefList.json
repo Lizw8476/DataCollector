@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_teradata_destination_TeradataDTarget",
+	"type": "TARGET",
+	"label": "Teradata (Preview)",
+	"description": "Writes data to Teradata tables",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_tkl_4jf_b1c",
+	"icon": "teradata.png",
+	"connectionVerifierStage": false
+ }
+]

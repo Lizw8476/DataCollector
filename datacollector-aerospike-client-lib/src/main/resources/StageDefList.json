@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_AerospikeClientDTarget",
+	"type": "TARGET",
+	"label": "Aerospike Client",
+	"description": "Writes data to Aerospike",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?task_byg_sph_jxb",
+	"icon": "aerospike.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_connection_AerospikeClientConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Aerospike Connection Verifier",
+	"description": "Verifies connections for Aerospike",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

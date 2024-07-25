@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_maprstreams_MapRStreamsDTarget",
+	"type": "TARGET",
+	"label": "MapR Streams Producer",
+	"description": "Writes data to MapR Streams",
+	"version": 6,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_tbh_nbn_2v",
+	"icon": "mapr_es.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_maprstreams_ToErrorMapRStreamsDTarget",
+	"type": "TARGET",
+	"label": "Write to MapR Streams",
+	"description": "Writes records to MapR Streams as SDC Records",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": true,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=concept_kgc_l4y_5r",
+	"icon": "",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_maprstreams_StatsMapRStreamsDTarget",
+	"type": "TARGET",
+	"label": "Write to MapR Streams",
+	"description": "Writes Pipeline Statistic records to MapR Streams",
+	"version": 6,
+	"statsAggregatorStage": true,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "mapr_es.png",
+	"connectionVerifierStage": false
+ }
+]

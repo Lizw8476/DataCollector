@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="streamsets-apache-kudu-connection" />
+        <module name="streamsets-datacollector-httpcommonlib" />
+        <module name="streamsets-datacollector-kafka_target-protolib" />
+        <module name="streamsets-datacollector-basic-lib" />
+        <module name="streamsets-datacollector-apache-solr_6_1_0-lib" />
+        <module name="streamsets-datacollector-kafka_multisource-0_10-protolib" />
+        <module name="streamsets-datacollector-hdfs-protolib" />
+        <module name="streamsets-datacollector-aws-kinesis-connection" />
+        <module name="streamsets-datacollector-azure-keyvault-credentialstore-lib" />
+        <module name="streamsets-datacollector-sdc-solr-api" />
+        <module name="streamsets-datacollector-sdc-hbase-2_0" />
+        <module name="streamsets-datacollector-sdc-kafka-1_0" />
+        <module name="streamsets-datacollector-net-commonlib" />
+        <module name="streamsets-datacollector-kinesis-lib" />
+        <module name="streamsets-datacollector-mapr_json-7_0-protolib" />
+        <module name="streamsets-datacollector-maprstreams-multisource-protolib" />
+        <module name="streamsets-datacollector-rabbitmq-connection" />
+        <module name="streamsets-datacollector-cassandra_3-lib" />
+        <module name="streamsets-datacollector-mysql-binlog-lib" />
+        <module name="streamsets-datacollector-aerospike-client-lib" />
+        <module name="streamsets-datacollector-maprstreams-target-protolib" />
+        <module name="streamsets-datacollector-couchbase_3-lib" />
+        <module name="streamsets-datacollector-cassandra-protolib" />
+        <module name="streamsets-datacollector-jdbc-connection" />
+        <module name="streamsets-datacollector-snowflake-connection" />
+        <module name="streamsets-datacollector-avro-data-format-utils" />
+        <module name="streamsets-datacollector-json-dto" />
+        <module name="streamsets-datacollector-cluster-common" />
+        <module name="streamsets-emr-cluster-connection" />
+        <module name="streamsets-datacollector-maprstreams-source-protolib" />
+        <module name="streamsets-datacollector-sdc-solr_6" />
+        <module name="streamsets-datacollector-data-loading-lib" />
+        <module name="streamsets-datacollector-aws-secrets-manager-credentialstore-protolib" />
+        <module name="streamsets-datacollector-kafka-common" />
+        <module name="streamsets-datacollector-sdc-solr_8" />
+        <module name="streamsets-datacollector-elasticsearch-connection" />
+        <module name="streamsets-datacollector-orchestrator-lib" />
+        <module name="streamsets-datacollector-pulsar-protolib" />
+        <module name="streamsets-datacollector-crypto-lib" />
+        <module name="streamsets-datacollector-aws-shared" />
+        <module name="streamsets-datacollector-solr-protolib" />
+        <module name="streamsets-datacollector-apache-kudu-protolib" />
+        <module name="streamsets-datacollector-upgrader" />
+        <module name="streamsets-datacollector-lookup-protolib" />
+        <module name="streamsets-datacollector-jks-credentialstore-protolib" />
+        <module name="streamsets-datacollector-container-common" />
+        <module name="streamsets-datacollector-jython_2_7-lib" />
+        <module name="streamsets-datacollector-apache-pulsar_2-lib" />
+        <module name="streamsets-utils" />
+        <module name="streamsets-datacollector-java-version-specific" />
+        <module name="streamsets-datacollector-avro-data-format-non-cluster" />
+        <module name="streamsets-datacollector-azure-connection" />
+        <module name="streamsets-datacollector-sdc-hbase-api" />
+        <module name="streamsets-datacollector-kinetica-6_2-protolib" />
+        <module name="streamsets-datacollector-groovy_2_4-lib" />
+        <module name="streamsets-datacollector-mapr-cluster-bootstrap" />
+        <module name="streamsets-datacollector-sdc-kafka-2_0" />
+        <module name="streamsets-datacollector-couchbase-connection" />
+        <module name="streamsets-datacollector-influxdb_0_9-lib" />
+        <module name="streamsets-datacollector-mapr-cluster-bootstrap_2_2" />
+        <module name="streamsets-datacollector-sdc-databricks-lib" />
+        <module name="streamsets-datacollector-sdc-hbase-0_98" />
+        <module name="streamsets-datacollector-stagesupport" />
+        <module name="streamsets-datacollector-jks-credentialstore-lib" />
+        <module name="streamsets-datacollector-couchbase-protolib" />
+        <module name="streamsets-datacollector-spark-executor-protolib" />
+        <module name="streamsets-datacollector-azure-lib" />
+        <module name="streamsets-datacollector-aws-secrets-manager-credentialstore-lib" />
+        <module name="streamsets-datacollector-emr_hadoop_2_8_3-lib" />
+        <module name="streamsets-datacollector-jython-protolib" />
+        <module name="streamsets-datacollector-client-api" />
+        <module name="streamsets-datacollector-aws-support" />
+        <module name="streamsets-datacollector-cluster-bootstrap" />
+        <module name="streamsets-datacollector-wholefile-transformer-lib" />
+        <module name="streamsets-datacollector-kafka_multisource-protolib" />
+        <module name="streamsets-datacollector-guavasupport" />
+        <module name="streamsets-datacollector-thycotic-credentialstore-lib" />
+        <module name="streamsets-datacollector-mongodb-connection" />
+        <module name="streamsets-datacollector-google-cloud-lib" />
+        <module name="streamsets-datacollector-mapr_json-protolib" />
+        <module name="streamsets-datacollector-jms-connection" />
+        <module name="streamsets-datacollector-aws-s3-connection" />
+        <module name="streamsets-datacollector-redis-lib" />
+        <module name="streamsets-datacollector-kafka_multisource-0_11-protolib" />
+        <module name="streamsets-datacollector-jks-common" />
+        <module name="streamsets-datacollector-elasticsearch_7-lib" />
+        <module name="streamsets-datacollector-maprdb-protolib" />
+        <module name="streamsets-datacollector-dataformats-lib" />
+        <module name="streamsets-datacollector-commonlib" />
+        <module name="streamsets-datacollector-messaging-client" />
+        <module name="streamsets-datacollector-influxdb_0_9-connection" />
+        <module name="streamsets-datacollector-apache-kafka_2_7-lib" />
+        <module name="streamsets-datacollector-scripting-protolib" />
+        <module name="streamsets-datacollector-bootstrap" />
+        <module name="streamsets-datacollector-sdc-kafka-api" />
+        <module name="streamsets-datacollector-sdc-kafka-09" />
+        <module name="streamsets-datacollector-dir-spooler-protolib" />
+        <module name="streamsets-datacollector-jdbc-lib" />
+        <module name="streamsets-datacollector-rbgen-maven-plugin" />
+        <module name="streamsets-datacollector-salesforce-lib" />
+        <module name="streamsets-datacollector-azure-keyvault-credentialstore-protolib" />
+        <module name="streamsets-datacollector-mapr_json-6_0-protolib" />
+        <module name="streamsets-datacollector-aws-sqs-connection" />
+        <module name="streamsets-datacollector-file-transfer-connection" />
+        <module name="streamsets-datacollector-sdc-kafka-11-mapr-70" />
+        <module name="streamsets-datacollector-maprfs-protolib" />
+        <module name="streamsets-datacollector-avro-data-format-cluster" />
+        <module name="streamsets-datacollector-hive-protolib" />
+        <module name="streamsets-datacollector-mapr-common" />
+        <module name="streamsets-datacollector-omniture-lib" />
+        <module name="streamsets-datacollector-cluster-kafka-protolib" />
+        <module name="streamsets-datacollector-couchbase_2-lib" />
+        <module name="streamsets-datacollector-sdc-kafka-09-common" />
+        <module name="streamsets-datacollector-common" />
+        <module name="streamsets-testing" />
+        <module name="streamsets-datacollector-mongodb_4-lib" />
+        <module name="streamsets-datacollector-kafka_source-protolib" />
+        <module name="streamsets-datacollector-spark-processor-protolib" />
+        <module name="streamsets-datacollector-vault-credentialstore-lib" />
+        <module name="streamsets-datacollector-kafka-connection" />
+        <module name="streamsets-datacollector-maprstreams-common" />
+        <module name="streamsets-sso" />
+        <module name="streamsets-datacollector-aerospike-connection" />
+        <module name="streamsets-datacollector-bigtable-lib" />
+        <module name="streamsets-datacollector-cdp_7_1-lib" />
+        <module name="streamsets-datacollector-coap-client-connection" />
+        <module name="streamsets-datacollector-aws-lib" />
+        <module name="streamsets-datacollector-mleap-lib" />
+        <module name="streamsets-datacollector-mongodb-protolib" />
+        <module name="streamsets-datacollector-sdc-kafka-11-mapr-61" />
+        <module name="streamsets-datacollector-google-cloud-support" />
+        <module name="streamsets-datacollector-cyberark-credentialstore-protolib" />
+        <module name="streamsets-datacollector-kinetica_7_0-lib" />
+        <module name="streamsets-datacollector-elasticsearch-protolib" />
+        <module name="streamsets-datacollector-metadata-generator" />
+        <module name="streamsets-datacollector-salesforce-connection" />
+        <module name="streamsets-datacollector-tensorflow-lib" />
+        <module name="streamsets-datacollector-mapreduce-protolib" />
+        <module name="streamsets-datacollector-jdbc-protolib" />
+        <module name="streamsets-datacollector-mqtt-connection" />
+        <module name="streamsets-datacollector-hadoop-common" />
+        <module name="streamsets-datacollector-databricks-connection" />
+        <module name="streamsets-datacollector-hbase-protolib" />
+        <module name="streamsets-datacollector-cyberark-credentialstore-lib" />
+        <module name="streamsets-datacollector-opcuaclient-connection" />
+        <module name="streamsets-datacollector-jms-lib" />
+        <module name="streamsets-datacollector-cluster-bootstrap-api" />
+        <module name="streamsets-datacollector-google-connection" />
+        <module name="streamsets-datacollector-groovy-protolib" />
+        <module name="streamsets-datacollector-sdc-kafka-11" />
+        <module name="streamsets-datacollector-jdbc-sap-hana-lib" />
+        <module name="streamsets-datacollector-cluster-hdfs-protolib" />
+        <module name="streamsets-datacollector-sdc-kafka-11-common" />
+        <module name="streamsets-datacollector-kinetica-protolib" />
+        <module name="streamsets-datacollector-cli" />
+        <module name="streamsets-datacollector-emr-protolib" />
+        <module name="streamsets-datacollector-redis-connection" />
+        <module name="streamsets-datacollector-dev-lib" />
+        <module name="streamsets-datacollector-rabbitmq-lib" />
+        <module name="streamsets-datacollector-avro-data-format-commons" />
+        <module name="streamsets-datacollector-wholefile-converter-protolib" />
+      </profile>
+      <profile name="Annotation profile for StreamSets Data Collector" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <option name="streamsets.datacollector.annotationsprocessor.skip" value="" />
+        <module name="streamsets-datacollector-container" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="8">
+      <module name="streamsets-datacollector-sdk" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_STRING" value="-Xmaxerrs 1000" />
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="streamsets-apache-kudu-connection" options="" />
+      <module name="streamsets-datacollector" options="" />
+      <module name="streamsets-datacollector-aerospike-client-lib" options="" />
+      <module name="streamsets-datacollector-aerospike-connection" options="" />
+      <module name="streamsets-datacollector-apache-kafka_2_7-lib" options="" />
+      <module name="streamsets-datacollector-apache-kudu-protolib" options="" />
+      <module name="streamsets-datacollector-apache-pulsar_2-lib" options="" />
+      <module name="streamsets-datacollector-apache-solr_6_1_0-lib" options="" />
+      <module name="streamsets-datacollector-api" options="" />
+      <module name="streamsets-datacollector-avro-data-format-cluster" options="" />
+      <module name="streamsets-datacollector-avro-data-format-commons" options="" />
+      <module name="streamsets-datacollector-avro-data-format-non-cluster" options="" />
+      <module name="streamsets-datacollector-avro-data-format-utils" options="" />
+      <module name="streamsets-datacollector-aws-kinesis-connection" options="" />
+      <module name="streamsets-datacollector-aws-lib" options="" />
+      <module name="streamsets-datacollector-aws-s3-connection" options="" />
+      <module name="streamsets-datacollector-aws-secrets-manager-credentialstore-lib" options="" />
+      <module name="streamsets-datacollector-aws-secrets-manager-credentialstore-protolib" options="" />
+      <module name="streamsets-datacollector-aws-shared" options="" />
+      <module name="streamsets-datacollector-aws-sqs-connection" options="" />
+      <module name="streamsets-datacollector-aws-support" options="" />
+      <module name="streamsets-datacollector-azure-connection" options="" />
+      <module name="streamsets-datacollector-azure-keyvault-credentialstore-lib" options="" />
+      <module name="streamsets-datacollector-azure-keyvault-credentialstore-protolib" options="" />
+      <module name="streamsets-datacollector-azure-lib" options="" />
+      <module name="streamsets-datacollector-basic-lib" options="" />
+      <module name="streamsets-datacollector-bigtable-lib" options="" />
+      <module name="streamsets-datacollector-bootstrap" options="" />
+      <module name="streamsets-datacollector-cassandra-protolib" options="" />
+      <module name="streamsets-datacollector-cassandra_3-lib" options="" />
+      <module name="streamsets-datacollector-cdp_7_1-lib" options="" />
+      <module name="streamsets-datacollector-cli" options="" />
+      <module name="streamsets-datacollector-client-api" options="" />
+      <module name="streamsets-datacollector-cluster-bootstrap" options="" />
+      <module name="streamsets-datacollector-cluster-bootstrap-api" options="" />
+      <module name="streamsets-datacollector-cluster-common" options="" />
+      <module name="streamsets-datacollector-cluster-hdfs-protolib" options="" />
+      <module name="streamsets-datacollector-cluster-kafka-protolib" options="" />
+      <module name="streamsets-datacollector-coap-client-connection" options="" />
+      <module name="streamsets-datacollector-common" options="" />
+      <module name="streamsets-datacollector-commonlib" options="" />
+      <module name="streamsets-datacollector-container" options="" />
+      <module name="streamsets-datacollector-container-common" options="" />
+      <module name="streamsets-datacollector-couchbase-connection" options="" />
+      <module name="streamsets-datacollector-couchbase-protolib" options="" />
+      <module name="streamsets-datacollector-couchbase_2-lib" options="" />
+      <module name="streamsets-datacollector-couchbase_3-lib" options="" />
+      <module name="streamsets-datacollector-crypto-lib" options="" />
+      <module name="streamsets-datacollector-cyberark-credentialstore-lib" options="" />
+      <module name="streamsets-datacollector-cyberark-credentialstore-protolib" options="" />
+      <module name="streamsets-datacollector-data-loading-lib" options="" />
+      <module name="streamsets-datacollector-databricks-connection" options="" />
+      <module name="streamsets-datacollector-dataformats-lib" options="" />
+      <module name="streamsets-datacollector-dev-lib" options="" />
+      <module name="streamsets-datacollector-dir-spooler-protolib" options="" />
+      <module name="streamsets-datacollector-elasticsearch-connection" options="" />
+      <module name="streamsets-datacollector-elasticsearch-protolib" options="" />
+      <module name="streamsets-datacollector-elasticsearch_7-lib" options="" />
+      <module name="streamsets-datacollector-emr-protolib" options="" />
+      <module name="streamsets-datacollector-emr_hadoop_2_8_3-lib" options="" />
+      <module name="streamsets-datacollector-file-transfer-connection" options="" />
+      <module name="streamsets-datacollector-google-cloud-lib" options="" />
+      <module name="streamsets-datacollector-google-cloud-support" options="" />
+      <module name="streamsets-datacollector-google-connection" options="" />
+      <module name="streamsets-datacollector-groovy-protolib" options="" />
+      <module name="streamsets-datacollector-groovy_2_4-lib" options="" />
+      <module name="streamsets-datacollector-guavasupport" options="" />
+      <module name="streamsets-datacollector-hadoop-common" options="" />
+      <module name="streamsets-datacollector-hbase-protolib" options="" />
+      <module name="streamsets-datacollector-hdfs-protolib" options="" />
+      <module name="streamsets-datacollector-hive-protolib" options="" />
+      <module name="streamsets-datacollector-httpcommonlib" options="" />
+      <module name="streamsets-datacollector-influxdb_0_9-connection" options="" />
+      <module name="streamsets-datacollector-influxdb_0_9-lib" options="" />
+      <module name="streamsets-datacollector-java-version-specific" options="" />
+      <module name="streamsets-datacollector-jdbc-connection" options="" />
+      <module name="streamsets-datacollector-jdbc-lib" options="" />
+      <module name="streamsets-datacollector-jdbc-protolib" options="" />
+      <module name="streamsets-datacollector-jdbc-sap-hana-lib" options="" />
+      <module name="streamsets-datacollector-jks-common" options="" />
+      <module name="streamsets-datacollector-jks-credentialstore-lib" options="" />
+      <module name="streamsets-datacollector-jks-credentialstore-protolib" options="" />
+      <module name="streamsets-datacollector-jms-connection" options="" />
+      <module name="streamsets-datacollector-jms-lib" options="" />
+      <module name="streamsets-datacollector-json-dto" options="" />
+      <module name="streamsets-datacollector-jython-protolib" options="" />
+      <module name="streamsets-datacollector-jython_2_7-lib" options="" />
+      <module name="streamsets-datacollector-kafka-common" options="" />
+      <module name="streamsets-datacollector-kafka-connection" options="" />
+      <module name="streamsets-datacollector-kafka_multisource-0_10-protolib" options="" />
+      <module name="streamsets-datacollector-kafka_multisource-0_11-protolib" options="" />
+      <module name="streamsets-datacollector-kafka_multisource-protolib" options="" />
+      <module name="streamsets-datacollector-kafka_source-protolib" options="" />
+      <module name="streamsets-datacollector-kafka_target-protolib" options="" />
+      <module name="streamsets-datacollector-kinesis-lib" options="" />
+      <module name="streamsets-datacollector-kinetica-6_2-protolib" options="" />
+      <module name="streamsets-datacollector-kinetica-protolib" options="" />
+      <module name="streamsets-datacollector-kinetica_7_0-lib" options="" />
+      <module name="streamsets-datacollector-lookup-protolib" options="" />
+      <module name="streamsets-datacollector-mapr-cluster-bootstrap" options="" />
+      <module name="streamsets-datacollector-mapr-cluster-bootstrap_2_2" options="" />
+      <module name="streamsets-datacollector-mapr-common" options="" />
+      <module name="streamsets-datacollector-mapr_json-6_0-protolib" options="" />
+      <module name="streamsets-datacollector-mapr_json-7_0-protolib" options="" />
+      <module name="streamsets-datacollector-mapr_json-protolib" options="" />
+      <module name="streamsets-datacollector-maprdb-protolib" options="" />
+      <module name="streamsets-datacollector-mapreduce-protolib" options="" />
+      <module name="streamsets-datacollector-maprfs-protolib" options="" />
+      <module name="streamsets-datacollector-maprstreams-common" options="" />
+      <module name="streamsets-datacollector-maprstreams-multisource-protolib" options="" />
+      <module name="streamsets-datacollector-maprstreams-source-protolib" options="" />
+      <module name="streamsets-datacollector-maprstreams-target-protolib" options="" />
+      <module name="streamsets-datacollector-messaging-client" options="" />
+      <module name="streamsets-datacollector-metadata-generator" options="" />
+      <module name="streamsets-datacollector-mleap-lib" options="" />
+      <module name="streamsets-datacollector-mongodb-connection" options="" />
+      <module name="streamsets-datacollector-mongodb-protolib" options="" />
+      <module name="streamsets-datacollector-mongodb_4-lib" options="" />
+      <module name="streamsets-datacollector-mqtt-connection" options="" />
+      <module name="streamsets-datacollector-mysql-binlog-lib" options="" />
+      <module name="streamsets-datacollector-net-commonlib" options="" />
+      <module name="streamsets-datacollector-omniture-lib" options="" />
+      <module name="streamsets-datacollector-opcuaclient-connection" options="" />
+      <module name="streamsets-datacollector-orchestrator-lib" options="" />
+      <module name="streamsets-datacollector-plugin-api" options="" />
+      <module name="streamsets-datacollector-pulsar-protolib" options="" />
+      <module name="streamsets-datacollector-rabbitmq-connection" options="" />
+      <module name="streamsets-datacollector-rabbitmq-lib" options="" />
+      <module name="streamsets-datacollector-rbgen-maven-plugin" options="" />
+      <module name="streamsets-datacollector-redis-connection" options="" />
+      <module name="streamsets-datacollector-redis-lib" options="" />
+      <module name="streamsets-datacollector-root" options="-Xdoclint:none" />
+      <module name="streamsets-datacollector-root-lib" options="-Xdoclint:none" />
+      <module name="streamsets-datacollector-root-proto" options="-Xdoclint:none" />
+      <module name="streamsets-datacollector-salesforce-connection" options="" />
+      <module name="streamsets-datacollector-salesforce-lib" options="" />
+      <module name="streamsets-datacollector-scripting-protolib" options="" />
+      <module name="streamsets-datacollector-sdc-databricks-lib" options="" />
+      <module name="streamsets-datacollector-sdc-hbase-0_98" options="" />
+      <module name="streamsets-datacollector-sdc-hbase-2_0" options="" />
+      <module name="streamsets-datacollector-sdc-hbase-api" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-09" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-09-common" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-11" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-11-common" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-11-mapr-61" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-11-mapr-70" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-1_0" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-2_0" options="" />
+      <module name="streamsets-datacollector-sdc-kafka-api" options="" />
+      <module name="streamsets-datacollector-sdc-solr-api" options="" />
+      <module name="streamsets-datacollector-sdc-solr_6" options="" />
+      <module name="streamsets-datacollector-sdc-solr_8" options="" />
+      <module name="streamsets-datacollector-sdk" options="" />
+      <module name="streamsets-datacollector-snowflake-connection" options="" />
+      <module name="streamsets-datacollector-solr-protolib" options="" />
+      <module name="streamsets-datacollector-spark-api" options="" />
+      <module name="streamsets-datacollector-spark-executor-protolib" options="" />
+      <module name="streamsets-datacollector-spark-processor-protolib" options="" />
+      <module name="streamsets-datacollector-stage-lib-parent" options="-Xdoclint:none" />
+      <module name="streamsets-datacollector-stagesupport" options="" />
+      <module name="streamsets-datacollector-tensorflow-lib" options="" />
+      <module name="streamsets-datacollector-thycotic-credentialstore-lib" options="" />
+      <module name="streamsets-datacollector-ui" options="-Xdoclint:none" />
+      <module name="streamsets-datacollector-upgrader" options="" />
+      <module name="streamsets-datacollector-vault-credentialstore-lib" options="" />
+      <module name="streamsets-datacollector-wholefile-converter-protolib" options="" />
+      <module name="streamsets-datacollector-wholefile-transformer-lib" options="" />
+      <module name="streamsets-emr-cluster-connection" options="" />
+      <module name="streamsets-sso" options="" />
+      <module name="streamsets-testing" options="" />
+      <module name="streamsets-utils" options="" />
+    </option>
+  </component>
+</project>

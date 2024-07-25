@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.common.mongodb.atlas.CertificateMode",
+  "com.streamsets.pipeline.stage.common.mongodb.atlas.AuthenticationMethod",
+  "com.streamsets.pipeline.stage.common.mongodb.atlas.CompressionType",
+  "com.streamsets.pipeline.stage.common.mongodb.atlas.TLSMode",
+  "com.streamsets.pipeline.stage.common.mongodb.atlas.AuthenticationMechanism"
+]

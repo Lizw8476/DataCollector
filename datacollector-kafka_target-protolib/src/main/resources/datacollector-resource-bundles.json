@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.destination.kafka.KafkaDTarget",
+  "com.streamsets.pipeline.stage.destination.kafka.ToErrorKafkaDTarget",
+  "com.streamsets.pipeline.stage.destination.kafka.StatsKafkaDTarget"
+]

@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.scripting.config.Groups",
+  "com.streamsets.pipeline.stage.util.scripting.Errors"
+]

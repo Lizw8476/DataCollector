@@ -1,0 +1,51 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 3
+    actions:
+      - renameConfig:
+          oldNamePattern: pulsarConfig.serviceURL
+          newNamePattern: pulsarConfig.connection.serviceURL
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.tlsEnabled
+          newNamePattern: pulsarConfig.connection.tlsEnabled
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.tlsAuthEnabled
+          newNamePattern: pulsarConfig.connection.tlsAuthEnabled
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.caCertPem
+          newNamePattern: pulsarConfig.connection.caCertPem
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.clientCertPem
+          newNamePattern: pulsarConfig.connection.clientCertPem
+      - renameConfig:
+          oldNamePattern: pulsarConfig.securityConfig.clientKeyPem
+          newNamePattern: pulsarConfig.connection.clientKeyPem
+      - setConfig:
+          name: pulsarConfig.connection.useOauth
+          value: false
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: pulsarConfig.schemaConfiguration
+          value: "NO_SCHEMA"
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: pulsarConfig.schemaConfiguration
+          newNamePattern: pulsarConfig.pulsarSchemaRegistryConfig.schemaConfiguration
+      - renameConfig:
+          oldNamePattern: pulsarConfig.headerAttributeWithSchema
+          newNamePattern: pulsarConfig.pulsarSchemaRegistryConfig.headerAttributeWithSchema
+      - renameConfig:
+          oldNamePattern: pulsarConfig.userDefinitionSchema
+          newNamePattern: pulsarConfig.pulsarSchemaRegistryConfig.userDefinitionSchema
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: pulsarConfig.connection.jwtAuthEnabled
+          value: false

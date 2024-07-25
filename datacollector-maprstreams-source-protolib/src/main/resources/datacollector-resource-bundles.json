@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.maprstreams.MapRStreamsDSource",
+  "com.streamsets.pipeline.stage.origin.maprstreams.MapRStreamsSourceGroups"
+]

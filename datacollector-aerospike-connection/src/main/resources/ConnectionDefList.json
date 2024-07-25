@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_aerospikeclient_AerospikeClientConnection",
+	"type": "STREAMSETS_AEROSPIKE",
+	"label": "Aerospike",
+	"description": "Connects to Aerospike",
+	"version": 1
+ }
+]

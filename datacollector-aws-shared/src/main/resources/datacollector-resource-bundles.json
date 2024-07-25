@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.lib.aws.AwsRegion",
+  "com.streamsets.pipeline.lib.aws.AwsInstanceType"
+]

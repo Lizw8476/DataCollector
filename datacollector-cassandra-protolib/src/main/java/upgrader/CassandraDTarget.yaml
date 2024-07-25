@@ -1,0 +1,57 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 6
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.disableBatchInsert
+          newNamePattern: conf.enableBatches
+      - replaceConfig:
+          name: conf.enableBatches
+          ifOldValueMatches: true
+          newValue: false
+          elseNewValue: true
+      - renameConfig:
+          oldNamePattern: conf.requestTimeout
+          newNamePattern: conf.writeTimeout
+  - toVersion: 7
+    actions:
+      - setConfig:
+          name: conf.tlsConfig.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: conf.tlsConfig.privateKey
+          value: ""
+      - setConfig:
+          name: conf.tlsConfig.certificateChain
+          value: []
+      - setConfig:
+          name: conf.tlsConfig.trustedCertificates
+          value: []
+  - toVersion: 8
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.contactPoints
+          newNamePattern: conf.connection.contactPoints
+      - renameConfig:
+          oldNamePattern: conf.port
+          newNamePattern: conf.connection.port
+      - renameConfig:
+          oldNamePattern: conf.authProviderOption
+          newNamePattern: conf.connection.authProviderOption
+      - renameConfig:
+          oldNamePattern: conf.protocolVersion
+          newNamePattern: conf.connection.protocolVersion
+      - renameConfig:
+          oldNamePattern: conf.username
+          newNamePattern: conf.connection.credentialsConfig.username
+      - renameConfig:
+          oldNamePattern: conf.password
+          newNamePattern: conf.connection.credentialsConfig.password
+      - renameConfig:
+          oldNamePattern: conf\.tlsConfig\.(.*$)
+          newNamePattern: conf.connection.tlsConfig.(0)

@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.processor.mongodb.atlas.MongoDBAtlasDProcessor",
+  "com.streamsets.pipeline.stage.origin.mongodb.atlas.cdc.MongoDBAtlasCDCDSource",
+  "com.streamsets.pipeline.stage.origin.mongodb.atlas.MongoDBAtlasDSource",
+  "com.streamsets.pipeline.stage.destination.mongodb.atlas.MongoDBAtlasDTarget",
+  "com.streamsets.pipeline.stage.common.mongodb.atlas.MongoDBAtlasConnectionVerifier"
+]

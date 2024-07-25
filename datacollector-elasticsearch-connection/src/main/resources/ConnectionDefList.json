@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_connection_elasticsearch_ElasticsearchConnection",
+	"type": "STREAMSETS_ELASTICSEARCH",
+	"label": "Elasticsearch",
+	"description": "Elasticsearch connector",
+	"version": 1
+ }
+]

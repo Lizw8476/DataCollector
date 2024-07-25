@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.lib.jms.config.connection.JmsConnectionVerifier",
+  "com.streamsets.pipeline.stage.origin.jms.JmsDSource",
+  "com.streamsets.pipeline.stage.destination.jms.JmsDTarget"
+]

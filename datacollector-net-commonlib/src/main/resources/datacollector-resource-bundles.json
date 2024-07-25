@@ -1,0 +1,8 @@
+[
+  "com.streamsets.pipeline.lib.tls.TlsConfigErrors",
+  "com.streamsets.pipeline.lib.tls.KeyStoreType",
+  "com.streamsets.pipeline.lib.parser.net.syslog.Errors",
+  "com.streamsets.pipeline.lib.parser.net.raw.RawDataMode",
+  "com.streamsets.pipeline.lib.parser.net.netflow.Errors",
+  "com.streamsets.pipeline.lib.parser.net.syslog.SyslogFramingMode"
+]

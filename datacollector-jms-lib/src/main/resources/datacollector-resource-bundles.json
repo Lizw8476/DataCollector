@@ -1,0 +1,8 @@
+[
+  "com.streamsets.pipeline.stage.origin.jms.JmsDSource",
+  "com.streamsets.pipeline.stage.destination.jms.JmsDTarget",
+  "com.streamsets.pipeline.lib.jms.config.JmsGroups",
+  "com.streamsets.pipeline.lib.jms.config.JmsErrors",
+  "com.streamsets.pipeline.stage.destination.jms.JmsTargetGroups",
+  "com.streamsets.pipeline.lib.jms.config.DestinationType"
+]

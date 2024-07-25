@@ -1,0 +1,10 @@
+[
+  "com.streamsets.pipeline.stage.devtest.rawdata.RawDataDSource",
+  "com.streamsets.pipeline.stage.devtest.replaying.SnapshotReplayDSource",
+  "com.streamsets.pipeline.stage.destination.ToEventTarget",
+  "com.streamsets.pipeline.stage.devtest.RecordCreatorProcessor",
+  "com.streamsets.pipeline.stage.processor.identity.IdentityProcessor",
+  "com.streamsets.pipeline.stage.devtest.RandomErrorProcessor",
+  "com.streamsets.pipeline.stage.devtest.RandomDataGeneratorSource",
+  "com.streamsets.pipeline.stage.devtest.RandomSource"
+]

@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_hdfs_cluster_ClusterHdfsDSource",
+	"type": "SOURCE",
+	"label": "Hadoop FS",
+	"description": "Reads data from Hadoop file system",
+	"version": 7,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": ["HDFS", "Hadoop", "File", "FileSystem", "FS"],
+	"onlineHelpRefUrl": "index.html?contextID=task_hgl_vgn_vs",
+	"icon": "hdfs.png",
+	"connectionVerifierStage": false
+ }
+]

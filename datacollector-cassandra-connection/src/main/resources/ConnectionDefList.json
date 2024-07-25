@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_connection_cassandra_CassandraConnection",
+	"type": "STREAMSETS_CASSANDRA",
+	"label": "Cassandra",
+	"description": "Connects to Cassandra",
+	"version": 1
+ }
+]

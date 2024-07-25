@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.connection.elasticsearch.SecurityMode",
+  "com.streamsets.pipeline.stage.connection.elasticsearch.ElasticsearchConnectionGroups"
+]

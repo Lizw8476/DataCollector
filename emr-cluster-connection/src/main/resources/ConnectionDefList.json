@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_emr_EMRServerlessConnection",
+	"type": "STREAMSETS_AWS_EMR_SERVERLESS",
+	"label": "Amazon EMR Serverless",
+	"description": "Connects to Amazon EMR Serverless",
+	"version": 2
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_common_emr_EMRClusterConnection",
+	"type": "STREAMSETS_AWS_EMR_CLUSTER",
+	"label": "Amazon EMR Cluster Manager",
+	"description": "Connects to Amazon EMR",
+	"version": 6
+ }
+]

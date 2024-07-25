@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.lib.opcuaclient.connection.OpcUaClientConnectionGroups",
+  "com.streamsets.pipeline.lib.opcuaclient.connection.SecurityPolicyValues"
+]

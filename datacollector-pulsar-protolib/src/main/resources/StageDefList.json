@@ -1,0 +1,58 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_pulsar_PulsarDSource",
+	"type": "SOURCE",
+	"label": "Pulsar Consumer (Legacy)",
+	"description": "Read data from Pulsar topics",
+	"version": 4,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Pulsar", "Consumer"],
+	"onlineHelpRefUrl": "index.html?contextID=task_kzh_cpc_r2b",
+	"icon": "pulsar.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_pulsar_PulsarDTarget",
+	"type": "TARGET",
+	"label": "Pulsar Producer",
+	"description": "Writes data to Pulsar topics",
+	"version": 6,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_j5s_lpc_r2b",
+	"icon": "pulsar.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_pulsarmultithread_PulsarDSourceMultiThread",
+	"type": "SOURCE",
+	"label": "Pulsar Consumer",
+	"description": "Read data from Pulsar topics",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Pulsar", "Consumer", "Multitopic"],
+	"onlineHelpRefUrl": "index.html?contextID=task_qjf_1pn_mtb",
+	"icon": "pulsar.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_lib_pulsar_connection_PulsarConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Apache Pulsar Connection Verifier",
+	"description": "Verifies connections for Apache Pulsar",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

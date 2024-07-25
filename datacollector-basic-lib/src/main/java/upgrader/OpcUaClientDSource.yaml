@@ -1,0 +1,126 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: conf.tlsConfig.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: conf.tlsConfig.privateKey
+          value: ""
+      - setConfig:
+          name: conf.tlsConfig.certificateChain
+          value: []
+      - setConfig:
+          name: conf.tlsConfig.trustedCertificates
+          value: []
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: conf.resourceUrl
+          newNamePattern: conf.connection.resourceUrl
+      - renameConfig:
+          oldNamePattern: conf.securityPolicy
+          newNamePattern: conf.connection.securityPolicy
+      - renameConfig:
+          oldNamePattern: conf.clientKeyAlias
+          newNamePattern: conf.connection.clientKeyAlias
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig
+          newNamePattern: conf.connection.tlsConfig
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.tlsEnabled
+          newNamePattern: conf.connection.tlsConfig.tlsEnabled
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteKeyStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteKeyStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteKeyStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteKeyStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteKeyStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteKeyStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteKeyStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteKeyStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteKeyStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteKeyStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStoreFilePath
+          newNamePattern: conf.connection.tlsConfig.keyStoreFilePath
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.privateKey
+          newNamePattern: conf.connection.tlsConfig.privateKey
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStoreType
+          newNamePattern: conf.connection.tlsConfig.keyStoreType
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStorePassword
+          newNamePattern: conf.connection.tlsConfig.keyStorePassword
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.keyStoreAlgorithm
+          newNamePattern: conf.connection.tlsConfig.keyStoreAlgorithm
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useRemoteTrustStore
+          newNamePattern: conf.connection.tlsConfig.useRemoteTrustStore
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStoreFilePath
+          newNamePattern: conf.connection.tlsConfig.trustStoreFilePath
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStoreType
+          newNamePattern: conf.connection.tlsConfig.trustStoreType
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStorePassword
+          newNamePattern: conf.connection.tlsConfig.trustStorePassword
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustStoreAlgorithm
+          newNamePattern: conf.connection.tlsConfig.trustStoreAlgorithm
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useDefaultProtocols
+          newNamePattern: conf.connection.tlsConfig.useDefaultProtocols
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.useDefaultCiperSuites
+          newNamePattern: conf.connection.tlsConfig.useDefaultCiperSuites
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.certificateChain
+          newNamePattern: conf.connection.tlsConfig.certificateChain
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.trustedCertificates
+          newNamePattern: conf.connection.tlsConfig.trustedCertificates
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.protocols
+          newNamePattern: conf.connection.tlsConfig.protocols
+      - renameConfig:
+          oldNamePattern: conf.tlsConfig.cipherSuites
+          newNamePattern: conf.connection.tlsConfig.cipherSuites
+  - toVersion: 6
+    actions:
+      - setConfig:
+          lookForName: conf.nodeIdFetchMode
+          ifValueMatches: "MANUAL"
+          name: conf.nodeIdConfigsFilePath
+          value: ${"${runtime:loadResource('', false)}"}
+      - setConfig:
+          lookForName: conf.nodeIdFetchMode
+          ifValueMatches: "BROWSE"
+          name: conf.nodeIdConfigsFilePath
+          value: ${"${runtime:loadResource('', false)}"}
+  - toVersion: 7
+    actions:
+      - removeConfigs:
+          namePattern: conf.channelConf.maxStringLength
+      - removeConfigs:
+          namePattern: conf.channelConf.maxArrayLength
+      - renameConfig:
+          oldNamePattern: conf.channelConf.(.*$)
+          newNamePattern: conf.encodingLimitsConf.(0)
+      - setConfig:
+          name: "conf.encodingLimitsConf.maxRecursionDepth"
+          value: 128

@@ -1,0 +1,22 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: configBean.uuidMode
+          value: "STANDARD"
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: configBean.numberOfRetries
+          value: 10
+      - setConfig:
+          name: configBean.retryInterval
+          value: 10000

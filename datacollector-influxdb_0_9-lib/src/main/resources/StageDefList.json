@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_influxdb_InfluxDTarget",
+	"type": "TARGET",
+	"label": "InfluxDB",
+	"description": "Writes data to InfluxDB",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_fgx_vcc_fv",
+	"icon": "influxdb.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_influxdb_InfluxConnectionVerifier",
+	"type": "SOURCE",
+	"label": "InfluxDB Connection Verifier",
+	"description": "Verifies connections for InfluxDB",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

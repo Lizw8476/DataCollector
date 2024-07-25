@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.destination.cassandra.CassandraDTarget",
+  "com.streamsets.pipeline.stage.destination.cassandra.CassandraConnectionVerifier"
+]

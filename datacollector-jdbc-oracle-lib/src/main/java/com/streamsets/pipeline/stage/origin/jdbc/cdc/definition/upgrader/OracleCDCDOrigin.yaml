@@ -1,0 +1,39 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: configuration.tuning.fetchStrategy
+          value: 'DIRECT'
+      - setConfig:
+          name: configuration.tuning.fetchOverflow
+          value: 500000
+
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: configuration.data.unsupportedColumns
+          value: 'KEEP'
+
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: configuration.resilience.orphanOperationsEventScanInterval
+          value: 2000
+      - setConfig:
+          name: configuration.resilience.orphanOperationsScanRetries
+          value: 2
+      - setConfig:
+          name: configuration.resilience.minimumDatabaseLag
+          value: 1
+
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: configuration.tuning.maxBatchVaultSize
+          value: 64

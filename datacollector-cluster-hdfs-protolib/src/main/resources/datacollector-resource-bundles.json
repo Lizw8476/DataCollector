@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.origin.hdfs.cluster.Groups",
+  "com.streamsets.pipeline.stage.origin.hdfs.cluster.Errors",
+  "com.streamsets.pipeline.stage.origin.hdfs.cluster.ClusterHdfsDSource"
+]

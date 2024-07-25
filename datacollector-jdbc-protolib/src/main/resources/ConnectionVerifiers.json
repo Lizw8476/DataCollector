@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.lib.jdbc.connection.MySQLConnectionVerifier",
+  "com.streamsets.pipeline.lib.jdbc.connection.OracleConnectionVerifier",
+  "com.streamsets.pipeline.lib.jdbc.connection.JdbcConnectionVerifier",
+  "com.streamsets.pipeline.lib.jdbc.connection.PostgresConnectionVerifier",
+  "com.streamsets.pipeline.lib.jdbc.connection.SQLServerConnectionVerifier"
+]

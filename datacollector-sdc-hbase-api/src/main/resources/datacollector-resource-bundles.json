@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.hbase.api.common.producer.StorageType",
+  "com.streamsets.pipeline.hbase.api.common.Errors",
+  "com.streamsets.pipeline.hbase.api.common.processor.Groups",
+  "com.streamsets.pipeline.hbase.api.common.producer.Groups"
+]

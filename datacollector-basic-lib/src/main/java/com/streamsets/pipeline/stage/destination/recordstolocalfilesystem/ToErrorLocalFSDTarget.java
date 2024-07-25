@@ -1,0 +1,88 @@
+package com.streamsets.pipeline.stage.destination.recordstolocalfilesystem;
+
+import com.streamsets.pipeline.api.ConfigDef;
+import com.streamsets.pipeline.api.ConfigGroups;
+import com.streamsets.pipeline.api.ErrorStage;
+import com.streamsets.pipeline.api.ExecutionMode;
+import com.streamsets.pipeline.api.GenerateResourceBundle;
+import com.streamsets.pipeline.api.HideConfigs;
+import com.streamsets.pipeline.api.HideStage;
+import com.streamsets.pipeline.api.StageDef;
+import com.streamsets.pipeline.api.Target;
+import com.streamsets.pipeline.api.ConfigDef.DisplayMode;
+import com.streamsets.pipeline.api.ConfigDef.Evaluation;
+import com.streamsets.pipeline.api.HideStage.Type;
+import com.streamsets.pipeline.api.base.configurablestage.DTarget;
+import com.streamsets.pipeline.api.el.SdcEL;
+import com.streamsets.pipeline.lib.el.TimeEL;
+
+@StageDef(
+   version = 1,
+   label = "Write to File",
+   description = "Writes records to a local File System as SDC records",
+   execution = {ExecutionMode.STANDALONE},
+   upgraderDef = "upgrader/ToErrorLocalFSDTarget.yaml",
+   onlineHelpRefUrl = "index.html?contextID=task_e33_3v5_1r"
+)
+@HideConfigs(
+   preconditions = true,
+   onErrorRecord = true
+)
+@ErrorStage
+@HideStage({Type.ERROR_STAGE})
+@ConfigGroups(Groups.class)
+@GenerateResourceBundle
+public class ToErrorLocalFSDTarget extends DTarget {
+   @ConfigDef(
+      required = true,
+      type = com.streamsets.pipeline.api.ConfigDef.Type.STRING,
+      defaultValue = "",
+      label = "Directory",
+      description = "Directory to write records",
+      displayPosition = 10,
+      group = "FILES"
+   )
+   public String directory;
+   @ConfigDef(
+      required = false,
+      type = com.streamsets.pipeline.api.ConfigDef.Type.STRING,
+      defaultValue = "sdc-${sdc:id()}",
+      label = "Files Prefix",
+      description = "File name prefix",
+      displayPosition = 20,
+      displayMode = DisplayMode.BASIC,
+      group = "FILES",
+      elDefs = {SdcEL.class}
+   )
+   public String uniquePrefix;
+   @ConfigDef(
+      required = true,
+      type = com.streamsets.pipeline.api.ConfigDef.Type.STRING,
+      defaultValue = "${1 * HOURS}",
+      label = "File Wait Time (secs)",
+      description = "Max time to wait for error records before creating a new error file. \nEnter the time in seconds or use the default expression to enter the time limit in minutes. You can also use HOURS in the expression to enter the limit in hours.",
+      displayPosition = 30,
+      displayMode = DisplayMode.ADVANCED,
+      group = "FILES",
+      elDefs = {TimeEL.class},
+      evaluation = Evaluation.EXPLICIT
+   )
+   public String rotationIntervalSecs;
+   @ConfigDef(
+      required = true,
+      type = com.streamsets.pipeline.api.ConfigDef.Type.NUMBER,
+      defaultValue = "512",
+      label = "Max File Size (MB)",
+      description = "Max file size to trigger the creation of a new file. Use 0 to opt out.",
+      displayPosition = 40,
+      displayMode = DisplayMode.ADVANCED,
+      group = "FILES",
+      min = 0L,
+      max = 2147483647L
+   )
+   public int maxFileSizeMbs;
+
+   protected Target createTarget() {
+      return new RecordsToLocalFileSystemTarget(this.directory, this.uniquePrefix, this.rotationIntervalSecs, this.maxFileSizeMbs);
+   }
+}

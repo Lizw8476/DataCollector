@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.bulkload.OracleDSource",
+  "com.streamsets.pipeline.stage.origin.jdbc.cdc.description.OracleCDCDOrigin"
+]

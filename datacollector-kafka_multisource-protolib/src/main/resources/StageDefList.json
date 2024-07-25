@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_multikafka_MultiKafkaDSource",
+	"type": "SOURCE",
+	"label": "Kafka Multitopic Consumer",
+	"description": "Reads data from multiple topics of a Kafka Broker",
+	"version": 13,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Kafka", "Consumer", "Multitopic"],
+	"onlineHelpRefUrl": "index.html?contextID=task_ost_3n4_x1b",
+	"icon": "kafka.png",
+	"connectionVerifierStage": false
+ }
+]

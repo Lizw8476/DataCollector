@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_sqs_AwsSqsConnection",
+	"type": "STREAMSETS_AWS_SQS",
+	"label": "Amazon SQS",
+	"description": "Connects to Amazon SQS",
+	"version": 2
+ }
+]

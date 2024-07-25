@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_jython_JythonDProcessor",
+	"type": "PROCESSOR",
+	"label": "Jython Evaluator",
+	"description": "Processes records using Jython",
+	"version": 4,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_fty_jwx_nr",
+	"icon": "jython.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_jython_JythonDSource",
+	"type": "SOURCE",
+	"label": "Jython Scripting",
+	"description": "Produces record batches using Jython script",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Jython", "Scripting", "Code"],
+	"onlineHelpRefUrl": "index.html?contextID=task_ptn_xnj_l3b",
+	"icon": "jython.png",
+	"connectionVerifierStage": false
+ }
+]

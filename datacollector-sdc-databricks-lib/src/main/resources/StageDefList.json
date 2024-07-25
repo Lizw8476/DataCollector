@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_executor_DatabricksQueryDExecutor",
+	"type": "EXECUTOR",
+	"label": "Databricks Query",
+	"description": "Executes Spark SQL queries on Databricks",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Query", "Databricks"],
+	"onlineHelpRefUrl": "index.html?contextID=task_hyk_znj_xjb",
+	"icon": "databricks.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_DatabricksDeltaLakeConnectionVerifier",
+	"type": "SOURCE",
+	"label": "Databricks Delta Lake Connection Verifier",
+	"description": "Verifies connections for Databricks Delta Lake",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_DatabricksDeltaLakeDTarget",
+	"type": "TARGET",
+	"label": "Databricks Delta Lake",
+	"description": "Writes data to Databricks Delta Lake tables",
+	"version": 11,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_bv5_3wz_vkb",
+	"icon": "deltalake.png",
+	"connectionVerifierStage": false
+ }
+]

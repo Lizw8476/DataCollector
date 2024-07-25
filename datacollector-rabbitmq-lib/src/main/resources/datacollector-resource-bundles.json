@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.lib.rabbitmq.config.Groups",
+  "com.streamsets.pipeline.stage.origin.rabbitmq.RabbitDSource",
+  "com.streamsets.pipeline.stage.destination.rabbitmq.RabbitDTarget",
+  "com.streamsets.pipeline.lib.rabbitmq.config.Errors"
+]

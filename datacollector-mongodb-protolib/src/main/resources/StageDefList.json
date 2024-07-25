@@ -1,0 +1,72 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_common_mongodb_MongoDBConnectionVerifier",
+	"type": "SOURCE",
+	"label": "MongoDB Connection Verifier",
+	"description": "Verifies connections for MongoDB",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_mongodb_MongoDBDTarget",
+	"type": "TARGET",
+	"label": "MongoDB",
+	"description": "Writes data to MongoDB",
+	"version": 7,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_mrc_k5n_4v",
+	"icon": "mongodb.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_mongodb_MongoDBDSource",
+	"type": "SOURCE",
+	"label": "MongoDB",
+	"description": "Reads records from a MongoDB collection",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Mongo", "MongoDB"],
+	"onlineHelpRefUrl": "index.html?contextID=task_mdf_2rs_ns",
+	"icon": "mongodb.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_processor_mongodb_MongoDBDProcessor",
+	"type": "PROCESSOR",
+	"label": "MongoDB Lookup",
+	"description": "Performs KV lookups to enrich records",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_yt1_w4w_2fb",
+	"icon": "mongodb.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_mongodb_oplog_MongoDBOplogDSource",
+	"type": "SOURCE",
+	"label": "MongoDB Oplog",
+	"description": "Reads OpLog records from MongoDB",
+	"version": 4,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Mongo", "MongoDB", "CDC", "OPLOG"],
+	"onlineHelpRefUrl": "index.html?contextID=task_qj5_drw_4y",
+	"icon": "mongodb.png",
+	"connectionVerifierStage": false
+ }
+]

@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.kaitai.KaitaiStructDProcessor",
+  "com.streamsets.pipeline.stage.processor.kaitai.KaitaiStructSource"
+]

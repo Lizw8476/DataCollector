@@ -1,0 +1,72 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_mongodb_atlas_MongoDBAtlasDProcessor",
+	"type": "PROCESSOR",
+	"label": "MongoDB Atlas Lookup",
+	"description": "Performs KV lookups to enrich records",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "mongodb-atlas.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_mongodb_atlas_cdc_MongoDBAtlasCDCDSource",
+	"type": "SOURCE",
+	"label": "MongoDB Atlas CDC",
+	"description": "Reads change records from MongoDB",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Mongo", "MongoDB", "CDC", "Atlas", "OPLOG"],
+	"onlineHelpRefUrl": "index.html?contextID=task_isb_l2b_jzb",
+	"icon": "mongodb-atlas.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_mongodb_atlas_MongoDBAtlasDSource",
+	"type": "SOURCE",
+	"label": "MongoDB Atlas",
+	"description": "Reads records from a MongoDB Atlas collection",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Mongo", "MongoDB", "Atlas"],
+	"onlineHelpRefUrl": "",
+	"icon": "mongodb-atlas.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_mongodb_atlas_MongoDBAtlasDTarget",
+	"type": "TARGET",
+	"label": "MongoDB Atlas",
+	"description": "Writes data to MongoDB Atlas",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_ddx_jrl_sqb",
+	"icon": "mongodb-atlas.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_common_mongodb_atlas_MongoDBAtlasConnectionVerifier",
+	"type": "SOURCE",
+	"label": "MongoDB Atlas Connection Verifier",
+	"description": "Verifies connections for MongoDB Atlas",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ }
+]

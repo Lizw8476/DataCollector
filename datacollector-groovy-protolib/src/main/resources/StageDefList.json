@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_processor_groovy_GroovyDProcessor",
+	"type": "PROCESSOR",
+	"label": "Groovy Evaluator",
+	"description": "Processes records using Groovy",
+	"version": 3,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_asl_bpt_gv",
+	"icon": "groovy.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_groovy_GroovyDSource",
+	"type": "SOURCE",
+	"label": "Groovy Scripting",
+	"description": "Produces record batches using Groovy script",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Groovy", "Scripting", "Code"],
+	"onlineHelpRefUrl": "index.html?contextID=task_xxs_5kj_l3b",
+	"icon": "groovy.png",
+	"connectionVerifierStage": false
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_opcuaclient_connection_OpcUaClientConnection",
+	"type": "STREAMSETS_OPC_UA_CLIENT",
+	"label": "OPC UA Client",
+	"description": "Connects to OPC UA Server",
+	"version": 3
+ }
+]

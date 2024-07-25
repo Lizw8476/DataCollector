@@ -1,0 +1,45 @@
+package com.streamsets.pipeline.lib.jdbc;
+
+import com.streamsets.pipeline.api.Label;
+
+public enum JdbcDatabaseMetaDataColumn implements Label {
+   TABLE_CAT("TABLE_CAT"),
+   TABLE_SCHEM("TABLE_SCHEM"),
+   TABLE_NAME("TABLE_NAME"),
+   COLUMN_NAME("COLUMN_NAME"),
+   DATA_TYPE("DATA_TYPE"),
+   TYPE_NAME("TYPE_NAME"),
+   COLUMN_SIZE("COLUMN_SIZE"),
+   BUFFER_LENGTH("BUFFER_LENGTH"),
+   DECIMAL_DIGITS("DECIMAL_DIGITS"),
+   NUM_PREC_RADIX("NUM_PREC_RADIX"),
+   NULLABLE("NULLABLE"),
+   REMARKS("REMARKS"),
+   COLUMN_DEF("COLUMN_DEF"),
+   SQL_DATA_TYPE("SQL_DATA_TYPE"),
+   SQL_DATETIME_SUB("SQL_DATETIME_SUB"),
+   CHAR_OCTET_LENGTH("CHAR_OCTET_LENGTH"),
+   ORDINAL_POSITION("ORDINAL_POSITION"),
+   IS_NULLABLE("IS_NULLABLE"),
+   SCOPE_CATALOG("SCOPE_CATALOG"),
+   SCOPE_SCHEMA("SCOPE_SCHEMA"),
+   SCOPE_TABLE("SCOPE_TABLE"),
+   SOURCE_DATA_TYPE("SOURCE_DATA_TYPE"),
+   IS_AUTOINCREMENT("IS_AUTOINCREMENT"),
+   IS_GENERATEDCOLUMN("IS_GENERATEDCOLUMN");
+
+   private final String label;
+
+   private JdbcDatabaseMetaDataColumn(String label) {
+      this.label = label;
+   }
+
+   public String getLabel() {
+      return this.label;
+   }
+
+   // $FF: synthetic method
+   private static JdbcDatabaseMetaDataColumn[] $values() {
+      return new JdbcDatabaseMetaDataColumn[]{TABLE_CAT, TABLE_SCHEM, TABLE_NAME, COLUMN_NAME, DATA_TYPE, TYPE_NAME, COLUMN_SIZE, BUFFER_LENGTH, DECIMAL_DIGITS, NUM_PREC_RADIX, NULLABLE, REMARKS, COLUMN_DEF, SQL_DATA_TYPE, SQL_DATETIME_SUB, CHAR_OCTET_LENGTH, ORDINAL_POSITION, IS_NULLABLE, SCOPE_CATALOG, SCOPE_SCHEMA, SCOPE_TABLE, SOURCE_DATA_TYPE, IS_AUTOINCREMENT, IS_GENERATEDCOLUMN};
+   }
+}

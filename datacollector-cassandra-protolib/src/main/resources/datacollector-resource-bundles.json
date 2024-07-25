@@ -1,0 +1,6 @@
+[
+  "com.streamsets.pipeline.stage.destination.cassandra.Groups",
+  "com.streamsets.pipeline.stage.destination.cassandra.CassandraCompressionCodec",
+  "com.streamsets.pipeline.stage.destination.cassandra.CassandraDTarget",
+  "com.streamsets.pipeline.stage.destination.cassandra.Errors"
+]

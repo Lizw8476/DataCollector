@@ -1,0 +1,32 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: rootFieldType
+          value: MAP
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: headerAttributes
+          value: []
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: delay
+          value: 1000
+  - toVersion: 5
+    actions:
+      - removeConfigs:
+          namePattern: generateEvents
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: numberOfRecords
+          value: 0

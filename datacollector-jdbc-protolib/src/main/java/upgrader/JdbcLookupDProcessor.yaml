@@ -1,0 +1,57 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.connectionString
+          newNamePattern: hikariConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.useCredentials
+          newNamePattern: hikariConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.username
+          newNamePattern: hikariConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.password
+          newNamePattern: hikariConfigBean.connection.password
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: unknownTypeAction
+          value: STOP_PIPELINE
+  - toVersion: 6
+    actions:
+      - setConfig:
+          name: validateColumnMappings
+          value: false
+  - toVersion: 7
+    actions:
+      - renameConfig:
+          oldNamePattern: query
+          newNamePattern: jdbcLookupProcessorConfigBean.query
+      - renameConfig:
+          oldNamePattern: validateColumnMappings
+          newNamePattern: jdbcLookupProcessorConfigBean.validateColumnMappings
+      - renameConfig:
+          oldNamePattern: columnMappings
+          newNamePattern: jdbcLookupProcessorConfigBean.columnMappings
+      - renameConfig:
+          oldNamePattern: multipleValuesBehavior
+          newNamePattern: jdbcLookupProcessorConfigBean.multipleValuesBehavior
+      - renameConfig:
+          oldNamePattern: missingValuesBehavior
+          newNamePattern: jdbcLookupProcessorConfigBean.missingValuesBehavior
+      - renameConfig:
+          oldNamePattern: maxClobSize
+          newNamePattern: jdbcLookupProcessorConfigBean.maxClobSize
+      - renameConfig:
+          oldNamePattern: maxBlobSize
+          newNamePattern: jdbcLookupProcessorConfigBean.maxBlobSize
+      - renameConfig:
+          oldNamePattern: unknownTypeAction
+          newNamePattern: jdbcLookupProcessorConfigBean.unknownTypeAction

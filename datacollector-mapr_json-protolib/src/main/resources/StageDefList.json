@@ -1,0 +1,30 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_maprjson_MapRJsonOriginDSource",
+	"type": "SOURCE",
+	"label": "MapR DB JSON Origin",
+	"description": "Retrieves Documents from MapR DB JSON Document Database",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["MapR", "JSON"],
+	"onlineHelpRefUrl": "index.html?contextID=task_hys_s15_3y",
+	"icon": "mapr_db.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_mapr_MapRJsonDTarget",
+	"type": "TARGET",
+	"label": "MapR DB JSON",
+	"description": "Writes to MapR DB JSON Document Database",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_wq3_wkj_dy",
+	"icon": "mapr_db.png",
+	"connectionVerifierStage": false
+ }
+]

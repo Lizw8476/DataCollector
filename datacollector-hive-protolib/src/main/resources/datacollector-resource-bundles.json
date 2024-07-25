@@ -1,0 +1,11 @@
+[
+  "com.streamsets.pipeline.stage.destination.hive.queryexecutor.HiveQueryDExecutor",
+  "com.streamsets.pipeline.stage.lib.hive.Errors",
+  "com.streamsets.pipeline.stage.processor.hive.Groups",
+  "com.streamsets.pipeline.stage.destination.hive.HiveMetastoreDTarget",
+  "com.streamsets.pipeline.stage.destination.hive.Groups",
+  "com.streamsets.pipeline.stage.processor.hive.Errors",
+  "com.streamsets.pipeline.stage.destination.hive.queryexecutor.Groups",
+  "com.streamsets.pipeline.stage.destination.hive.HiveDTarget",
+  "com.streamsets.pipeline.stage.processor.hive.HMPDataFormat"
+]

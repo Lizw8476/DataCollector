@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_jms_config_connection_JmsConnectionVerifier",
+	"type": "SOURCE",
+	"label": "JMS Connection Verifier",
+	"description": "Verifies connection to JMS",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_jms_JmsDSource",
+	"type": "SOURCE",
+	"label": "JMS Consumer",
+	"description": "Reads data from a JMS source.",
+	"version": 9,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["JMS", "Tibco", "Solace", "IBM", "Consumer", "MQ", "Data"],
+	"onlineHelpRefUrl": "index.html?contextID=task_zp1_4ck_dt",
+	"icon": "jms.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_jms_JmsDTarget",
+	"type": "TARGET",
+	"label": "JMS Producer",
+	"description": "Write data to a JMS MQ.",
+	"version": 5,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_udk_yw5_n1b",
+	"icon": "jms.png",
+	"connectionVerifierStage": false
+ }
+]

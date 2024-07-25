@@ -1,0 +1,141 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 13
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.preserveRootElement
+          value: false
+  - toVersion: 14
+    actions:
+      - replaceConfig:
+          name: conf.client.connectTimeoutMillis
+          ifOldValueMatches: 0
+          newValue: 250000
+      - replaceConfig:
+          name: conf.client.readTimeoutMillis
+          ifOldValueMatches: 0
+          newValue: 30000
+  - toVersion: 15
+    actions:
+      - setConfig:
+          name: conf.client.tlsConfig.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: conf.client.tlsConfig.privateKey
+          value: ""
+      - setConfig:
+          name: conf.client.tlsConfig.certificateChain
+          value: []
+      - setConfig:
+          name: conf.client.tlsConfig.trustedCertificates
+          value: []
+  - toVersion: 16
+    actions:
+      - setConfig:
+          name: conf.missingValuesBehavior
+          value: "PASS_RECORD_ON"
+  - toVersion: 17
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.csvParser
+          value: LEGACY_PARSER
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityFieldSeparator
+          value: ${","}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityLineSeparator
+          value: ${"${str:unescapeJava('\\\\n')}"}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityEscape
+          value: ${"\\"}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityQuote
+          value: ${'"'}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityMaxColumns
+          value: 1000
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityMaxCharsPerColumn
+          value: 1000
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocitySkipEmptyLines
+          value: true
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityAllowComments
+          value: false
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityCommentMarker
+          value: ${"#"}
+  - toVersion: 18
+    actions:
+      - setConfig:
+          name: conf.responseTimeoutActionConfig.passRecord
+          value: false
+      - setConfig:
+          lookForName: conf.responseStatusActionConfigs
+          elseName: conf.responseStatusActionConfigs
+          elseValue: []
+      - iterateListConfig:
+          name: conf.responseStatusActionConfigs
+          actions:
+            - setConfig:
+                name: passRecord
+                value: false
+      - setConfig:
+          lookForName: conf.basic.maxWaitTime
+          ifValueMatches: 2000
+          name: conf.basic.maxWaitTime
+          value: 100000
+  - toVersion: 19
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.excelIncludeCellsWithEmptyValue
+          value: false
+  - toVersion: 20
+    actions:
+      - setConfig:
+          name: conf.singleRequestPerBatch
+          value: false
+      - setConfig:
+          name: conf.dataFormatRequest.dataFormat
+          value: "JSON"
+  - toVersion: 21
+    actions:
+      - setConfig:
+          name: conf.secureHeaders
+          value: []
+  - toVersion: 22
+    actions:
+      - setConfig:
+          name: conf.client.oauth2.jwtHeaders
+          value: ""
+      - setConfig:
+          name: conf.client.oauth2.useCustomAssertion
+          value: false
+  - toVersion: 23
+    actions:
+      - removeConfigs:
+          namePattern: conf.client.numThreads
+  - toVersion: 24
+    actions:
+      - setConfig:
+          name: conf.dataFormatRequest.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 25
+    actions:
+      - setConfig:
+          name: conf.dataFormatRequest.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: conf.dataFormatRequest.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"
+  - toVersion: 26
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.compressionLibrary
+          value: AUTODETECT

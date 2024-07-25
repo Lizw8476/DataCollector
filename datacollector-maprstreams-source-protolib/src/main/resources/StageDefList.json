@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_maprstreams_MapRStreamsDSource",
+	"type": "SOURCE",
+	"label": "MapR Streams Consumer",
+	"description": "Reads data from MapR Streams",
+	"version": 8,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["MapR", "Streams"],
+	"onlineHelpRefUrl": "index.html?contextID=task_bfz_gch_2v",
+	"icon": "mapr_es.png",
+	"connectionVerifierStage": false
+ }
+]

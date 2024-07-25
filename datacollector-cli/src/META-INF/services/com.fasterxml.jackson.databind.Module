@@ -1,0 +1,2 @@
+com.fasterxml.jackson.datatype.joda.JodaModule
+com.fasterxml.jackson.module.jaxb.JaxbAnnotationModule

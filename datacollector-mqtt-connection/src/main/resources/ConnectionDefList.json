@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_mqtt_connection_MqttConnection",
+	"type": "STREAMSETS_MQTT",
+	"label": "MQTT",
+	"description": "Connects to MQTT",
+	"version": 1
+ }
+]

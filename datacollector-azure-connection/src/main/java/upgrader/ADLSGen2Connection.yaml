@@ -1,0 +1,17 @@
+
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: endpointType
+          value: "ID"
+      - setConfig:
+          name: endpointURL
+          value: "https://login.microsoftonline.com/<tenant-id>/oauth2/token"

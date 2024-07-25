@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_connection_TeradataConnection",
+	"type": "STREAMSETS_TERADATA",
+	"label": "Teradata",
+	"description": "Connects to Teradata",
+	"version": 1
+ }
+]

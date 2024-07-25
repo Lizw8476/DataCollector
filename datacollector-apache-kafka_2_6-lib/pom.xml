@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2021 StreamSets Inc.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.streamsets</groupId>
+        <artifactId>streamsets-datacollector-apache-kafka-parent</artifactId>
+        <version>5.10.0</version>
+        <relativePath>../apache-kafka-parent</relativePath>
+    </parent>
+
+    <artifactId>streamsets-datacollector-apache-kafka_2_6-lib</artifactId>
+    <version>5.10.0</version>
+    <description>StreamSets Data Collector Apache Kafka 2.6 Lib</description>
+    <name>StreamSets Data Collector Apache Kafka 2.6 Lib</name>
+    <packaging>jar</packaging>
+
+    <properties>
+        <scala.version>2.13</scala.version>
+        <kafka.version>2.6.1</kafka.version>
+        <kafka.sdc.version>2_0</kafka.sdc.version>
+        <kafka.sdc.multisource.version>0_11</kafka.sdc.multisource.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.confluent</groupId>
+            <artifactId>kafka-avro-serializer</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.avro</groupId>
+            <artifactId>avro-mapred</artifactId>
+            <classifier>hadoop2</classifier>
+        </dependency>
+        <dependency>
+            <groupId>com.streamsets</groupId>
+            <artifactId>streamsets-datacollector-kafka_multisource-${kafka.sdc.multisource.version}-protolib</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.streamsets</groupId>
+            <artifactId>streamsets-datacollector-cluster-kafka-protolib</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.streamsets</groupId>
+            <artifactId>streamsets-datacollector-kafka_target-protolib</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <classifier>test</classifier>
+        </dependency>
+
+        <dependency>
+            <groupId>com.streamsets</groupId>
+            <artifactId>streamsets-datacollector-kafka_multisource-protolib</artifactId>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>

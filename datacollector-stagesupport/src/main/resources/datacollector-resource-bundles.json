@@ -1,0 +1,12 @@
+[
+  "com.streamsets.pipeline.stage.common.MissingValuesBehavior",
+  "com.streamsets.pipeline.lib.offset.OffsetError",
+  "com.streamsets.pipeline.config.PostProcessingOptions",
+  "com.streamsets.pipeline.lib.operation.UnsupportedOperationAction",
+  "com.streamsets.pipeline.lib.properties.EnumError",
+  "com.streamsets.pipeline.lib.util.CommonError",
+  "com.streamsets.pipeline.stage.common.MultipleValuesBehavior",
+  "com.streamsets.pipeline.stage.processor.scripting.ProcessingMode",
+  "com.streamsets.pipeline.support.service.ServiceErrors",
+  "com.streamsets.pipeline.stage.origin.lib.BasicErrors"
+]

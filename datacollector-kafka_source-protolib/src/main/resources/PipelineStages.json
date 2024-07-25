@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.kafka.KafkaDSource",
+  "com.streamsets.pipeline.lib.kafka.connection.KafkaConnectionVerifier"
+]

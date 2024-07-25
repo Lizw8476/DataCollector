@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.origin.maprjson.MapRJsonOriginDSource",
+  "com.streamsets.pipeline.stage.destination.mapr.MapRJsonDTarget"
+]

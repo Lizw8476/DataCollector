@@ -1,0 +1,361 @@
+package com.streamsets.pipeline.stage.destination.solr;
+
+import com.google.common.base.Joiner;
+import com.streamsets.pipeline.api.Batch;
+import com.streamsets.pipeline.api.ErrorCode;
+import com.streamsets.pipeline.api.Field;
+import com.streamsets.pipeline.api.Record;
+import com.streamsets.pipeline.api.Stage;
+import com.streamsets.pipeline.api.StageException;
+import com.streamsets.pipeline.api.Target;
+import com.streamsets.pipeline.api.Field.Type;
+import com.streamsets.pipeline.api.base.BaseTarget;
+import com.streamsets.pipeline.api.base.OnRecordErrorException;
+import com.streamsets.pipeline.lib.util.JsonUtil;
+import com.streamsets.pipeline.solr.api.Errors;
+import com.streamsets.pipeline.solr.api.SdcSolrTarget;
+import com.streamsets.pipeline.solr.api.SdcSolrTargetFactory;
+import com.streamsets.pipeline.solr.api.TargetFactorySettings;
+import com.streamsets.pipeline.stage.common.DefaultErrorRecordHandler;
+import com.streamsets.pipeline.stage.common.ErrorRecordHandler;
+import com.streamsets.pipeline.stage.processor.scripting.ProcessingMode;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class SolrTarget extends BaseTarget {
+   private static final Logger LOG = LoggerFactory.getLogger(SolrTarget.class);
+   private final SolrConfigBean conf;
+   private ErrorRecordHandler errorRecordHandler;
+   private SdcSolrTarget sdcSolrTarget;
+   private List requiredFieldNamesMap;
+   private List optionalFieldNamesMap;
+
+   public SolrTarget(SolrConfigBean conf) {
+      this.conf = conf;
+   }
+
+   protected Stage.ConfigIssue createSolrConfigIssue(String configName, ErrorCode errorMessage, Object... objects) {
+      return ((Target.Context)this.getContext()).createConfigIssue(Groups.SOLR.name(), configName, errorMessage, objects);
+   }
+
+   protected void validateRecordSolrFieldsPath(List issues) {
+      if (StringUtils.isBlank(this.conf.recordSolrFieldsPath)) {
+         issues.add(this.createSolrConfigIssue("conf.recordSolrFieldsPath", Errors.SOLR_11));
+      }
+
+   }
+
+   protected boolean inSingleNode() {
+      return SolrInstanceType.SINGLE_NODE.equals(this.conf.instanceType.getInstanceType());
+   }
+
+   protected boolean inCloud() {
+      return SolrInstanceType.SOLR_CLOUD.equals(this.conf.instanceType.getInstanceType());
+   }
+
+   protected boolean validateSolrURI(List issues) {
+      boolean solrInstanceInfo = true;
+      if ((this.conf.solrURI == null || this.conf.solrURI.isEmpty()) && this.inSingleNode()) {
+         solrInstanceInfo = false;
+         issues.add(this.createSolrConfigIssue("conf.solrURI", Errors.SOLR_00));
+      } else if ((this.conf.zookeeperConnect == null || this.conf.zookeeperConnect.isEmpty()) && this.inCloud()) {
+         solrInstanceInfo = false;
+         issues.add(this.createSolrConfigIssue("conf.zookeeperConnect", Errors.SOLR_01));
+      }
+
+      return solrInstanceInfo;
+   }
+
+   protected void validateFieldsNamesMap(List issues) {
+      if (this.conf.fieldNamesMap == null || this.conf.fieldNamesMap.isEmpty() && !this.conf.fieldsAlreadyMappedInRecord) {
+         issues.add(this.createSolrConfigIssue("conf.fieldNamesMap", Errors.SOLR_02));
+      }
+
+   }
+
+   protected void validateConnectionTimeout(List issues) {
+      if (this.conf.connectionTimeout < 0) {
+         issues.add(this.createSolrConfigIssue("conf.connectionTimeout", Errors.SOLR_14));
+      }
+
+   }
+
+   protected void validateSocketConnection(List issues) {
+      if (this.conf.socketTimeout < 0) {
+         issues.add(this.createSolrConfigIssue("conf.socketTimeout", Errors.SOLR_15));
+      }
+
+   }
+
+   protected boolean validateConfigs(List issues) {
+      this.validateRecordSolrFieldsPath(issues);
+      boolean solrInstanceInfo = this.validateSolrURI(issues);
+      this.validateFieldsNamesMap(issues);
+      this.validateConnectionTimeout(issues);
+      this.validateSocketConnection(issues);
+      return solrInstanceInfo;
+   }
+
+   protected List init() {
+      List issues = super.init();
+      this.errorRecordHandler = new DefaultErrorRecordHandler((Target.Context)this.getContext());
+      boolean solrInstanceInfo = this.validateConfigs(issues);
+      if (solrInstanceInfo) {
+         TargetFactorySettings settings = new TargetFactorySettings(this.conf.instanceType.toString(), this.conf.solrURI, this.conf.zookeeperConnect, this.conf.defaultCollection, this.conf.kerberosAuth, this.conf.skipValidation, this.conf.waitFlush, this.conf.waitSearcher, this.conf.softCommit, this.conf.ignoreOptionalFields, this.conf.connectionTimeout, this.conf.socketTimeout);
+         this.sdcSolrTarget = SdcSolrTargetFactory.create(settings).create();
+
+         try {
+            this.sdcSolrTarget.init();
+            this.requiredFieldNamesMap = this.filterAutogeneratedFieldNames(this.sdcSolrTarget.getRequiredFieldNamesMap());
+            if (!this.conf.ignoreOptionalFields) {
+               this.optionalFieldNamesMap = this.filterAutogeneratedFieldNames(this.sdcSolrTarget.getOptionalFieldNamesMap());
+            }
+
+            if (!this.conf.fieldsAlreadyMappedInRecord) {
+               List missingFields = this.checkMissingFields(this.conf.fieldNamesMap, this.requiredFieldNamesMap);
+               if (!missingFields.isEmpty()) {
+                  issues.add(this.createSolrConfigIssue("conf.fieldNamesMap", Errors.SOLR_12, Joiner.on(", ").join(missingFields)));
+               }
+
+               if (!this.conf.ignoreOptionalFields) {
+                  missingFields = this.checkMissingFields(this.conf.fieldNamesMap, this.optionalFieldNamesMap);
+                  if (!missingFields.isEmpty()) {
+                     issues.add(this.createSolrConfigIssue("conf.fieldNamesMap", Errors.SOLR_13, Joiner.on(", ").join(missingFields)));
+                  }
+               }
+            }
+         } catch (Exception var6) {
+            String configName = "conf.solrURI";
+            if (InstanceTypeOptions.SOLR_CLOUD.equals(this.conf.instanceType)) {
+               configName = "conf.zookeeperConnect";
+            }
+
+            issues.add(this.createSolrConfigIssue(configName, Errors.SOLR_03, var6.toString(), var6));
+         }
+      }
+
+      return issues;
+   }
+
+   public void write(Batch batch) throws StageException {
+      Iterator it = batch.getRecords();
+      List batchFieldMap = new ArrayList();
+      List recordsBackup = new ArrayList();
+      boolean atLeastOne = false;
+
+      while(it.hasNext()) {
+         atLeastOne = true;
+         Record record = (Record)it.next();
+         Map fieldMap = new HashMap();
+         boolean correctRecord = true;
+         if (this.conf.fieldsAlreadyMappedInRecord) {
+            try {
+               Field recordSolrFields = record.get(this.conf.recordSolrFieldsPath);
+               if (recordSolrFields == null) {
+                  correctRecord = false;
+                  this.handleError(record, Errors.SOLR_10, this.conf.recordSolrFieldsPath);
+                  record = null;
+               } else {
+                  Field.Type recordSolrFieldType = recordSolrFields.getType();
+                  Map recordFieldMap = null;
+                  if (recordSolrFieldType == Type.MAP) {
+                     recordFieldMap = recordSolrFields.getValueAsMap();
+                  } else if (recordSolrFieldType == Type.LIST_MAP) {
+                     recordFieldMap = recordSolrFields.getValueAsListMap();
+                  } else {
+                     correctRecord = false;
+                     this.handleError(record, Errors.SOLR_09, this.conf.recordSolrFieldsPath, recordSolrFields.getType().name());
+                  }
+
+                  if (correctRecord) {
+                     if (this.requiredFieldNamesMap != null && !this.requiredFieldNamesMap.isEmpty()) {
+                        correctRecord = this.checkRecordContainsSolrFields((Map)recordFieldMap, record, this.requiredFieldNamesMap, Errors.SOLR_07);
+                     }
+
+                     if (!this.conf.ignoreOptionalFields && this.optionalFieldNamesMap != null && !this.optionalFieldNamesMap.isEmpty()) {
+                        correctRecord = this.checkRecordContainsSolrFields((Map)recordFieldMap, record, this.optionalFieldNamesMap, Errors.SOLR_08);
+                     }
+
+                     if (correctRecord) {
+                        Iterator var24 = ((Map)recordFieldMap).entrySet().iterator();
+
+                        while(var24.hasNext()) {
+                           Map.Entry recordFieldMapEntry = (Map.Entry)var24.next();
+                           fieldMap.put((String)recordFieldMapEntry.getKey(), JsonUtil.fieldToJsonObject(record, (Field)recordFieldMapEntry.getValue()));
+                        }
+                     }
+                  }
+
+                  if (!correctRecord) {
+                     record = null;
+                  }
+               }
+            } catch (OnRecordErrorException var17) {
+               this.errorRecordHandler.onError(var17);
+               record = null;
+            }
+         } else {
+            try {
+               Set missingFields = new HashSet();
+               Iterator var10 = this.conf.fieldNamesMap.iterator();
+
+               label124:
+               while(true) {
+                  while(true) {
+                     SolrFieldMappingConfig fieldMapping;
+                     label116:
+                     do {
+                        while(var10.hasNext()) {
+                           fieldMapping = (SolrFieldMappingConfig)var10.next();
+                           Field field = record.get(fieldMapping.field);
+                           if (field == null) {
+                              continue label116;
+                           }
+
+                           fieldMap.put(fieldMapping.solrFieldName, JsonUtil.fieldToJsonObject(record, field));
+                        }
+
+                        if (!missingFields.isEmpty()) {
+                           String errorParams = Joiner.on(",").join(missingFields);
+                           this.handleError(record, Errors.SOLR_06, errorParams);
+                           record = null;
+                        }
+                        break label124;
+                     } while(this.conf.autogeneratedFields != null && this.conf.autogeneratedFields.contains(fieldMapping.solrFieldName));
+
+                     if (this.requiredFieldNamesMap != null && this.requiredFieldNamesMap.contains(fieldMapping.solrFieldName)) {
+                        missingFields.add(fieldMapping.solrFieldName);
+                     } else if (!this.conf.ignoreOptionalFields) {
+                        missingFields.add(fieldMapping.solrFieldName);
+                     }
+                  }
+               }
+            } catch (OnRecordErrorException var18) {
+               this.errorRecordHandler.onError(var18);
+               record = null;
+            }
+         }
+
+         if (record != null) {
+            try {
+               if (ProcessingMode.BATCH.equals(this.conf.indexingMode)) {
+                  batchFieldMap.add(fieldMap);
+                  recordsBackup.add(record);
+               } else {
+                  this.sdcSolrTarget.add(fieldMap);
+               }
+            } catch (StageException var16) {
+               this.sendOnRecordErrorExceptionToHandler(record, Errors.SOLR_04, var16);
+            }
+         }
+      }
+
+      if (atLeastOne) {
+         try {
+            if (ProcessingMode.BATCH.equals(this.conf.indexingMode)) {
+               this.sdcSolrTarget.add(batchFieldMap);
+            }
+
+            this.sdcSolrTarget.commit();
+         } catch (StageException var15) {
+            StageException ex = var15;
+
+            try {
+               this.errorRecordHandler.onError(recordsBackup, ex);
+            } catch (StageException var14) {
+               this.errorRecordHandler.onError(recordsBackup, var14);
+            }
+         }
+      }
+
+   }
+
+   public void destroy() {
+      if (this.sdcSolrTarget != null) {
+         try {
+            this.sdcSolrTarget.destroy();
+         } catch (Exception var2) {
+            LOG.error(var2.toString());
+         }
+      }
+
+      super.destroy();
+   }
+
+   private boolean checkRecordContainsSolrFields(Map recordFieldMap, Record record, List solrFieldsMap, Errors errorToThrow) throws StageException {
+      List fieldsFound = new ArrayList();
+      recordFieldMap.keySet().forEach((recordFieldKey) -> {
+         if (solrFieldsMap.contains(recordFieldKey)) {
+            fieldsFound.add(recordFieldKey);
+         }
+
+      });
+      if (solrFieldsMap.size() != fieldsFound.size()) {
+         Set missingFields = new HashSet();
+         solrFieldsMap.forEach((requiredField) -> {
+            if (!fieldsFound.contains(requiredField)) {
+               missingFields.add(requiredField);
+            }
+
+         });
+         this.handleError(record, errorToThrow, Joiner.on(",").join(missingFields));
+         return false;
+      } else {
+         return true;
+      }
+   }
+
+   private List filterAutogeneratedFieldNames(List fieldNames) {
+      List result = new ArrayList();
+      fieldNames.forEach((name) -> {
+         if (!this.conf.autogeneratedFields.contains(name)) {
+            result.add(name);
+         }
+
+      });
+      return result;
+   }
+
+   private List checkMissingFields(List mappings, List solrFields) {
+      List missingFields = new ArrayList(solrFields);
+      Iterator var4 = mappings.iterator();
+
+      while(var4.hasNext()) {
+         SolrFieldMappingConfig map = (SolrFieldMappingConfig)var4.next();
+         missingFields.remove(map.solrFieldName);
+      }
+
+      return missingFields;
+   }
+
+   private void handleError(Record record, Errors errorTemplate, String errorMessage) throws StageException {
+      this.handleError(record, errorTemplate, errorMessage);
+   }
+
+   private void handleError(Record record, Errors errorTemplate, String... errorArguments) throws StageException {
+      switch (this.conf.missingFieldAction) {
+         case DISCARD:
+            LOG.debug(errorTemplate.getMessage(), errorArguments);
+            return;
+         case STOP_PIPELINE:
+            throw new StageException(errorTemplate, errorArguments);
+         case TO_ERROR:
+            throw new OnRecordErrorException(record, errorTemplate, errorArguments);
+         default:
+            LOG.debug("Sending record to error due to unknown operation {}", this.conf.missingFieldAction);
+            throw new OnRecordErrorException(record, errorTemplate, errorArguments);
+      }
+   }
+
+   private void sendOnRecordErrorExceptionToHandler(Record record, Errors error, StageException ex) throws StageException {
+      this.errorRecordHandler.onError(new OnRecordErrorException(record, error, new Object[]{record.getHeader().getSourceId(), ex.toString(), ex}));
+   }
+}

@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_maprstreams_MultiMapRStreamsDSource",
+	"type": "SOURCE",
+	"label": "MapR Multitopic Streams Consumer",
+	"description": "Reads data from multiple topics of a MapR streams",
+	"version": 13,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["MapR", "Multitopic", "Streams"],
+	"onlineHelpRefUrl": "index.html?contextID=task_pkc_lww_lbb",
+	"icon": "mapr_es.png",
+	"connectionVerifierStage": false
+ }
+]

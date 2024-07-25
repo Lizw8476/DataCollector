@@ -1,0 +1,122 @@
+#
+# Copyright (c) 2022 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: config.data.allowQuotedNewLines
+          value: false
+  - toVersion: 3
+    actions:
+      - setConfig:
+          lookForName: config.destinationConfig.tableAutoCreate
+          ifValueMatches: true
+          name: config.data.dataDriftEnabled
+          value: true
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: config.data.pkLocation
+          value: TABLE
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: config.destinationConfig.purgeDataFile
+          newNamePattern: config.gcsStage.purgeDataFile
+  - toVersion: 6
+    actions:
+      # csv
+      - renameConfig:
+          oldNamePattern: config.data.trimSpaces
+          newNamePattern: config.data.csvFileFormatConfig.trimSpaces
+      - renameConfig:
+          oldNamePattern: config.data.nullValue
+          newNamePattern: config.data.stringSerializableFileFormatConfig.nullValue
+      - renameConfig:
+          oldNamePattern: config.data.replaceNewLines
+          newNamePattern: config.data.stringSerializableFileFormatConfig.replaceNewLines
+      - renameConfig:
+          oldNamePattern: config.data.newLineReplacement
+          newNamePattern: config.data.stringSerializableFileFormatConfig.newLineReplacement
+      - renameConfig:
+          oldNamePattern: config.data.allowQuotedNewLines
+          newNamePattern: config.data.csvFileFormatConfig.allowQuotedNewLines
+      - renameConfig:
+          oldNamePattern: config.data.columnSeparator
+          newNamePattern: config.data.csvFileFormatConfig.columnSeparator
+      - renameConfig:
+          oldNamePattern: config.data.quotingMode
+          newNamePattern: config.data.csvFileFormatConfig.quotingMode
+      - renameConfig:
+          oldNamePattern: config.data.quoteChar
+          newNamePattern: config.data.csvFileFormatConfig.quoteChar
+      - renameConfig:
+          oldNamePattern: config.data.escapeChar
+          newNamePattern: config.data.csvFileFormatConfig.escapeChar
+      # parquet
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSource
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSource
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.nullableFields
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.nullableFields
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.schemaSubject
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.schemaSubject
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.compressionCodec
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.compressionCodec
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.formatVersion
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.formatVersion
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.rowGroupSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.rowGroupSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.pageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.pageSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.maxPaddingSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.maxPaddingSize
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryEncoding
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryEncoding
+      - renameConfig:
+          oldNamePattern: config.data.parquetConfig.parquetFormatConfig.dictionaryPageSize
+          newNamePattern: config.data.parquetFileFormatConfig.parquetFormatConfig.dictionaryPageSize
+      # avro
+      - renameConfig:
+          oldNamePattern: config.data.avroSchemaSource
+          newNamePattern: config.data.avroFileFormatConfig.avroSchemaSource
+      - renameConfig:
+          oldNamePattern: config.data.avroSchema
+          newNamePattern: config.data.avroFileFormatConfig.avroSchema
+      - renameConfig:
+          oldNamePattern: config.data.isAvroNullableFieldsConfig
+          newNamePattern: config.data.avroFileFormatConfig.isAvroNullableFieldsConfig
+      - renameConfig:
+          oldNamePattern: config.data.isAvroDefaultNullableConfig
+          newNamePattern: config.data.avroFileFormatConfig.isAvroDefaultNullableConfig
+      - renameConfig:
+          oldNamePattern: config.data.avroDefaultTypes
+          newNamePattern: config.data.avroFileFormatConfig.avroDefaultTypes
+      - renameConfig:
+          oldNamePattern: config.data.avroExpandTypes
+          newNamePattern: config.data.avroFileFormatConfig.avroExpandTypes
+      - renameConfig:
+          oldNamePattern: config.data.precisionAttribute
+          newNamePattern: config.data.avroFileFormatConfig.precisionAttribute
+      - renameConfig:
+          oldNamePattern: config.data.scaleAttribute
+          newNamePattern: config.data.avroFileFormatConfig.scaleAttribute
+      - renameConfig:
+          oldNamePattern: config.data.defaultPrecision
+          newNamePattern: config.data.avroFileFormatConfig.defaultPrecision
+      - renameConfig:
+          oldNamePattern: config.data.defaultScale
+          newNamePattern: config.data.avroFileFormatConfig.defaultScale

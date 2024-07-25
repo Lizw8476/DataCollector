@@ -1,0 +1,56 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 4
+    actions:
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.connectionString
+          newNamePattern: hikariConfigBean.connection.connectionString
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.useCredentials
+          newNamePattern: hikariConfigBean.connection.useCredentials
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.username
+          newNamePattern: hikariConfigBean.connection.username
+      - renameConfig:
+          oldNamePattern: hikariConfigBean.password
+          newNamePattern: hikariConfigBean.connection.password
+  - toVersion: 5
+    actions:
+      - renameConfig:
+          oldNamePattern: schema
+          newNamePattern: jdbcTeeProcessorConfigBean.schema
+      - renameConfig:
+          oldNamePattern: tableNameTemplate
+          newNamePattern: jdbcTeeProcessorConfigBean.tableNameTemplate
+      - renameConfig:
+          oldNamePattern: customMappings
+          newNamePattern: jdbcTeeProcessorConfigBean.customMappings
+      - renameConfig:
+          oldNamePattern: generatedColumnMappings
+          newNamePattern: jdbcTeeProcessorConfigBean.generatedColumnMappings
+      - renameConfig:
+          oldNamePattern: encloseTableName
+          newNamePattern: jdbcTeeProcessorConfigBean.encloseTableName
+      - renameConfig:
+          oldNamePattern: changeLogFormat
+          newNamePattern: jdbcTeeProcessorConfigBean.changeLogFormat
+      - renameConfig:
+          oldNamePattern: defaultOperation
+          newNamePattern: jdbcTeeProcessorConfigBean.defaultOperation
+      - renameConfig:
+          oldNamePattern: unsupportedAction
+          newNamePattern: jdbcTeeProcessorConfigBean.unsupportedAction
+      - renameConfig:
+          oldNamePattern: useMultiRowOp
+          newNamePattern: jdbcTeeProcessorConfigBean.useMultiRowOp
+      - renameConfig:
+          oldNamePattern: maxPrepStmtParameters
+          newNamePattern: jdbcTeeProcessorConfigBean.maxPrepStmtParameters
+      - renameConfig:
+          oldNamePattern: rollbackOnError
+          newNamePattern: jdbcTeeProcessorConfigBean.rollbackOnError

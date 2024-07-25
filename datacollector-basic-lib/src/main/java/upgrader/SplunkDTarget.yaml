@@ -1,0 +1,39 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          name: configs.tlsConfigBean.useRemoteKeyStore
+          value: false
+      - setConfig:
+          name: configs.tlsConfigBean.privateKey
+          value: ""
+      - setConfig:
+          name: configs.tlsConfigBean.certificateChain
+          value: []
+      - setConfig:
+          name: configs.tlsConfigBean.trustedCertificates
+          value: []
+  - toVersion: 3
+    actions:
+      - setConfig:
+          name: conf.client.headers
+          value: []
+  - toVersion: 4
+    actions:
+      - setConfig:
+          name: httpConf.dataGeneratorFormatConfig.csvCustomSeparator
+          value: "\r\n"
+  - toVersion: 5
+    actions:
+      - setConfig:
+          name: httpConf.dataGeneratorFormatConfig.multiCharacterFieldDelimiter
+          value: "||"
+      - setConfig:
+          name: httpConf.dataGeneratorFormatConfig.multiCharacterLineDelimiter
+          value: "\n"

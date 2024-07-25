@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_kafka_KafkaDTarget",
+	"type": "TARGET",
+	"label": "Kafka Producer",
+	"description": "Writes data to Kafka",
+	"version": 13,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_q4d_4yl_zq",
+	"icon": "kafka.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_kafka_ToErrorKafkaDTarget",
+	"type": "TARGET",
+	"label": "Write to Kafka",
+	"description": "Writes records to Kafka as SDC Records",
+	"version": 13,
+	"statsAggregatorStage": false,
+	"errorStage": true,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=concept_kgc_l4y_5r",
+	"icon": "",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_kafka_StatsKafkaDTarget",
+	"type": "TARGET",
+	"label": "Write to Kafka",
+	"description": "Writes Pipeline Statistic records to Kafka",
+	"version": 6,
+	"statsAggregatorStage": true,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": false
+ }
+]

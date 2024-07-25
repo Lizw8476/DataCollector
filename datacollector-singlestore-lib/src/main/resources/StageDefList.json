@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_singlestore_SingleStoreDTarget",
+	"type": "TARGET",
+	"label": "SingleStore",
+	"description": "Insert, update, delete and load data to a SingleStore destination",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_xvw_xjj_twb",
+	"icon": "singlestore.png",
+	"connectionVerifierStage": false
+ }
+]

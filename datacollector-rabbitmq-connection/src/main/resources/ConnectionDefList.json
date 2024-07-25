@@ -1,0 +1,9 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_connection_rabbitmq_RabbitConnection",
+	"type": "STREAMSETS_RABBITMQ",
+	"label": "RabbitMQ",
+	"description": "Connects to RabbitMQ",
+	"version": 1
+ }
+]

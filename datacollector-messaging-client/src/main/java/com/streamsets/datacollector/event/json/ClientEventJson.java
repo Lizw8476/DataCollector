@@ -1,0 +1,93 @@
+package com.streamsets.datacollector.event.json;
+
+import com.google.common.base.Joiner;
+import com.streamsets.pipeline.api.impl.Utils;
+import java.util.Collections;
+import java.util.List;
+
+public class ClientEventJson {
+   private String eventId;
+   private List<String> destinations;
+   private boolean requiresAck;
+   private boolean isAckEvent;
+   private int eventTypeId;
+   private String payload;
+   private String orgId;
+
+   public String getEventId() {
+      return this.eventId;
+   }
+
+   public void setEventId(String eventId) {
+      this.eventId = eventId;
+   }
+
+   public List<String> getDestinations() {
+      return this.destinations;
+   }
+
+   public void setDestinations(List<String> destinations) {
+      this.destinations = destinations;
+   }
+
+   public boolean isRequiresAck() {
+      return this.requiresAck;
+   }
+
+   public void setRequiresAck(boolean requiresAck) {
+      this.requiresAck = requiresAck;
+   }
+
+   public boolean isAckEvent() {
+      return this.isAckEvent;
+   }
+
+   public void setAckEvent(boolean isAckEvent) {
+      this.isAckEvent = isAckEvent;
+   }
+
+   public int getEventTypeId() {
+      return this.eventTypeId;
+   }
+
+   public void setEventTypeId(int eventTypeId) {
+      this.eventTypeId = eventTypeId;
+   }
+
+   public String getPayload() {
+      return this.payload;
+   }
+
+   public void setPayload(String payload) {
+      this.payload = payload;
+   }
+
+   public String getOrgId() {
+      return this.orgId;
+   }
+
+   public void setOrgId(String orgId) {
+      this.orgId = orgId;
+   }
+
+   public int hashCode() {
+      return this.eventId.hashCode();
+   }
+
+   public boolean equals(Object obj) {
+      if (obj == null) {
+         return false;
+      } else if (this == obj) {
+         return true;
+      } else if (obj instanceof ClientEventJson) {
+         ClientEventJson other = (ClientEventJson)obj;
+         return this.eventId.equals(other.getEventId());
+      } else {
+         return false;
+      }
+   }
+
+   public String toString() {
+      return Utils.format("{ EventId: {}, destinations: {}, requiresAck: {}, isAckEvent: {}, eventTypeId: {}, orgId: {} }", new Object[]{this.eventId, Joiner.on(" ").join(this.destinations != null ? this.destinations : Collections.emptyList()), Boolean.toString(this.requiresAck), Boolean.toString(this.isAckEvent), Integer.toString(this.eventTypeId), this.orgId});
+   }
+}

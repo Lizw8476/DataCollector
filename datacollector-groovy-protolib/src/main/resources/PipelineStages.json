@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.groovy.GroovyDProcessor",
+  "com.streamsets.pipeline.stage.origin.groovy.GroovyDSource"
+]

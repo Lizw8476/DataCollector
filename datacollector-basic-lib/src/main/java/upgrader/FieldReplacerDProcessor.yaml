@@ -1,0 +1,22 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+# No upgrade rules defined
+upgrades:
+  - toVersion: 2
+    actions:
+      - setConfig:
+          lookForName: conf.onStagePreConditionFailure
+          ifValueMatches: "CONTINUE"
+          name: conf.nonExistingFieldHandling
+          value: "ADD_FIELD"
+      - setConfig:
+          lookForName: conf.onStagePreConditionFailure
+          ifValueMatches: "TO_ERROR"
+          name: conf.nonExistingFieldHandling
+          value: "TO_ERROR"
+      - removeConfigs:
+          namePattern: conf.onStagePreConditionFailure

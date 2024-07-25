@@ -1,0 +1,13 @@
+[
+  "com.streamsets.pipeline.stage.origin.kinesis.Groups",
+  "com.streamsets.pipeline.stage.destination.kinesis.KinesisDTarget",
+  "com.streamsets.pipeline.stage.destination.kinesis.PartitionStrategy",
+  "com.streamsets.pipeline.stage.destination.kinesis.StatsKinesisDTarget",
+  "com.streamsets.pipeline.stage.destination.kinesis.Groups",
+  "com.streamsets.pipeline.stage.destination.kinesis.ToErrorKinesisDTarget",
+  "com.streamsets.pipeline.stage.origin.kinesis.KinesisDSource",
+  "com.streamsets.pipeline.stage.lib.kinesis.Errors",
+  "com.streamsets.pipeline.stage.destination.kinesis.FirehoseDestinationType",
+  "com.streamsets.pipeline.stage.destination.kinesis.FirehoseDTarget",
+  "com.streamsets.pipeline.stage.destination.kinesis.FirehoseGroups"
+]

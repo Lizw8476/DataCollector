@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_origin_omniture_OmnitureDSource",
+	"type": "SOURCE",
+	"label": "Omniture",
+	"description": "Retrieves Omniture reports via the REST API.",
+	"version": 2,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": true,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_of4_wpw_1s",
+	"icon": "omniture_icon.png",
+	"connectionVerifierStage": false
+ }
+]

@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.stage.processor.jython.JythonDProcessor",
+  "com.streamsets.pipeline.stage.processor.jython.Groups",
+  "com.streamsets.pipeline.stage.origin.jython.JythonDSource"
+]

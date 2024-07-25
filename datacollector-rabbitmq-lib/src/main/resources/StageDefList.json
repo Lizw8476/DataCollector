@@ -1,0 +1,44 @@
+[
+ {
+	"name": "com_streamsets_pipeline_lib_rabbitmq_connection_RabbitConnectionVerifier",
+	"type": "SOURCE",
+	"label": "RabbitMQ Connection Verifier",
+	"description": "Verifies connections for RabbitMQ",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "",
+	"icon": "",
+	"connectionVerifierStage": true
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_origin_rabbitmq_RabbitDSource",
+	"type": "SOURCE",
+	"label": "RabbitMQ Consumer",
+	"description": "Reads data from a RabbitMQ source.",
+	"version": 9,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": ["Rabbit", "RabbitMQ", "MQ"],
+	"onlineHelpRefUrl": "index.html?contextID=task_hrz_mq1_h5",
+	"icon": "rabbitmq.png",
+	"connectionVerifierStage": false
+ },
+ {
+	"name": "com_streamsets_pipeline_stage_destination_rabbitmq_RabbitDTarget",
+	"type": "TARGET",
+	"label": "RabbitMQ Producer",
+	"description": "Writes data to RabbitMQ",
+	"version": 8,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_rwy_wn5_2v",
+	"icon": "rabbitmq.png",
+	"connectionVerifierStage": false
+ }
+]

@@ -1,0 +1,69 @@
+#
+# Copyright (c) 2021 StreamSets Inc.
+#
+
+upgraderVersion: 1
+
+upgrades:
+  - toVersion: 11
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.preserveRootElement
+          value: false
+  - toVersion: 12
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.csvParser
+          value: LEGACY_PARSER
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityFieldSeparator
+          value: ${","}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityLineSeparator
+          value: ${"${str:unescapeJava('\\\\n')}"}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityEscape
+          value: ${"\\"}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityQuote
+          value: ${'"'}
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityMaxColumns
+          value: 1000
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityMaxCharsPerColumn
+          value: 1000
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocitySkipEmptyLines
+          value: true
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityAllowComments
+          value: false
+      - setConfig:
+          name: conf.dataFormatConfig.csvUnivocityCommentMarker
+          value: ${"#"}
+  - toVersion: 13
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.excelIncludeCellsWithEmptyValue
+          value: false
+  - toVersion: 14
+    actions:
+      - setConfig:
+          name: conf.ignoreTmpFiles
+          value: false
+  - toVersion: 15
+    actions:
+      - setConfig:
+          name: conf.dataFormatConfig.compressionLibrary
+          value: AUTODETECT
+  - toVersion: 16
+    actions:
+      - setConfig:
+          name: conf.fileProcessingDelay
+          value: 0
+  - toVersion: 17
+    actions:
+      - setConfig:
+          name: conf.maxTotalSpoolFiles
+          value: -1

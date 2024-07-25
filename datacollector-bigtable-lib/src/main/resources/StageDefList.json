@@ -1,0 +1,16 @@
+[
+ {
+	"name": "com_streamsets_pipeline_stage_destination_bigtable_BigtableDTarget",
+	"type": "TARGET",
+	"label": "Google Bigtable",
+	"description": "Writes data to Google Cloud Bigtable",
+	"version": 1,
+	"statsAggregatorStage": false,
+	"errorStage": false,
+	"beta": false,
+	"tags": [],
+	"onlineHelpRefUrl": "index.html?contextID=task_op4_zmq_tx",
+	"icon": "bigtable.png",
+	"connectionVerifierStage": false
+ }
+]

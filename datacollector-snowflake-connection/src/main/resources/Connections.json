@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.lib.connection.snowpipe.SnowpipeConnection",
+  "com.streamsets.pipeline.lib.connection.snowflake.SnowflakeConnection"
+]

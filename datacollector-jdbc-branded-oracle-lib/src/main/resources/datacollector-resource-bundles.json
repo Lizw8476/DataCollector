@@ -1,0 +1,10 @@
+[
+  "com.streamsets.pipeline.stage.config.OracleSSLModeChooserValues",
+  "com.streamsets.pipeline.stage.config.OracleBrandedGroups",
+  "com.streamsets.pipeline.stage.origin.jdbc.OracleDSource",
+  "com.streamsets.pipeline.stage.processor.tee.OracleTeeDProcessor",
+  "com.streamsets.pipeline.stage.config.Errors",
+  "com.streamsets.pipeline.stage.origin.jdbc.table.OracleMultitableDSource",
+  "com.streamsets.pipeline.stage.processor.lookup.OracleLookupDProcessor",
+  "com.streamsets.pipeline.stage.destination.OracleDTarget"
+]

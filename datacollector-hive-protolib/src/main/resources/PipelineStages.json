@@ -1,0 +1,7 @@
+[
+  "com.streamsets.pipeline.stage.destination.hive.queryexecutor.HiveQueryDExecutor",
+  "com.streamsets.pipeline.stage.lib.hive.HiveConnectionVerifier",
+  "com.streamsets.pipeline.stage.destination.hive.HiveMetastoreDTarget",
+  "com.streamsets.pipeline.stage.processor.hive.HiveMetadataDProcessor",
+  "com.streamsets.pipeline.stage.destination.hive.HiveDTarget"
+]

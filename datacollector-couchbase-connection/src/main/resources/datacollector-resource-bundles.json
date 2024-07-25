@@ -1,0 +1,5 @@
+[
+  "com.streamsets.pipeline.lib.connection.couchbase.AuthenticationType",
+  "com.streamsets.pipeline.lib.connection.couchbase.Groups",
+  "com.streamsets.pipeline.lib.connection.couchbase.EnvDataType"
+]

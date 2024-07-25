@@ -1,0 +1,23 @@
+[
+  "com.streamsets.pipeline.lib.startPipeline.PipelineIdType",
+  "com.streamsets.pipeline.lib.startJob.InstanceNameSuffix",
+  "com.streamsets.pipeline.lib.ControlHubErrors",
+  "com.streamsets.pipeline.lib.startPipeline.StartPipelineErrors",
+  "com.streamsets.pipeline.lib.startJob.StartJobErrors",
+  "com.streamsets.pipeline.stage.processor.controlHub.HttpMethod",
+  "com.streamsets.pipeline.lib.startJob.SearchMode",
+  "com.streamsets.pipeline.lib.startJob.JobIdType",
+  "com.streamsets.pipeline.stage.processor.waitForPipelineCompletion.WaitForPipelineCompletionDProcessor",
+  "com.streamsets.pipeline.stage.origin.scheduler.Errors",
+  "com.streamsets.pipeline.stage.processor.waitForJobCompletion.WaitForJobCompletionDProcessor",
+  "com.streamsets.pipeline.stage.processor.startJob.StartJobDProcessor",
+  "com.streamsets.pipeline.stage.origin.scheduler.SchedulerDPushSource",
+  "com.streamsets.pipeline.stage.processor.controlHub.ControlHubApiErrors",
+  "com.streamsets.pipeline.stage.processor.controlHub.Groups",
+  "com.streamsets.pipeline.stage.processor.controlHub.ControlHubApiDProcessor",
+  "com.streamsets.pipeline.lib.ControlHubMessages",
+  "com.streamsets.pipeline.stage.origin.scheduler.Groups",
+  "com.streamsets.pipeline.stage.processor.startPipeline.StartPipelineDProcessor",
+  "com.streamsets.pipeline.stage.origin.startJob.StartJobDSource",
+  "com.streamsets.pipeline.stage.origin.startPipeline.StartPipelineDSource"
+]

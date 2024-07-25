@@ -1,0 +1,4 @@
+[
+  "com.streamsets.pipeline.stage.processor.spark.SparkDProcessor",
+  "com.streamsets.pipeline.stage.processor.spark.SparkProcessorConfigBean"
+]
