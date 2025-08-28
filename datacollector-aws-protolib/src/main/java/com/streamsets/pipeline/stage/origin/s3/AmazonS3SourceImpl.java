@@ -27,8 +27,8 @@ public class AmazonS3SourceImpl extends AbstractAmazonS3Source implements Amazon
    private AtomicLong noMoreDataRecordCount = new AtomicLong();
    private AtomicLong noMoreDataErrorCount = new AtomicLong();
    private AtomicLong noMoreDataFileCount = new AtomicLong();
-   private Map fileFinishedRecordCount = new HashMap();
-   private Map fileFinishedErrorCount = new HashMap();
+   private Map<String, Long> fileFinishedRecordCount = new HashMap<>();
+   private Map<String, Long> fileFinishedErrorCount = new HashMap<>();
    private PushSource.Context context;
 
    AmazonS3SourceImpl(S3ConfigBean s3ConfigBean) {

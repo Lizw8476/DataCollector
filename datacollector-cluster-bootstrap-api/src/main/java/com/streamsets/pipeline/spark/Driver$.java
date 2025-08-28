@@ -10,25 +10,26 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Map;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.apache.spark.api.java.JavaRDD;
 import org.apache.spark.rdd.RDD;
 import org.apache.spark.streaming.dstream.DStream;
-import scala.Function1;
-import scala.Serializable;
-import scala.Tuple2;
+import scala.*;
 import scala.collection.Iterator;
+import scala.collection.JavaConverters;
 import scala.collection.TraversableOnce;
+import scala.collection.immutable.Nil;
 import scala.collection.mutable.ArrayBuffer;
 import scala.collection.mutable.Queue;
 import scala.math.Ordering;
 import scala.reflect.ClassTag;
-import scala.reflect.ClassTag.;
+import scala.reflect.ClassTag$;
 import scala.runtime.BoxedUnit;
 import scala.runtime.BoxesRunTime;
 import scala.runtime.IntRef;
 import scala.runtime.ObjectRef;
 
 public final class Driver$ {
-   public static final Driver$ MODULE$;
+   public static final Driver$ MODULE$ = null;
    private final ArrayBuffer transformers;
    private Queue previousIncomingData;
    private Queue com$streamsets$pipeline$spark$Driver$$previousGeneratedRDDs;
@@ -171,7 +172,7 @@ public final class Driver$ {
 
             public final Iterator apply(Iterator iterator) {
                Driver$.MODULE$.initialize();
-               List batch = (List)scala.collection.JavaConverters..MODULE$.seqAsJavaListConverter(iterator.map(new Serializable(this) {
+               List batch = (List) JavaConverters..MODULE$.seqAsJavaListConverter(iterator.map(new Serializable(this) {
                   public static final long serialVersionUID = 0L;
 
                   public final Map.Entry apply(Tuple2 pair) {
@@ -179,7 +180,7 @@ public final class Driver$ {
                      return new Pair(key, pair._2());
                   }
                }).toList()).asJava();
-               return (Iterator)scala.collection.JavaConverters..MODULE$.asScalaIteratorConverter(ClusterFunctionProvider.getClusterFunction().startBatch(batch)).asScala();
+               return (Iterator) JavaConverters..MODULE$.asScalaIteratorConverter(ClusterFunctionProvider.getClusterFunction().startBatch(batch)).asScala();
             }
          }, incoming.mapPartitions$default$2(), .MODULE$.apply(Record.class)));
          this.com$streamsets$pipeline$spark$Driver$$previousGeneratedRDDs().$plus$eq((RDD)nextResult.elem);
@@ -191,7 +192,7 @@ public final class Driver$ {
             public final IntRef id$1;
 
             public final void apply(SparkTransformer transformer) {
-               TransformResult result = transformer.transform(org.apache.spark.api.java.JavaRDD..MODULE$.fromRDD((RDD)this.nextResult$1.elem, .MODULE$.apply(Record.class)));
+               TransformResult result = transformer.transform(JavaRDD..MODULE$.fromRDD((RDD)this.nextResult$1.elem, .MODULE$.apply(Record.class)));
                Driver$.MODULE$.com$streamsets$pipeline$spark$Driver$$repartition$1(result.getErrors().rdd(), .MODULE$.apply(Tuple2.class)).foreachPartition(new Serializable(this) {
                   public static final long serialVersionUID = 0L;
                   // $FF: synthetic field
@@ -208,7 +209,7 @@ public final class Driver$ {
                            return record;
                         }
                      });
-                     ClusterFunctionProvider.getClusterFunction().writeErrorRecords((java.util.Iterator)scala.collection.JavaConverters..MODULE$.asJavaIteratorConverter(errors).asJava(), this.$outer.id$1.elem);
+                     ClusterFunctionProvider.getClusterFunction().writeErrorRecords((java.util.Iterator) JavaConverters..MODULE$.asJavaIteratorConverter(errors).asJava(), this.$outer.id$1.elem);
                   }
 
                   public {
@@ -228,8 +229,8 @@ public final class Driver$ {
 
                   public final Iterator apply(Iterator batch) {
                      Driver$.MODULE$.initialize();
-                     java.util.Iterator batchToForward = (java.util.Iterator)scala.collection.JavaConverters..MODULE$.asJavaIteratorConverter(batch).asJava();
-                     return (Iterator)scala.collection.JavaConverters..MODULE$.asScalaIteratorConverter(ClusterFunctionProvider.getClusterFunction().forwardTransformedBatch(batchToForward, this.$outer.id$1.elem)).asScala();
+                     java.util.Iterator batchToForward = (java.util.Iterator) JavaConverters..MODULE$.asJavaIteratorConverter(batch).asJava();
+                     return (Iterator) JavaConverters..MODULE$.asScalaIteratorConverter(ClusterFunctionProvider.getClusterFunction().forwardTransformedBatch(batchToForward, this.$outer.id$1.elem)).asScala();
                   }
 
                   public {
@@ -265,7 +266,7 @@ public final class Driver$ {
    public final RDD com$streamsets$pipeline$spark$Driver$$repartition$1(RDD rdd, ClassTag evidence$1) {
       RDD var10000;
       if (rdd.partitions().length > this.partitionCount()) {
-         var10000 = org.apache.spark.api.java.JavaRDD..MODULE$.fromRDD(rdd, evidence$1).coalesce(this.partitionCount()).rdd();
+         var10000 = JavaRDD..MODULE$.fromRDD(rdd, evidence$1).coalesce(this.partitionCount()).rdd();
       } else if (rdd.partitions().length < this.partitionCount()) {
          int x$5 = this.partitionCount();
          Ordering x$6 = rdd.repartition$default$2(x$5);
@@ -279,9 +280,9 @@ public final class Driver$ {
 
    private Driver$() {
       MODULE$ = this;
-      this.transformers = (ArrayBuffer)scala.collection.mutable.ArrayBuffer..MODULE$.apply(scala.collection.immutable.Nil..MODULE$);
-      this.previousIncomingData = (Queue)scala.collection.mutable.Queue..MODULE$.apply(scala.collection.immutable.Nil..MODULE$);
-      this.com$streamsets$pipeline$spark$Driver$$previousGeneratedRDDs = (Queue)scala.collection.mutable.Queue..MODULE$.apply(scala.collection.immutable.Nil..MODULE$);
+      this.transformers = (ArrayBuffer) ArrayBuffer..MODULE$.apply(Nil..MODULE$);
+      this.previousIncomingData = (Queue) Queue..MODULE$.apply(Nil..MODULE$);
+      this.com$streamsets$pipeline$spark$Driver$$previousGeneratedRDDs = (Queue) Queue..MODULE$.apply(Nil..MODULE$);
       this.initialized = false;
       this.com$streamsets$pipeline$spark$Driver$$ERROR_HEADER = "streamsetsInternalClusterErrorReason";
       this.partitionCount = -1;

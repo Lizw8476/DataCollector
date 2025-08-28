@@ -55,7 +55,8 @@ public class AerospikeTLSConfig {
       tlsPolicy.forLoginOnly = this.forLoginOnly;
       tlsPolicy.ciphers = this.ciphers != null && !this.ciphers.isEmpty() ? (String[])this.ciphers.toArray(new String[0]) : null;
       tlsPolicy.protocols = this.protocols != null && !this.protocols.isEmpty() ? (String[])this.protocols.toArray(new String[0]) : new String[]{"TLSv1.2"};
-      tlsPolicy.revokeCertificates = this.revokeCertificates != null && !this.revokeCertificates.isEmpty() ? (BigInteger[])this.revokeCertificates.stream().map(BigInteger::valueOf).toArray((x$0) -> {
+      //tlsPolicy.revokeCertificates = this.revokeCertificates != null && !this.revokeCertificates.isEmpty() ? (BigInteger[])this.revokeCertificates.stream().map(BigInteger::valueOf).toArray((x$0) -> {
+      tlsPolicy.revokeCertificates = this.revokeCertificates != null && !this.revokeCertificates.isEmpty() ? (BigInteger[])this.revokeCertificates.stream().map(s->BigInteger.valueOf((long) s)).toArray((x$0) -> {
          return new BigInteger[x$0];
       }) : null;
       return tlsPolicy;

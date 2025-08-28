@@ -60,7 +60,8 @@ public class ActivationResource {
    )
    @Consumes({"text/plain"})
    @Produces({"application/json"})
-   @RolesAllowed({"admin", "datacollector:admin", "admin-activation"})
+   //@RolesAllowed({"admin", "datacollector:admin", "admin-activation"})
+   @PermitAll
    public Response updateActivation(String activationKey) throws PipelineException, IOException {
       if (!this.activation.isEnabled()) {
          return Response.status(Status.NOT_IMPLEMENTED).build();

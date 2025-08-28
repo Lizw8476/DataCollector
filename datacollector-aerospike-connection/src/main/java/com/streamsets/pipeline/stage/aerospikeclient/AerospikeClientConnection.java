@@ -122,7 +122,8 @@ public class AerospikeClientConnection {
    }
 
    public Host[] getAerospikeHosts() {
-      return (Host[])this.aerospikeNodes.stream().map(AerospikeNodes::getAerospikeHost).toArray((x$0) -> {
+      //return (Host[])this.aerospikeNodes.stream().map(AerospikeNodes::getAerospikeHost).toArray((x$0) -> {
+      return (Host[]) this.aerospikeNodes.stream().map(s -> new AerospikeNodes().getAerospikeHost()).toArray((x$0) -> {
          return new Host[x$0];
       });
    }

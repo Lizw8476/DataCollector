@@ -76,7 +76,8 @@
     <dependency>
       <groupId>org.hamcrest</groupId>
       <artifactId>hamcrest</artifactId>
-      <version>${hamcrest.version}</version>
+      <!--<version>${hamcrest.version}</version>-->
+      <version>2.2</version>
       <scope>test</scope>
     </dependency>
     <dependency>

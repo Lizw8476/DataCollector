@@ -393,7 +393,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   @PermitAll
    public Response deleteFragments(List fragmentIds, @Context SecurityContext context) throws PipelineException {
       RestAPIUtils.injectPipelineInMDC("*");
       Iterator var3 = fragmentIds.iterator();
@@ -420,7 +421,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   @PermitAll
    public Response deleteFragmentsByFiltering(@QueryParam("filterText") @DefaultValue("") String filterText, @QueryParam("label") String label, @Context SecurityContext context) throws PipelineException {
       RestAPIUtils.injectPipelineInMDC("*");
       List fragmentInfoList = this.store.getFragments();
@@ -467,7 +469,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Consumes({"multipart/form-data"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   @PermitAll
    public Response importFragments(@FormDataParam("file") InputStream uploadedInputStream, @QueryParam("encryptCredentials") @DefaultValue("false") boolean encryptCredentials, @Context SecurityContext context) throws IOException {
       RestAPIUtils.injectPipelineInMDC("*");
       List successEntities = new ArrayList();
@@ -595,7 +598,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response createFragment(@PathParam("fragmentTitle") String fragmentTitle, @QueryParam("description") @DefaultValue("") String description, @QueryParam("autoGenerateFragmentId") @DefaultValue("false") boolean autoGenerateFragmentId, @QueryParam("draft") @DefaultValue("false") boolean draft, @QueryParam("fragmentType") @DefaultValue("DATA_COLLECTOR") String fragmentType, @QueryParam("fragmentLabel") @DefaultValue("") String fragmentLabel) throws PipelineException, IOException {
       String fragmentId = fragmentTitle;
       if (autoGenerateFragmentId) {
@@ -695,7 +699,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response deleteFragment(@PathParam("fragmentId") String name, @Context SecurityContext context) throws PipelineException {
       PipelineInfo fragmentInfo = this.store.getInfo(name);
       RestAPIUtils.injectPipelineInMDC(fragmentInfo.getTitle(), fragmentInfo.getPipelineId());
@@ -717,7 +722,8 @@ public class FragmentStoreResource {
    )
    @Consumes({"application/json"})
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response saveFragment(@PathParam("fragmentId") String name, @QueryParam("rev") @DefaultValue("0") String rev, @QueryParam("description") String description, @QueryParam("encryptCredentials") @DefaultValue("false") boolean encryptCredentials, @ApiParam(name = "fragment",required = true) PipelineFragmentConfigurationJson fragment) throws PipelineException {
       if (this.store.isRemoteFragment(name, rev)) {
          throw new PipelineException(ContainerError.CONTAINER_01101, new Object[]{"SAVE_FRAGMENT", name});
@@ -740,7 +746,8 @@ public class FragmentStoreResource {
    )
    @Consumes({"application/json"})
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response saveUiInfo(@PathParam("fragmentId") String name, @QueryParam("rev") @DefaultValue("0") String rev, Map uiInfo) throws PipelineException {
       PipelineInfo fragmentInfo = this.store.getInfo(name);
       RestAPIUtils.injectPipelineInMDC(fragmentInfo.getTitle(), fragmentInfo.getPipelineId());
@@ -756,7 +763,8 @@ public class FragmentStoreResource {
    )
    @Consumes({"application/json"})
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response saveMetadata(@PathParam("fragmentId") String name, @QueryParam("rev") @DefaultValue("0") String rev, Map metadata) throws PipelineException {
       PipelineInfo fragmentInfo = this.store.getInfo(name);
       RestAPIUtils.injectPipelineInMDC(fragmentInfo.getTitle(), fragmentInfo.getPipelineId());
@@ -795,7 +803,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "manager", "admin", "datacollector:creator", "datacollector:manager", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "manager", "admin", "datacollector:creator", "datacollector:manager", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response savePipelineRules(@PathParam("fragmentId") String fragmentId, @QueryParam("rev") @DefaultValue("0") String rev, @ApiParam(name = "fragment",required = true) RuleDefinitionsJson ruleDefinitionsJson) throws PipelineException {
       if (this.store.isRemoteFragment(fragmentId, rev)) {
          throw new PipelineException(ContainerError.CONTAINER_01101, new Object[]{"SAVE_RULES_FRAGMENT", fragmentId});
@@ -845,7 +854,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response importFragment(@PathParam("fragmentId") String name, @QueryParam("rev") @DefaultValue("0") String rev, @QueryParam("overwrite") @DefaultValue("false") boolean overwrite, @QueryParam("autoGenerateFragmentId") @DefaultValue("false") boolean autoGenerateFragmentId, @QueryParam("draft") @DefaultValue("false") boolean draft, @QueryParam("includeLibraryDefinitions") @DefaultValue("true") boolean includeLibraryDefinitions, @QueryParam("encryptCredentials") @DefaultValue("false") boolean encryptCredentials, @QueryParam("includeStageIcons") @DefaultValue("true") boolean includeStageIcons, @ApiParam(name = "fragmentEnvelope",required = true) PipelineFragmentEnvelopeJson fragmentEnvelope) throws PipelineException {
       RestAPIUtils.injectPipelineInMDC("*");
       fragmentEnvelope = this.importFragmentEnvelope(name, rev, overwrite, autoGenerateFragmentId, fragmentEnvelope, draft, includeLibraryDefinitions, encryptCredentials, includeStageIcons);
@@ -860,7 +870,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "dpm-system"})
+   @PermitAll
    public Response importFragmentFromURL(@PathParam("fragmentId") String name, @QueryParam("rev") @DefaultValue("0") String rev, @QueryParam("fragmentHttpUrl") String fragmentHttpUrl, @QueryParam("overwrite") @DefaultValue("false") boolean overwrite, @QueryParam("autoGenerateFragmentId") @DefaultValue("false") boolean autoGenerateFragmentId, @QueryParam("draft") @DefaultValue("false") boolean draft, @QueryParam("includeLibraryDefinitions") @DefaultValue("true") boolean includeLibraryDefinitions, @QueryParam("encryptCredentials") @DefaultValue("false") boolean encryptCredentials, @QueryParam("includeStageIcons") @DefaultValue("true") boolean includeStageIcons) throws PipelineException, IOException {
       RestAPIUtils.injectPipelineInMDC("*");
       PipelineFragmentEnvelopeJson fragmentEnvelope = this.getFragmentEnvelopeFromFromUrl(fragmentHttpUrl);
@@ -964,7 +975,8 @@ public class FragmentStoreResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:manager", "datacollector:admin"})
+   //@RolesAllowed({"creator", "admin", "datacollector:manager", "datacollector:admin"})
+   @PermitAll
    public Response addLabelsToFragments(AddLabelsRequestJson addLabelsRequestJson) {
       List labels = addLabelsRequestJson.getLabels();
       List fragmentIds = addLabelsRequestJson.getPipelineNames();
@@ -1011,7 +1023,8 @@ public class FragmentStoreResource {
    @GET
    @Path("/fragments/executable")
    @Produces({"application/octet-stream"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
+   @PermitAll
    @ApiOperation(
       value = "Generate Edge Executable",
       hidden = true,

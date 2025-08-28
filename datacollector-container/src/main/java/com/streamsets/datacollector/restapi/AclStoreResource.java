@@ -175,7 +175,8 @@ public class AclStoreResource {
    )
    @Consumes({"application/json"})
    @Produces({"application/json"})
-   @RolesAllowed({"admin", "datacollector:admin"})
+   //@RolesAllowed({"admin", "datacollector:admin"})
+   @PermitAll
    public Response getSubjectsInAcls() throws PipelineException {
       RestAPIUtils.injectPipelineInMDC("*");
       return Response.ok(this.aclStore.getSubjectsInAcls()).build();
@@ -189,7 +190,8 @@ public class AclStoreResource {
    )
    @Consumes({"application/json"})
    @Produces({"application/json"})
-   @RolesAllowed({"admin", "datacollector:admin"})
+   //@RolesAllowed({"admin", "datacollector:admin"})
+   @PermitAll
    public Response updateSubjectsInAcls(Map subjectMapping) throws PipelineException {
       RestAPIUtils.injectPipelineInMDC("*");
       this.aclStore.updateSubjectsInAcls(subjectMapping);

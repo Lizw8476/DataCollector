@@ -148,7 +148,8 @@ public class RedisLookupProcessor extends BaseProcessor {
          records = batch.getRecords();
 
          for(int index = 0; records.hasNext(); ++index) {
-            Record record = (Record)records.next();
+            //Record record = (Record)records.next();
+            record = (Record)records.next();
             Map map = (Map)mapList.get(index);
             Iterator var10 = this.conf.lookups.iterator();
 

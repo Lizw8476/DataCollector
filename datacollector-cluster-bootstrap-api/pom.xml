@@ -32,7 +32,7 @@
     </dependency>
     <dependency>
       <groupId>com.streamsets</groupId>
-      <artifactId>datacollector-bootstrap</artifactId>
+      <artifactId>streamsets-datacollector-bootstrap</artifactId>
       <version>${project.version}</version>
       <scope>compile</scope>
     </dependency>

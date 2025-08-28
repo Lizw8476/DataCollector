@@ -3,7 +3,7 @@ package com.streamsets.datacollector.restapi.rbean.usermgnt;
 import com.streamsets.datacollector.restapi.rbean.lang.RBean;
 import com.streamsets.datacollector.restapi.rbean.lang.RString;
 
-import java.security.acl.Group;
+//import java.security.acl.Group;
 import java.util.ArrayList;
 import java.util.List;
 

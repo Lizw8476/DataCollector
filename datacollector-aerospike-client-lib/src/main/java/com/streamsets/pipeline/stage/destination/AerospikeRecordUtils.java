@@ -32,11 +32,18 @@ public class AerospikeRecordUtils {
    }
 
    static BatchWrite toAerospikeBatchRecord(Record sdcRecord, Key recordKey, BatchWritePolicy batchWritePolicy, boolean mergeMapBins, boolean appendListBins) {
-      Operation[] ops = (Operation[])sdcRecord.get("/").getValueAsMap().entrySet().stream().map((entrySet) -> {
-         return getAerospikeOperationFromRecordField((String)entrySet.getKey(), (Field)entrySet.getValue(), mergeMapBins, appendListBins);
+      Map<?,?> valueAsMap = sdcRecord.get("/").getValueAsMap();
+      Operation[] ops = (Operation[])valueAsMap.entrySet().stream().map(entrySet -> {
+         return getAerospikeOperationFromRecordField((String) entrySet.getKey(), (Field) entrySet.getValue(), mergeMapBins, appendListBins);
       }).flatMap(Collection::stream).toArray((x$0) -> {
          return new Operation[x$0];
       });
+      /*Operation[] ops = (Operation[]) sdcRecord.get("/").getValueAsMap().entrySet().stream().map((entrySet) -> {
+
+         return getAerospikeOperationFromRecordField((String) entrySet.getKey(), (Field) entrySet.getValue(), mergeMapBins, appendListBins);
+      }).flatMap(Collection::stream).toArray((x$0) -> {
+         return new Operation[x$0];
+      });*/
       return new BatchWrite(batchWritePolicy, recordKey, ops);
    }
 

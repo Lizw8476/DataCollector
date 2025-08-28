@@ -63,6 +63,7 @@
     <dependency>
       <groupId>com.streamsets</groupId>
       <artifactId>streamsets-datacollector-influxdb_2_0-connection</artifactId>
+      <version>${project.version}</version>
       <scope>compile</scope>
     </dependency>
 

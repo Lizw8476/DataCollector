@@ -33,7 +33,7 @@ public class MySQLSourceFailureHandler {
    private final int maxTotalBinLogErrors = 150;
    private final Lock errorEventListLock = new ReentrantLock();
    @GuardedBy("errorEventListLock")
-   private final List errorEventList = new ArrayList();
+   private final List<ErrorEvent> errorEventList = new ArrayList();
    public boolean connectedOnce = false;
    public boolean unrecoverableError = false;
    public boolean forceDisconnect = false;
@@ -106,7 +106,7 @@ public class MySQLSourceFailureHandler {
       try {
          if (!this.unrecoverableError) {
             this.errorEventList.removeIf((error) -> {
-               return error.getEventInstant() < startErrorTime;
+               return  error.getEventInstant() < startErrorTime;
             });
          }
 
@@ -114,7 +114,7 @@ public class MySQLSourceFailureHandler {
          ((Map)this.errorEventList.stream().collect(Collectors.groupingBy((errorEvent) -> {
             return errorEvent.getErrorEvent();
          }, Collectors.counting()))).forEach((errorEvent, count) -> {
-            this.onPartialEvent(errorEvent, count);
+            this.onPartialEvent((ErrorEventType) errorEvent, (Long) count);
          });
       } finally {
          this.errorEventListLock.unlock();
@@ -153,7 +153,7 @@ public class MySQLSourceFailureHandler {
          ((Map)this.errorEventList.stream().collect(Collectors.groupingBy((errorEventx) -> {
             return errorEventx.getErrorEvent();
          }, Collectors.counting()))).forEach((errorEventx, count) -> {
-            counters.update(errorEventx, count);
+            counters.update((ErrorEventType) errorEventx, (Long) count);
          });
          if (!this.isHealthy(counters)) {
             Iterator var8 = this.errorEventList.iterator();

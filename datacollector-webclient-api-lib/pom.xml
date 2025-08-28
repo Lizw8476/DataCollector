@@ -61,11 +61,13 @@
       <groupId>io.github.resilience4j</groupId>
       <artifactId>resilience4j-all</artifactId>
       <scope>compile</scope>
+      <version>1.7.1</version>
     </dependency>
     <dependency>
       <groupId>io.github.resilience4j</groupId>
       <artifactId>resilience4j-retry</artifactId>
       <scope>compile</scope>
+      <version>1.7.1</version>
     </dependency>
     <dependency>
       <groupId>io.github.hakky54</groupId>

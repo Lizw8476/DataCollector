@@ -1,5 +1,6 @@
 package com.streamsets.pipeline.stage.common.s3;
 
+import com.amazonaws.event.ProgressListener;
 import com.amazonaws.services.s3.model.CannedAccessControlList;
 import com.amazonaws.services.s3.model.ObjectMetadata;
 import com.amazonaws.services.s3.model.ObjectTagging;
@@ -92,14 +93,14 @@ public abstract class FileHelper {
       if (!this.tags.isEmpty()) {
          List tagsToAdd = new ArrayList();
          this.tags.forEach((key, value) -> {
-            tagsToAdd.add(new Tag(key, value));
+            tagsToAdd.add(new Tag((String) key, (String) value));
          });
          putObjectRequest.setTagging(new ObjectTagging(tagsToAdd));
       }
 
       String object = bucket + this.s3Config.delimiter + fileName;
       Upload upload = this.transferManager.upload(putObjectRequest);
-      upload.addProgressListener((progressEvent) -> {
+      upload.addProgressListener((ProgressListener) (progressEvent) -> {
          switch (progressEvent.getEventType()) {
             case TRANSFER_STARTED_EVENT:
                LOG.debug("Started uploading object {} into Amazon S3", object);

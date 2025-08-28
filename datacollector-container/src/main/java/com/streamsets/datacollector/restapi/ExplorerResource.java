@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import javax.annotation.security.DenyAll;
+import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.inject.Inject;
 import javax.ws.rs.Consumes;
@@ -88,7 +89,8 @@ public class ExplorerResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   @PermitAll
    public Response startLoad(@PathParam("pipelineId") String pipelineId, @QueryParam("rev") String rev, @PathParam("stageId") String stageId, @QueryParam("reload") @DefaultValue("false") boolean reload, @QueryParam("timeout") @DefaultValue("60000") long timeout) throws PipelineException {
       PipelineInfo pipelineInfo = this.store.getInfo(pipelineId);
       RestAPIUtils.injectPipelineInMDC(pipelineInfo.getTitle(), pipelineInfo.getPipelineId());
@@ -104,7 +106,8 @@ public class ExplorerResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   @PermitAll
    public Response getLoadState(@PathParam("pipelineId") String pipelineId, @QueryParam("rev") String rev, @PathParam("stageId") String stageId) throws PipelineException {
       PipelineInfo pipelineInfo = this.store.getInfo(pipelineId);
       RestAPIUtils.injectPipelineInMDC(pipelineInfo.getTitle(), pipelineInfo.getPipelineId());
@@ -120,7 +123,8 @@ public class ExplorerResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   @PermitAll
    public Response cancelLoad(@PathParam("pipelineId") String pipelineId, @QueryParam("rev") String rev, @PathParam("stageId") String stageId) throws PipelineException {
       PipelineInfo pipelineInfo = this.store.getInfo(pipelineId);
       RestAPIUtils.injectPipelineInMDC(pipelineInfo.getTitle(), pipelineInfo.getPipelineId());
@@ -137,7 +141,8 @@ public class ExplorerResource {
    )
    @Produces({"application/json"})
    @Consumes({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   @PermitAll
    public Response startSearch(@PathParam("pipelineId") String pipelineId, @QueryParam("rev") String rev, @PathParam("stageId") String stageId, @QueryParam("timeout") @DefaultValue("60000") long timeout, @QueryParam("element") @DefaultValue("") String element, @QueryParam("search") @DefaultValue("") String search, @QueryParam("extraDepth") @DefaultValue("0") int extraDepth, @QueryParam("upTruncate") @DefaultValue("false") boolean upTruncate, @QueryParam("offset") @DefaultValue("0") int offset, @QueryParam("len") @DefaultValue("100") int len, @Context UriInfo uriInfo) throws PipelineException {
       PipelineInfo pipelineInfo = this.store.getInfo(pipelineId);
       RestAPIUtils.injectPipelineInMDC(pipelineInfo.getTitle(), pipelineInfo.getPipelineId());
@@ -162,7 +167,8 @@ public class ExplorerResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   @PermitAll
    public Response getSearch(@PathParam("pipelineId") String pipelineId, @PathParam("stageId") String stageId, @PathParam("searchId") String searchId) throws PipelineException {
       Explorer explorer = this.manager.getExplorer(searchId);
       if (explorer == null) {
@@ -181,7 +187,8 @@ public class ExplorerResource {
       authorizations = {@Authorization("basic")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   //@RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin", "manager", "datacollector:manager", "dpm-system"})
+   @PermitAll
    public Response stopExplorer(@PathParam("pipelineId") String pipelineId, @PathParam("stageId") String stageId, @PathParam("searchId") String searchId) throws PipelineException {
       Explorer explorer = this.manager.getExplorer(searchId);
       if (explorer == null) {

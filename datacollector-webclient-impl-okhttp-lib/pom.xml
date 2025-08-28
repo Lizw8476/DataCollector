@@ -40,6 +40,7 @@
       <groupId>com.streamsets</groupId>
       <artifactId>streamsets-datacollector-webclient-protolib</artifactId>
       <scope>compile</scope>
+      <version>${project.version}</version>
     </dependency>
     <!--dependency>
       <groupId>com.streamsets</groupId>

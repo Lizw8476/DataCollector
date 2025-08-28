@@ -1171,7 +1171,7 @@ public class PipelineStoreResource {
    @Path("/pipelines/downloadFromEdge")
    @RolesAllowed({"creator", "admin", "datacollector:creator", "datacollector:admin"})
    @ApiOperation(
-      value = "Download all pipelines from Data Collector Edge",
+      value = " ",
       authorizations = {@Authorization("basic")}
    )
    public Response downloadFromEdge(String edgeHttpUrl) throws PipelineException {

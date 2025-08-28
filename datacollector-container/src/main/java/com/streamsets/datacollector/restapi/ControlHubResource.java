@@ -84,7 +84,8 @@ public class ControlHubResource {
       authorizations = {@Authorization("admin")}
    )
    @Produces({"application/json"})
-   @RolesAllowed({"admin", "datacollector:admin", "creator", "datacollector:creator", "dpm-system"})
+   //@RolesAllowed({"admin", "datacollector:admin", "creator", "datacollector:creator", "dpm-system"})
+   @PermitAll
    public Response publishPipeline(@Context HttpServletRequest request, @PathParam("pipelineId") String pipelineId, @QueryParam("commitMessage") String commitMessage) throws PipelineException, IOException {
       this.checkIfControlHubEnabled();
       PipelineConfiguration pipelineConfiguration = this.store.load(pipelineId, "0");

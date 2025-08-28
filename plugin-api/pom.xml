@@ -239,8 +239,8 @@
 
   <distributionManagement>
     <repository>
-      <id>local-repo</id>
-      <url>file://C:\Users\poni\.m2\repository</url>
+      <id>iie</id>
+      <url>file://E:\maven\repository</url>
     </repository>
     <!--    <snapshotRepository>-->
     <!--      <id>artifactory-server</id>-->

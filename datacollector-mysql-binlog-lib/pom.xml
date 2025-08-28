@@ -54,7 +54,8 @@
     <dependency>
       <groupId>com.zendesk</groupId>
       <artifactId>mysql-binlog-connector-java</artifactId>
-      <version>${mysql-binlog-connector-java.version}</version>
+      <!--<version>${mysql-binlog-connector-java.version}</version>-->
+      <version>0.22.2</version>
     </dependency>
     <dependency>
         <groupId>com.zaxxer</groupId>
@@ -121,7 +122,8 @@
     <dependency>
       <groupId>org.hamcrest</groupId>
       <artifactId>hamcrest</artifactId>
-      <version>${hamcrest.version}</version>
+      <!--<version>${hamcrest.version}</version>-->
+      <version>2.1</version>
       <scope>test</scope>
     </dependency>
     <dependency>
